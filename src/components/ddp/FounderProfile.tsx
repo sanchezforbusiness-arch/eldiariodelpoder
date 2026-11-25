@@ -85,7 +85,7 @@ export function FounderProfile({ name, role, img, linkedin, website, instagram, 
             <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-card">
               <img
                 src={img}
-                alt={`${name}, ${role.toLowerCase()} de Diario del Poder`}
+                alt={`${name}, cofundador de El Diario del Poder`}
                 width={512}
                 height={640}
                 className="absolute inset-0 w-full h-full object-cover"

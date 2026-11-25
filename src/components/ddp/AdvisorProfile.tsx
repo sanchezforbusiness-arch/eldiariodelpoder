@@ -32,7 +32,7 @@ export function AdvisorProfile({ advisor }: { advisor: AdvisorEntry }) {
               <p className="mt-4 font-serif text-base font-light text-muted-foreground">{advisor.role}</p>
               <p className="mt-6 max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed">{advisor.jobTitle}</p>
             </div>
-            <img src={advisor.img} alt={advisor.fullName} width={512} height={640} className="w-full max-w-[320px] aspect-[4/5] object-cover rounded-sm contrast-110" />
+            <img src={advisor.img} alt={`${advisor.fullName}, ${advisor.role}, El Diario del Poder`} width={512} height={640} className="w-full max-w-[320px] aspect-[4/5] object-cover rounded-sm contrast-110" />
           </header>
           <a href={advisor.ln} target="_blank" rel="noopener noreferrer" className="tap mt-8 gap-2 text-sm text-muted-foreground hover:text-signal"><Linkedin size={18} /> LinkedIn <span className="notranslate" translate="no">{advisor.fullName}</span></a>
           <section className="mt-12 md:mt-16 max-w-3xl">

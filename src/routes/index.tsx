@@ -6,7 +6,7 @@ import { faqSchema } from "@/data/faqSchema";
 import { landingAlternates } from "@/i18n/landingHead";
 import { homeWebPage, ogImageMeta } from "@/data/siteImages";
 
-const HOME_DESCRIPTION = "Diario del Poder es el podcast de entrevistas largas con jefes de Estado, CEOs y referentes: Álvaro Uribe, Guillermo Lasso, Esperanza Aguirre, Katalin Karikó o Javier Tebas. Cada lunes con La Vanguardia, en YouTube y Spotify.";
+const HOME_DESCRIPTION = "Podcast de entrevistas largas con jefes de Estado y CEOs: Aznar, Lasso, Uribe, Esperanza Aguirre o Manolo Falcó. Cada lunes con La Vanguardia.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

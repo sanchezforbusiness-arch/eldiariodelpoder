@@ -1,3 +1,4 @@
+import { alejandroImage } from "@/data/founderImages";
 import { CONTACT_EMAIL } from "@/data/contact";
 import { createFileRoute } from "@tanstack/react-router";
 import { FounderProfile } from "@/components/ddp/FounderProfile";
@@ -79,7 +80,7 @@ export const Route = createFileRoute("/alejandro-sanchez-martinez")({
               { "@type": "Organization", name: "Nova Talent" },
             ],
             url: URL,
-            image: "https://eldiariodelpoder.com/og/ddp-portada-1200x630.jpg",
+            image: alejandroImage,
             mainEntityOfPage: "https://alejandrosanchezmartinez.com",
             sameAs: [
               "https://alejandrosanchezmartinez.com",

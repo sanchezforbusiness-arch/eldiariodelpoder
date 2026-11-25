@@ -39,7 +39,7 @@ export function About() {
               <div className="relative aspect-[3/4] overflow-hidden hover-cinema mt-10">
                 <img
                   src={founderAlejandro}
-                  alt="Alejandro — fundador de Diario del Poder"
+                  alt="Alejandro Sánchez Martínez, cofundador de El Diario del Poder"
                   loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
@@ -60,7 +60,7 @@ export function About() {
               <div className="relative aspect-[3/4] overflow-hidden hover-cinema">
                 <img
                   src={founderVictor}
-                  alt="Víctor — fundador de Diario del Poder"
+                  alt="Víctor Hugo Gandarilla de Andrés, cofundador de El Diario del Poder"
                   loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover"
                 />

@@ -12,7 +12,7 @@ export const landingAr: LandingDict = {
     ogLocale: "ar_AR",
   },
   hero: {
-    lines: ["صوت", "الإرث."], imageAlt: "تسجيل إحدى حلقات Diario del Poder في الاستوديو", confirmedGuests: "أكثر من 77 ضيفًا مؤكَّدًا",
+    lines: ["صوت", "الإرث."], brandHeading: "El Diario del Poder، بودكاست المقابلات مع القادة", imageAlt: "تسجيل إحدى حلقات Diario del Poder في الاستوديو", confirmedGuests: "أكثر من 77 ضيفًا مؤكَّدًا",
     description: "نجلس مع أبرز القادة في العالم ليتركوا إرثهم للأجيال الشابة. حوارات مطوّلة تُسجَّل باللغة الإسبانية في مدريد.",
     episodeButton: "شاهد الحلقة", guestsButton: "ضيوفنا", faceNames: landingEs.hero.faceNames, videoTitle: "",
   },

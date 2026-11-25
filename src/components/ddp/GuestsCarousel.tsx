@@ -1,3 +1,4 @@
+import { guestImageAlt } from "@/data/guestAlt";
 import { Link } from "@tanstack/react-router";
 import { guestList } from "@/data/podcast";
 import { guestCardImageBySlug } from "@/data/guestImages";
@@ -6,7 +7,7 @@ export function GuestsCarousel() {
   const guests = guestList.filter((g) => guestCardImageBySlug[g.slug]);
   const loop = [...guests, ...guests];
 
-  const card = (g: (typeof guests)[number], key: string, extra: string) => (
+  const card = (g: (typeof guests)[number], key: string, extra: string, duplicate = false) => (
     <Link
       key={key}
       to="/invitados/$slug"
@@ -15,7 +16,8 @@ export function GuestsCarousel() {
     >
       <img
         src={guestCardImageBySlug[g.slug]}
-        alt={g.name}
+        alt={duplicate ? "" : guestImageAlt(g.slug)}
+        aria-hidden={duplicate ? true : undefined}
         width={512}
         height={640}
         loading="lazy"
@@ -40,7 +42,7 @@ export function GuestsCarousel() {
       {/* Escritorio: cinta continua */}
       <div className="mask-fade-x relative hidden overflow-hidden md:block">
         <div className="marquee marquee-fast">
-          {loop.map((g, i) => card(g, `${g.slug}-${i}`, "w-[300px] mr-5"))}
+          {loop.map((g, i) => card(g, `${g.slug}-${i}`, "w-[300px] mr-5", i >= guests.length))}
         </div>
       </div>
     </section>

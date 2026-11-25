@@ -61,7 +61,8 @@ export function HeroNoir() {
 
         <div className="container-ddp safe-b relative z-10 flex min-h-[calc(100dvh-16px)] flex-col justify-end pb-16 pt-32 md:min-h-[calc(100dvh-24px)] md:pb-20 md:pt-40">
           <div className="w-full">
-            <h1 className="type-hero font-sans font-medium">
+            <h1 className="mono-label mb-5 md:mb-6">{dict.hero.brandHeading}</h1>
+            <p className="type-hero font-sans font-medium">
               <span className="line-mask">
                 <span className="line-inner" style={{ "--i": 0 } as React.CSSProperties}>
                   {dict.hero.lines[0]}
@@ -75,7 +76,7 @@ export function HeroNoir() {
                   {dict.hero.lines[1]}
                 </span>
               </span>
-            </h1>
+            </p>
 
 
             <div className="mt-6 flex items-center gap-3">

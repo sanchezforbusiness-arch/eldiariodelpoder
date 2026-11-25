@@ -1,3 +1,4 @@
+import { victorImage } from "@/data/founderImages";
 import { CONTACT_EMAIL } from "@/data/contact";
 import { createFileRoute } from "@tanstack/react-router";
 import { FounderProfile } from "@/components/ddp/FounderProfile";
@@ -53,6 +54,7 @@ export const Route = createFileRoute("/victor-hugo-gandarilla-de-andres")({
             alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad de Navarra" },
             affiliation: [{ "@type": "Organization", name: "Nova 111" }],
             url: URL,
+            image: victorImage,
             sameAs: [
               "https://www.linkedin.com/in/victor-hugo-gandarilla-de-andres",
               "https://www.youtube.com/@eldiariodelpoder",

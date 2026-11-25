@@ -12,6 +12,7 @@ export const landingEn: LandingDict = {
   },
   hero: {
     lines: ["The voice", "of legacy."],
+    brandHeading: "El Diario del Poder, the interview podcast with leaders",
     imageAlt: "Diario del Poder recording session in the studio",
     confirmedGuests: "77+ confirmed guests",
     description: "We sit down with the world's most influential leaders so they can pass their legacy on to the next generation. Long-form conversations, recorded in Spanish in Madrid.",

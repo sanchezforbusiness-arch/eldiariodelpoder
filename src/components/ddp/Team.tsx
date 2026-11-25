@@ -37,12 +37,12 @@ function initials(name: string) {
 function Person({ m, advisor }: { m: { name: string; role: string; bio: string; img?: string; ln: string; web?: string; to?: string }; advisor?: AdvisorEntry }) {
   return (
     <article className="group" itemScope itemType="https://schema.org/Person">
-      {advisor ? <AdvisorLink advisor={advisor} className="block" ><div className="relative aspect-[4/5] overflow-hidden bg-card mb-5"><img src={m.img} alt={m.name} width={512} height={640} loading="lazy" className="absolute inset-0 w-full h-full object-cover contrast-110 transition-transform duration-700 group-hover:scale-[1.03]" itemProp="image" /><div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent" /></div></AdvisorLink> : (
+      {advisor ? <AdvisorLink advisor={advisor} className="block" ><div className="relative aspect-[4/5] overflow-hidden bg-card mb-5"><img src={m.img} alt={`${m.name}, ${m.role}, El Diario del Poder`} width={512} height={640} loading="lazy" className="absolute inset-0 w-full h-full object-cover contrast-110 transition-transform duration-700 group-hover:scale-[1.03]" itemProp="image" /><div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent" /></div></AdvisorLink> : (
       <div className="relative aspect-[4/5] overflow-hidden bg-card mb-5">
         {m.img ? (
         <img
           src={m.img}
-          alt={m.name}
+          alt={`${m.name}, ${m.role}, El Diario del Poder`}
           width={512}
           height={640}
           loading="lazy"

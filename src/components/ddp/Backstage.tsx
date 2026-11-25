@@ -21,26 +21,26 @@ import extra4 from "@/assets/backstage-extra-4.jpeg.asset.json";
 
 type Shot = { src: string; alt: string; caption: string; pos?: string };
 const shots: Shot[] = [
-  { src: aznarFaes, alt: "Con José María Aznar en FAES", caption: "Aznar · FAES" },
-  { src: signingHands, alt: "Aznar firmando libro", caption: "Firma · A la juventud" },
-  { src: setMonitors, alt: "Set de grabación", caption: "On set" },
-  { src: andres, alt: "Con Andrés Rodríguez", caption: "Forbes · Madrid" },
-  { src: lasso, alt: "Con Guillermo Lasso", caption: "Lasso · Quito" },
-  { src: aznarFirma, alt: "Aznar firmando", caption: "Backstage" },
-  { src: monitor, alt: "Monitor de grabación", caption: "On set" },
-  { src: mikelPalco, alt: "Con Mikel Echavarren en el Metropolitano", caption: "Mikel · Metropolitano" },
-  { src: hostsPalco, alt: "Alejandro y Víctor en el palco", caption: "Hosts" },
-  { src: metropolitano, alt: "Estadio Cívitas Metropolitano", caption: "Cívitas Metropolitano" },
-  { src: urbea, alt: "Jordi Urbea de Ogilvy", caption: "Jordi Urbea · Ogilvy" },
-  { src: osasuna, alt: "Evento con Osasuna", caption: "DDP × Osasuna" },
-  { src: upload1.url, alt: "Detrás de cámaras en el set de Diario del Poder", caption: "Backstage" },
-  { src: upload2.url, alt: "Grabación de un episodio en Madrid", caption: "Backstage" },
-  { src: upload3.url, alt: "Preparativos antes de la entrevista", caption: "Backstage" },
-  { src: upload4.url, alt: "Momento entre toma y toma del podcast", caption: "Backstage" },
-  { src: extra1.url, alt: "Lectura en casa", caption: "Lecturas · Madrid", pos: "object-center" },
-  { src: extra2.url, alt: "Encuentro con la Reina Letizia", caption: "S.M. La Reina · Encuentro" },
-  { src: extra3.url, alt: "Backstage en Madrid", caption: "Madrid · Vistas" },
-  { src: extra4.url, alt: "Backstage tras la grabación", caption: "Después del rodaje" },
+  { src: aznarFaes, alt: "Grabación de El Diario del Poder: con José María Aznar en FAES", caption: "Aznar · FAES" },
+  { src: signingHands, alt: "Grabación de El Diario del Poder: aznar firmando libro", caption: "Firma · A la juventud" },
+  { src: setMonitors, alt: "Grabación de El Diario del Poder: set de grabación", caption: "On set" },
+  { src: andres, alt: "Grabación de El Diario del Poder: con Andrés Rodríguez", caption: "Forbes · Madrid" },
+  { src: lasso, alt: "Grabación de El Diario del Poder: con Guillermo Lasso", caption: "Lasso · Quito" },
+  { src: aznarFirma, alt: "Grabación de El Diario del Poder: aznar firmando", caption: "Backstage" },
+  { src: monitor, alt: "Grabación de El Diario del Poder: monitor de grabación", caption: "On set" },
+  { src: mikelPalco, alt: "Grabación de El Diario del Poder: con Mikel Echavarren en el Metropolitano", caption: "Mikel · Metropolitano" },
+  { src: hostsPalco, alt: "Grabación de El Diario del Poder: alejandro y Víctor en el palco", caption: "Hosts" },
+  { src: metropolitano, alt: "Grabación de El Diario del Poder: estadio Cívitas Metropolitano", caption: "Cívitas Metropolitano" },
+  { src: urbea, alt: "Grabación de El Diario del Poder: jordi Urbea de Ogilvy", caption: "Jordi Urbea · Ogilvy" },
+  { src: osasuna, alt: "Grabación de El Diario del Poder: evento con Osasuna", caption: "DDP × Osasuna" },
+  { src: upload1.url, alt: "Grabación de El Diario del Poder: detrás de cámaras en el set de Diario del Poder", caption: "Backstage" },
+  { src: upload2.url, alt: "Grabación de El Diario del Poder: grabación de un episodio en Madrid", caption: "Backstage" },
+  { src: upload3.url, alt: "Grabación de El Diario del Poder: preparativos antes de la entrevista", caption: "Backstage" },
+  { src: upload4.url, alt: "Grabación de El Diario del Poder: momento entre toma y toma del podcast", caption: "Backstage" },
+  { src: extra1.url, alt: "Grabación de El Diario del Poder: lectura en casa", caption: "Lecturas · Madrid", pos: "object-center" },
+  { src: extra2.url, alt: "Grabación de El Diario del Poder: encuentro con la Reina Letizia", caption: "S.M. La Reina · Encuentro" },
+  { src: extra3.url, alt: "Grabación de El Diario del Poder: backstage en Madrid", caption: "Madrid · Vistas" },
+  { src: extra4.url, alt: "Grabación de El Diario del Poder: backstage tras la grabación", caption: "Después del rodaje" },
 ];
 
 export function Backstage() {
@@ -65,8 +65,8 @@ export function Backstage() {
 
       <div className="space-y-4 md:space-y-5">
         {[
-          { items: rowA, classes: "marquee gap-3 sm:gap-4 md:gap-5" },
-          { items: rowB, classes: "marquee marquee-slow marquee-reverse gap-3 sm:gap-4 md:gap-5" },
+          { items: rowA, classes: "marquee gap-3 sm:gap-4 md:gap-5", firstCount: shots.length },
+          { items: rowB, classes: "marquee marquee-slow marquee-reverse gap-3 sm:gap-4 md:gap-5", firstCount: 0 },
         ].map((row, ri) => (
           <div key={ri} className="relative overflow-hidden mask-fade-x">
             <div className={row.classes}>
@@ -77,7 +77,8 @@ export function Backstage() {
                 >
                   <img
                     src={s.src}
-                    alt={s.alt}
+                    alt={i < row.firstCount ? s.alt : ""}
+                    aria-hidden={i < row.firstCount ? undefined : true}
                     loading="lazy"
                     className={`absolute inset-0 w-full h-full object-cover ${s.pos ?? "object-center"} grayscale-[0.2] transition-all duration-700`}
                   />

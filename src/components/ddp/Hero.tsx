@@ -40,7 +40,7 @@ export function Hero() {
           <source media="(max-width: 639px)" srcSet={heroMobileAsset.url} />
           <img
             src={heroAsset.url}
-            alt="Diario del Poder — conversación con un referente"
+            alt="Grabación de El Diario del Poder: conversación en el estudio"
             width={1920}
             height={1080}
             fetchPriority="high"
@@ -78,15 +78,15 @@ export function Hero() {
         <div className="max-w-5xl">
           <div className="flex items-center gap-4 mb-8 md:mb-10">
             <span className="h-px w-14 bg-border" />
-            <span className="eyebrow flex items-center gap-2">
-              <span className="dot-gold" /> Podcast · Madrid
-            </span>
+            <h1 className="eyebrow flex items-center gap-2">
+              <span className="dot-gold" /> El Diario del Poder, el podcast de entrevistas con líderes
+            </h1>
           </div>
 
 
-          <h1 className="text-2xl sm:text-display md:text-display lg:text-display leading-[0.95] sm:leading-[0.92] tracking-tight font-medium">
+          <p className="text-2xl sm:text-display md:text-display lg:text-display leading-[0.95] sm:leading-[0.92] tracking-tight font-medium">
             <SplitText text="La voz del legado." goldWords={["legado"]} italicWords={["legado"]} />
-          </h1>
+          </p>
 
           <p className="mt-7 md:mt-9 max-w-xl text-base md:text-lg text-foreground/75 leading-relaxed">
             Los referentes de hoy, hablando a los de mañana.

@@ -1,3 +1,4 @@
+import { guestImageAlt } from "@/data/guestAlt";
 import { useLanding, landingText } from "@/i18n/LandingContext";
 import { Link } from "@tanstack/react-router";
 import { guestList } from "@/data/podcast";
@@ -58,7 +59,7 @@ function GuestCard({ guest, className, duplicate = false, eager = false }: { gue
         {image ? (
           <img
             src={image}
-            alt={duplicate ? "" : guest.name}
+            alt={duplicate ? "" : guestImageAlt(guest.slug)}
             aria-hidden={duplicate ? true : undefined}
             width={560}
             height={700}

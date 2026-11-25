@@ -1,3 +1,4 @@
+import { guestImageAlt } from "@/data/guestAlt";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/ddp/Navbar";
 import { GuestsCarousel } from "@/components/ddp/GuestsCarousel";
@@ -95,7 +96,7 @@ function InvitadosPage() {
                       <div className="aspect-[4/3] overflow-hidden bg-background-alt">
                         <img
                           src={img}
-                          alt={g.interviewStatus === "recorded" ? g.name : `${g.name}, invitado de Diario del Poder`}
+                          alt={guestImageAlt(g.slug)}
                           loading="lazy"
                           decoding="async"
                           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"

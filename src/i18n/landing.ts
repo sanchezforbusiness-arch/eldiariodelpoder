@@ -10,6 +10,7 @@ export type LandingDict = {
   };
   "hero": {
     "lines": string[];
+    "brandHeading": string;
     "imageAlt": string;
     "confirmedGuests": string;
     "description": string;
@@ -142,6 +143,7 @@ export const landingEs: LandingDict = {
       "La voz",
       "del legado."
     ],
+    "brandHeading": "El Diario del Poder, el podcast de entrevistas con líderes",
     "imageAlt": "Grabación de Diario del Poder en estudio",
     "confirmedGuests": "+77 invitados confirmados",
     "description": "Nos sentamos con los mayores referentes del mundo para que dejen su legado a la juventud.",

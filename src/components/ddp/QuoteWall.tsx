@@ -1,3 +1,4 @@
+import { guestImageAlt } from "@/data/guestAlt";
 import { useLanding, landingText } from "@/i18n/LandingContext";
 import { Link } from "@tanstack/react-router";
 import { guestList } from "@/data/podcast";
@@ -35,7 +36,7 @@ function QuoteCardBody({ item }: { item: Item }) {
         {item.image ? (
           <img
             src={item.image}
-            alt={item.name}
+            alt={guestImageAlt(item.slug)}
             width={80}
             height={80}
             loading="lazy"

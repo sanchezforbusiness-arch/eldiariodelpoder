@@ -32,15 +32,15 @@ export const BRANDS: Brand[] = [
   { name: "Asociación de Mujeres Empresarias Iberoamericanas", domain: "asociacionpachamama.org", logo: ameibLogo.url },
 ];
 
-export function BrandMark({ domain, logo, name, className = "" }: { domain?: string; logo?: string; name: string; className?: string }) {
+export function BrandMark({ domain, logo, name, className = "", duplicate = false }: { domain?: string; logo?: string; name: string; className?: string; duplicate?: boolean }) {
   const { dict } = useLanding();
   if (logo) {
     // Asset propio: logotipo real de la marca (no recortado a cuadrado)
     return (
       <img
         src={logo}
-        alt={dict.brands.logoAlt}
-        aria-hidden
+        alt={duplicate ? "" : `Logotipo de ${name}`}
+        aria-hidden={duplicate ? true : undefined}
         decoding="async"
         width={24}
         height={24}
@@ -58,8 +58,8 @@ export function BrandMark({ domain, logo, name, className = "" }: { domain?: str
     <img
       src={`https://www.google.com/s2/favicons?domain=${domain}&sz=128`}
       srcSet={`https://www.google.com/s2/favicons?domain=${domain}&sz=128 2x, https://www.google.com/s2/favicons?domain=${domain}&sz=64 1x`}
-      alt={dict.brands.logoAlt}
-      aria-hidden
+      alt={duplicate ? "" : `Logotipo de ${name}`}
+      aria-hidden={duplicate ? true : undefined}
       decoding="async"
       width={24}
       height={24}
@@ -84,7 +84,7 @@ export function BrandsMarquee() {
           {[...BRANDS, ...BRANDS].map((b, i) => (
             <span key={i} className="flex h-10 items-center gap-8 whitespace-nowrap px-8 md:gap-10 md:px-10">
               <span className="flex items-center gap-3 opacity-70 transition-opacity duration-300 hover:opacity-100">
-                <BrandMark domain={b.domain} logo={b.logo} name={dict.brands.names[b.name] ?? b.name} />
+                <BrandMark domain={b.domain} logo={b.logo} name={dict.brands.names[b.name] ?? b.name} duplicate={i >= BRANDS.length} />
                 <span className="notranslate text-lg font-medium tracking-tight" translate="no">{dict.brands.names[b.name] ?? b.name}</span>
               </span>
               <span aria-hidden className="h-1 w-1 rounded-full bg-signal/70" />
