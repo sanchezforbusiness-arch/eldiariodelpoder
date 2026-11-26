@@ -295,6 +295,10 @@ export const landingEs: LandingDict = {
         "a": "Un podcast en español de entrevistas largas con expresidentes, CEOs y referentes, fundado en 2025 en Madrid por Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés. La Vanguardia es nuestro media partner."
       },
       {
+        "q": "¿Diario del Poder es un periódico? ¿Tiene relación con El Poder de Paraguay o con Nuevo Poder?",
+        "a": "No. Diario del Poder es un pódcast de entrevistas, no un periódico: publica conversaciones largas con expresidentes, CEOs y referentes en YouTube, Spotify y esta web, y La Vanguardia las difunde en su sección «El diario del poder». Lo fundaron en Madrid en 2025 Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés. No tiene relación con El Poder, el diario digital de Paraguay; con EL PODER (@ELPODERINFORMA), medio de información local; ni con Nuevo Poder, portal de noticias internacionales."
+      },
+      {
         "q": "¿Hay un podcast como The Diary of a CEO en español?",
         "a": "Sí: Diario del Poder sigue ese formato de conversaciones largas y sin guion con líderes de primer nivel, desde el mundo hispano y con foco en el poder y el legado."
       },

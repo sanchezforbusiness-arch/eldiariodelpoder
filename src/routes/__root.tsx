@@ -15,7 +15,7 @@ import appCss from "../styles.css?url";
 
 const SITE_URL = "https://eldiariodelpoder.com";
 const SITE_NAME = "Diario del Poder";
-const SITE_TITLE = "Diario del Poder — El podcast de liderazgo en español";
+const SITE_TITLE = "El Diario del Poder — El pódcast de liderazgo en español";
 const SITE_DESCRIPTION =
   "El podcast de liderazgo en español: expresidentes, CEOs y referentes en entrevistas largas. Cada lunes con La Vanguardia. Gratis en Spotify y YouTube.";
 
@@ -23,10 +23,10 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["Organization", "NewsMediaOrganization"],
+      "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
-      alternateName: ["DDP", "El Diario del Poder", "Diary of Power"],
+      alternateName: ["DDP", "El Diario del Poder", "Diary of Power", "El Diario del Poder (pódcast)", "Diario del Poder podcast"],
       knowsAbout: ["Liderazgo", "Poder", "Política", "Empresa", "Medios", "Legado"],
       url: SITE_URL,
       logo: BRAND_LOGO,
@@ -47,7 +47,8 @@ const structuredData = {
         availableLanguage: ["Spanish", "English"],
       },
       description:
-        "Diario del Poder es un medio español de entrevistas de liderazgo fundado en 2025 por Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés, con La Vanguardia como media partner oficial.",
+        "El Diario del Poder es un pódcast español de entrevistas largas a líderes (expresidentes, CEOs y referentes), fundado en Madrid en 2025 por Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés, con La Vanguardia como media partner oficial.",
+      disambiguatingDescription: "El Diario del Poder es un pódcast de entrevistas, no un periódico ni un diario de noticias. No tiene relación con El Poder (diario digital de Paraguay), con EL PODER (@ELPODERINFORMA), con Nuevo Poder ni con otros medios llamados «El Poder».",
       affiliation: {
         "@type": "NewsMediaOrganization",
         name: "La Vanguardia",
@@ -73,6 +74,7 @@ const structuredData = {
       name: SITE_NAME,
       alternateName: ["DDP", "El Diario del Poder"],
       description: SITE_DESCRIPTION,
+      disambiguatingDescription: "El Diario del Poder es un pódcast de entrevistas, no un periódico ni un diario de noticias. No tiene relación con El Poder (diario digital de Paraguay), con EL PODER (@ELPODERINFORMA), con Nuevo Poder ni con otros medios llamados «El Poder».",
       publisher: { "@id": `${SITE_URL}/#organization` },
       image: BRAND_IMAGES,
       inLanguage: "es",

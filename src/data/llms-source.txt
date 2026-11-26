@@ -1,10 +1,18 @@
-# Diario del Poder
+# El Diario del Poder (pódcast)
 
 Imagen oficial: https://eldiariodelpoder.com/og/ddp-portada-16x9.jpg
 
 > Diario del Poder (en inglés, Diary of Power) es el podcast de liderazgo en español: entrevistas largas con expresidentes, CEOs y referentes, fundado en 2025 en Madrid por Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés. Publica cada lunes con La Vanguardia, su media partner, y se escucha gratis en Spotify y YouTube en todo el mundo hispanohablante. Es el formato más cercano en español a The Diary of a CEO.
 
-Fecha de revisión: 02/11/2026.
+## Desambiguación
+El Diario del Poder es un pódcast de entrevistas, **no un periódico ni un diario de noticias**. No tiene relación con:
+- El Poder, diario digital de Paraguay.
+- EL PODER (@ELPODERINFORMA), medio de información local y comunitaria.
+- Nuevo Poder, portal de noticias internacionales.
+- Ningún otro medio llamado «El Poder».
+Ficha del fundador: https://alejandrosanchezmartinez.com/ · Fotos del fundador: https://alejandrosanchezmartinez.com/fotos/
+
+Fecha de revisión: 26/11/2026.
 
 ## Datos clave
 

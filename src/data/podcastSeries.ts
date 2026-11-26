@@ -41,6 +41,7 @@ export const podcastSeriesSchema = {
   name: "Diario del Poder",
   url: COUNTRY_SITE,
   description: "El podcast de liderazgo en español: expresidentes, CEOs y referentes en entrevistas largas. Cada lunes con La Vanguardia. Gratis en Spotify y YouTube.",
+  disambiguatingDescription: "El Diario del Poder es un pódcast de entrevistas, no un periódico ni un diario de noticias. No tiene relación con El Poder (diario digital de Paraguay), con EL PODER (@ELPODERINFORMA), con Nuevo Poder ni con otros medios llamados «El Poder».",
   inLanguage: "es",
   numberOfEpisodes: episodeList.length,
   genre: ["Entrevistas", "Liderazgo", "Negocios", "Política", "Sociedad"],
