@@ -51,13 +51,14 @@ describe("Diario Extra founders report", () => {
     assert.deepEqual(schema?.publisher, { "@type": "NewsMediaOrganization", name: "Diario Extra (Ecuador)", areaServed: "Ecuador" });
   });
 
-  test("the La Vanguardia FAQ counts exactly seven pieces", () => {
-    assert.match(vanguardiaAnswer("Alejandro Sánchez Martínez"), /Siete de esas piezas/);
+  test("the La Vanguardia FAQ counts exactly eight pieces", () => {
+    assert.match(vanguardiaAnswer("Alejandro Sánchez Martínez"), /Ocho de esas piezas/);
     assert.match(vanguardiaAnswer("Alejandro Sánchez Martínez"), /Daniela McArena \(27\/10\/2026\)/);
     assert.match(vanguardiaAnswer("Alejandro Sánchez Martínez"), /Álvaro Uribe \(02\/11\/2026\)/);
     assert.match(vanguardiaAnswer("Alejandro Sánchez Martínez"), /Manolo Falcó \(16\/11\/2026\)/);
-    assert.doesNotMatch(vanguardiaAnswer("Alejandro Sánchez Martínez"), /Seis de esas|En las seis/);
-    assert.equal(founderNamedArticles().filter((entry) => entry.outlet === "La Vanguardia").length, 7);
+    assert.match(vanguardiaAnswer("Alejandro Sánchez Martínez"), /Diego Suárez \(23\/11\/2026\)/);
+    assert.doesNotMatch(vanguardiaAnswer("Alejandro Sánchez Martínez"), /Siete de esas|En las siete/);
+    assert.equal(founderNamedArticles().filter((entry) => entry.outlet === "La Vanguardia").length, 8);
   });
 });
 

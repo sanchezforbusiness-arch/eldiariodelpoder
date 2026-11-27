@@ -45,7 +45,7 @@ describe("Daniela verified episode data", () => {
     assert.equal(uribe?.chapters?.length, 12);
     assert.equal(uribe?.quotes?.length, 10);
     assert.equal(uribe?.faq?.length, 5);
-    assert.equal(episodeList.length, 14);
+    assert.equal(episodeList.length, 15);
   });
   test("other ten episodes do not gain optional sections", () => {
     const others = episodeList.filter((entry) => entry.episodeNumber < 11);
@@ -98,7 +98,7 @@ describe("Isaac Querub episode 13 is published", () => {
     assert.equal(ep?.chapters?.length, 19);
     assert.equal(ep?.quotes?.length, 11);
     assert.equal(ep?.faq?.length, 5);
-    assert.equal(episodeList.length, 14);
+    assert.equal(episodeList.length, 15);
   });
   test("quotes use the corrected seconds", () => {
     const ep = episodeList.find((e) => e.episodeNumber === 13);
@@ -108,9 +108,8 @@ describe("Isaac Querub episode 13 is published", () => {
 
 describe("Manolo Falcó episode 14", () => {
   const ep = episodeList.find((e) => e.episodeNumber === 14);
-  test("episode 14 is the most recent with the verified date, video and duration", () => {
+  test("episode 14 keeps the verified date, video and duration", () => {
     assert.ok(ep);
-    assert.equal(episodeList[0], ep);
     assert.equal(ep.slug, "manolo-falco-como-construir-una-carrera-de-exito-sin-perder-tus-valores");
     assert.equal(ep.date, "2026-11-16");
     assert.equal(ep.youtubeId, "SOnC06oWQ0w");
@@ -151,4 +150,26 @@ describe("personal interview links", () => {
   test("Falcó uses manolo-falco", () => {assert.equal(personalInterviewUrl("manuel-falco"), "https://alejandrosanchezmartinez.com/entrevistas/manolo-falco/");});
   test("Daniela uses daniela-mcarena", () => {assert.equal(personalInterviewUrl("daniela-macarena"), "https://alejandrosanchezmartinez.com/entrevistas/daniela-mcarena/");});
   test("no guest means no personal link", () => {assert.equal(personalInterviewUrl(), undefined);});
+});
+
+describe("Diego Suárez episode 15", () => {
+  const ep = episodeList.find((e) => e.episodeNumber === 15);
+  test("episode 15 is the most recent with the verified data", () => {
+    assert.ok(ep);
+    assert.equal(episodeList[0], ep);
+    assert.equal(ep.slug, "diego-suarez-como-vivir-mas-y-mejor-las-claves-de-la-longevidad");
+    assert.equal(ep.date, "2026-11-23");
+    assert.equal(ep.youtubeId, "hbAYYXzxhOU");
+    assert.equal(isoDuration(ep.duration), "PT1H36M29S");
+    assert.equal(ep.durationSeconds, 5789);
+    assert.equal(episodeClips(ep).length, 32);
+    assert.deepEqual(ep.quotes?.map((q) => q.start), [160,514,529,538,1129,1278,1384,3451,5456,5719,5734]);
+    assert.equal(ep.faq?.length, 5);
+  });
+  test("guest has no birth data and links to the founder's page", () => {
+    const guest = getGuestBySlug("diego-suarez-liceras");
+    assert.ok(guest);
+    assert.equal(guest.birthDate, undefined);
+    assert.equal(personalInterviewUrl("diego-suarez-liceras"), "https://alejandrosanchezmartinez.com/entrevistas/diego-suarez/");
+  });
 });

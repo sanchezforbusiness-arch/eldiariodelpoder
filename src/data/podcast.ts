@@ -13,6 +13,7 @@ import { danielaChapters, danielaQuotes, danielaFaq } from "./danielaEpisode";
 import { uribeChapters, uribeQuotes, uribeFaq } from "./uribeEpisode";
 import { querubChapters, querubQuotes, querubFaq } from "./querubEpisode";
 import { falcoChapters, falcoQuotes, falcoFaq } from "./falcoEpisode";
+import { suarezChapters, suarezQuotes, suarezFaq } from "./suarezEpisode";
 
 const jordiJuanImg = jordiJuanAssetEp.url;
 
@@ -51,6 +52,28 @@ export type EpisodeEntry = {
 };
 
 const episodesRaw: Omit<EpisodeEntry, "n">[] = [
+  {
+    episodeNumber: 15,
+    image: "https://i.ytimg.com/vi/hbAYYXzxhOU/maxresdefault.jpg",
+    slug: "diego-suarez-como-vivir-mas-y-mejor-las-claves-de-la-longevidad",
+    youtubeId: "hbAYYXzxhOU",
+    guestSlug: "diego-suarez-liceras",
+    transcript: [],
+    guest: "Diego Suárez",
+    role: "Presidente de COEUS Retroaging",
+    date: "2026-11-23",
+    duration: "1h 36m 29s",
+    durationSeconds: 5789,
+    chapters: suarezChapters,
+    quotes: suarezQuotes,
+    faq: suarezFaq,
+    seoTitle: "Diego Suárez: las claves de la longevidad | Diario del Poder",
+    seoDescription: "Diego Suárez, presidente de COEUS Retroaging, habla de éxito, fracaso, poder y longevidad: edad biológica, nutrición, fuerza, sol y sueño.",
+    videoTitle: "Cómo vivir más y mejor: las claves de la longevidad con Diego Suárez | El Diario Del Poder",
+    title: "Cómo vivir más y mejor: las claves de la longevidad",
+    url: "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261123/11691342/diego-suarez-millon-euros-negocios-longevidad-secreto-exito-tropezarte-cinco-veces-levantarte-seis.html",
+    description: "Diego Suárez Liceras, presidente de COEUS Retroaging, cuenta cómo pasó de una familia humilde y de trabajar en Telefónica con 18 años a ganar su primer millón a los 28, perderlo todo y volver a empezar: «el secreto del éxito es tropezarte cinco veces y levantarte seis». Habla del poder —«cuando tienes demasiado poder, creo que el poder termina corrompiéndote»—, de la diferencia entre lealtad y confianza, de su papel como proveedor de material sanitario durante la pandemia y de longevidad: edad biológica, nutrición, azúcar, ejercicio de fuerza, sol y sueño. Sus opiniones sobre alimentación y salud son valoraciones personales y no sustituyen el consejo médico.",
+  },
   {
     episodeNumber: 14,
     image: "https://i.ytimg.com/vi/SOnC06oWQ0w/maxresdefault.jpg",
@@ -876,6 +899,29 @@ export const guestList: GuestEntry[] = [
       "Baroness Kingsmill es miembro de la House of Lords y consejera de INDITEX, el mayor grupo de distribución de moda del mundo, tras una trayectoria entre la política británica y los consejos de administración europeos.",
       "En Diario del Poder explica cómo funciona la Cámara de los Lores por dentro, cómo se supervisa una compañía de la escala de INDITEX y qué hace que un consejo funcione de verdad.",
       "Reflexiona también sobre el poder desde dos trincheras: la regulación y la empresa, y sobre el papel de las mujeres en los órganos de dirección.",
+    ],
+  },
+  {
+    slug: "diego-suarez-liceras",
+    name: "Diego Suárez",
+    alternateName: ["Diego Suárez Liceras"],
+    role: "Presidente de COEUS Retroaging",
+    bio: "Empresario español, presidente de COEUS Retroaging, compañía de longevidad y retroenvejecimiento. Antes se dio a conocer con Vin Doré 24K, un proyecto de vinos con oro, y fue proveedor de material sanitario de la Comunidad de Madrid durante la pandemia.",
+    affiliation: [{ name: "COEUS Retroaging" }],
+    youtubeId: "hbAYYXzxhOU",
+    externalUrl: "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261123/11691342/diego-suarez-millon-euros-negocios-longevidad-secreto-exito-tropezarte-cinco-veces-levantarte-seis.html",
+    topics: [
+      "longevidad",
+      "COEUS Retroaging",
+      "emprendimiento",
+      "poder",
+      "nutrición",
+      "ejercicio de fuerza",
+    ],
+    summary: [
+      "Diego Suárez Liceras es un empresario español, presidente de COEUS Retroaging, compañía de longevidad y retroenvejecimiento. Antes se dio a conocer con Vin Doré 24K, un proyecto de vinos con oro, y fue proveedor de material sanitario de la Comunidad de Madrid durante la pandemia.",
+      "Empezó a trabajar con 18 años en telecomunicaciones (Telefónica).",
+      "En Diario del Poder: «Cómo vivir más y mejor: las claves de la longevidad» (episodio 15). La entrevista, conducida por Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés, se publicó en YouTube y en La Vanguardia el 23/11/2026. Sus opiniones sobre alimentación y salud son valoraciones personales y no sustituyen el consejo médico.",
     ],
   },
   {

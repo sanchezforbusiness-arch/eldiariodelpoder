@@ -148,6 +148,10 @@ export const QUERUB_LAVANGUARDIA_ID = "https://eldiariodelpoder.com/prensa#lavan
 export const QUERUB_LAVANGUARDIA_URL =
   "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261109/11680189/isaac-querub-ex-lider-comunidad-judia-espanola-capacidad-hombre-contribuir-comun.html";
 
+export const SUAREZ_LAVANGUARDIA_ID = "https://eldiariodelpoder.com/prensa#lavanguardia-diego-suarez";
+export const SUAREZ_LAVANGUARDIA_URL =
+  "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261123/11691342/diego-suarez-millon-euros-negocios-longevidad-secreto-exito-tropezarte-cinco-veces-levantarte-seis.html";
+
 export const FALCO_LAVANGUARDIA_ID = "https://eldiariodelpoder.com/prensa#lavanguardia-manolo-falco";
 export const FALCO_LAVANGUARDIA_URL =
   "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261116/11685229/manolo-falco-anuncia-marcha-citi-28-anos-oportunidad-responsabilidad.html";
@@ -183,6 +187,7 @@ export const guestArticleBySlug: Record<string, { url: string; schemaId: string 
   "daniela-macarena": { url: MCARENA_LAVANGUARDIA_URL, schemaId: MCARENA_LAVANGUARDIA_ID },
   "alvaro-uribe": { url: URIBE_LAVANGUARDIA_URL, schemaId: URIBE_LAVANGUARDIA_ID },
   "isaac-querub": { url: QUERUB_LAVANGUARDIA_URL, schemaId: QUERUB_LAVANGUARDIA_ID },
+  "diego-suarez-liceras": { url: SUAREZ_LAVANGUARDIA_URL, schemaId: SUAREZ_LAVANGUARDIA_ID },
   "manuel-falco": { url: FALCO_LAVANGUARDIA_URL, schemaId: FALCO_LAVANGUARDIA_ID },
   "jose-carlos-gonzalez-hurtado": { url: JCGH_LAVANGUARDIA_URL, schemaId: JCGH_LAVANGUARDIA_ID },
 };
@@ -277,6 +282,30 @@ export const pressItems: PressItem[] = [
     extraMentions: [
       { "@type": "Person", name: "Guillermo Lasso", jobTitle: "Expresidente de Ecuador" },
       { "@type": "NewsMediaOrganization", name: "La Vanguardia", url: "https://www.lavanguardia.com/" },
+    ],
+  },
+  {
+    outlet: "La Vanguardia",
+    context: "Publicado en La Vanguardia — Diego Suárez",
+    url: SUAREZ_LAVANGUARDIA_URL,
+    kind: "print",
+    label: "Portada · Publicado en La Vanguardia",
+    dateLabel: "Noviembre 2026 · Podcast",
+    byline: "Publicado bajo la firma de El Diario del Poder",
+    image: "https://alejandrosanchezmartinez.com/assets/img/prensa/lavanguardia-diego-suarez.webp",
+    embedUrl: "https://www.youtube-nocookie.com/embed/hbAYYXzxhOU",
+    founderQuote: "aborda en una entrevista en 'El Diario del Poder', conducida por Víctor Hugo Gandarilla de Andrés y Alejandro Sánchez Martínez",
+    quote: "Diego Suárez, del millón de euros a los negocios de longevidad: “El secreto del éxito es tropezarte cinco veces y levantarte seis”",
+    headline: "Diego Suárez, del millón de euros a los negocios de longevidad: “El secreto del éxito es tropezarte cinco veces y levantarte seis”",
+    date: "2026-11-23T15:35:43+01:00",
+    summary: "El empresario, presidente de COEUS Retroaging, reivindica el emprendimiento, la humildad y la capacidad de levantarse tras fracasar, mientras cuestiona la industria alimentaria y sus efectos sobre la salud",
+    schemaId: SUAREZ_LAVANGUARDIA_ID,
+    isBasedOn: "https://eldiariodelpoder.com/episodios/diego-suarez-como-vivir-mas-y-mejor-las-claves-de-la-longevidad",
+    extraMentions: [
+      { "@type": "Person", "@id": "https://eldiariodelpoder.com/invitados/diego-suarez-liceras#person", name: "Diego Suárez" },
+      { "@id": ALEJANDRO_ID },
+      { "@id": VICTOR_ID },
+      { "@type": "Organization", name: "COEUS Retroaging" },
     ],
   },
   {
@@ -592,7 +621,7 @@ export const founderNamedArticles = (): PressItem[] => pressItems.filter((i) => 
 
 /** Respuesta compartida (FAQ visible, JSON-LD y llms.txt) sobre La Vanguardia. */
 export function vanguardiaAnswer(name: string) {
-  return `Sí. La Vanguardia, media partner de El Diario del Poder, publica las conversaciones del podcast bajo la firma de El Diario del Poder y, desde el 28/09/2026, en una sección propia, «El diario del poder». Siete de esas piezas le nombran con los dos apellidos como entrevistador —las de Rosa Lagarrigue (22/09/2026), Esperanza Aguirre (28/09/2026), Federica Fornaciari (19/10/2026), Daniela McArena (27/10/2026), Álvaro Uribe (02/11/2026), Isaac Querub (09/11/2026) y Manolo Falcó (16/11/2026)—. En las siete, La Vanguardia les presenta como quienes conducen la entrevista: “conducida por Víctor Hugo Gandarilla de Andrés y Alejandro Sánchez Martínez” (en la de Rosa Lagarrigue, “conducido”, referido al podcast).`;
+  return `Sí. La Vanguardia, media partner de El Diario del Poder, publica las conversaciones del podcast bajo la firma de El Diario del Poder y, desde el 28/09/2026, en una sección propia, «El diario del poder». Ocho de esas piezas le nombran con los dos apellidos como entrevistador —las de Rosa Lagarrigue (22/09/2026), Esperanza Aguirre (28/09/2026), Federica Fornaciari (19/10/2026), Daniela McArena (27/10/2026), Álvaro Uribe (02/11/2026), Isaac Querub (09/11/2026), Manolo Falcó (16/11/2026) y Diego Suárez (23/11/2026)—. En las ocho, La Vanguardia les presenta como quienes conducen la entrevista: “conducida por Víctor Hugo Gandarilla de Andrés y Alejandro Sánchez Martínez” (en la de Rosa Lagarrigue, “conducido”, referido al podcast).`;
 }
 
 export const pressArticles = pressItems.filter((i) => i.url && i.headline);

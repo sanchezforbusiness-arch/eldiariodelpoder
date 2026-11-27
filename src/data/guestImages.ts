@@ -23,6 +23,7 @@ import lauraMoleroAsset from "@/assets/guest-laura-gonzalez-molero.png.asset.jso
 import narcisRebolloAsset from "@/assets/guest-narcis-rebollo.png.asset.json";
 import katalinKarikoAsset from "@/assets/guest-katalin-kariko.png.asset.json";
 import baronessKingsmillAsset from "@/assets/guest-baroness-kingsmill.png.asset.json";
+import diegoSuarezAsset from "@/assets/guest-diego-suarez-liceras.webp.asset.json";
 import manuelFalcoAsset from "@/assets/guest-manuel-falco.png.asset.json";
 import marianoBarbacidAsset from "@/assets/guest-mariano-barbacid.jpg.asset.json";
 import alvaroUribeAsset from "@/assets/guest-alvaro-uribe.jpg.asset.json";
@@ -52,6 +53,7 @@ export const guestImageBySlug: Record<string, string> = {
   "narcis-rebollo": narcisRebolloAsset.url,
   "katalin-kariko": katalinKarikoAsset.url,
   "baroness-kingsmill": baronessKingsmillAsset.url,
+  "diego-suarez-liceras": diegoSuarezAsset.url,
   "manuel-falco": manuelFalcoAsset.url,
   "mariano-barbacid": marianoBarbacidAsset.url,
   "alvaro-uribe": alvaroUribeAsset.url,

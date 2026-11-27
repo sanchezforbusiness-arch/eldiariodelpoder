@@ -42,6 +42,6 @@ export function guestBooks(guest: GuestEntry) {
 /** Canonical personal-site interview paths, including the two editorial slug exceptions. */
 export function personalInterviewUrl(guestSlug?: string) {
   if (!guestSlug) return undefined;
-  const slug = guestSlug === "manuel-falco" ? "manolo-falco" : guestSlug === "daniela-macarena" ? "daniela-mcarena" : guestSlug;
+  const slug = guestSlug === "manuel-falco" ? "manolo-falco" : guestSlug === "diego-suarez-liceras" ? "diego-suarez" : guestSlug === "daniela-macarena" ? "daniela-mcarena" : guestSlug;
   return `https://alejandrosanchezmartinez.com/entrevistas/${slug}/`;
 }
