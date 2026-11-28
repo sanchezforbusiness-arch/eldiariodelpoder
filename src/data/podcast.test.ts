@@ -45,7 +45,7 @@ describe("Daniela verified episode data", () => {
     assert.equal(uribe?.chapters?.length, 12);
     assert.equal(uribe?.quotes?.length, 10);
     assert.equal(uribe?.faq?.length, 5);
-    assert.equal(episodeList.length, 15);
+    assert.equal(episodeList.length, 16);
   });
   test("other ten episodes do not gain optional sections", () => {
     const others = episodeList.filter((entry) => entry.episodeNumber < 11);
@@ -98,7 +98,7 @@ describe("Isaac Querub episode 13 is published", () => {
     assert.equal(ep?.chapters?.length, 19);
     assert.equal(ep?.quotes?.length, 11);
     assert.equal(ep?.faq?.length, 5);
-    assert.equal(episodeList.length, 15);
+    assert.equal(episodeList.length, 16);
   });
   test("quotes use the corrected seconds", () => {
     const ep = episodeList.find((e) => e.episodeNumber === 13);
@@ -156,7 +156,7 @@ describe("Diego Suárez episode 15", () => {
   const ep = episodeList.find((e) => e.episodeNumber === 15);
   test("episode 15 is the most recent with the verified data", () => {
     assert.ok(ep);
-    assert.equal(episodeList[0], ep);
+    assert.equal(episodeList[1], ep);
     assert.equal(ep.slug, "diego-suarez-como-vivir-mas-y-mejor-las-claves-de-la-longevidad");
     assert.equal(ep.date, "2026-11-23");
     assert.equal(ep.youtubeId, "hbAYYXzxhOU");
@@ -171,5 +171,26 @@ describe("Diego Suárez episode 15", () => {
     assert.ok(guest);
     assert.equal(guest.birthDate, undefined);
     assert.equal(personalInterviewUrl("diego-suarez-liceras"), "https://alejandrosanchezmartinez.com/entrevistas/diego-suarez/");
+  });
+});
+
+describe("José Manuel Villarejo episode 16", () => {
+  const ep = episodeList.find((e) => e.episodeNumber === 16);
+  test("episode 16 is the most recent with the verified data", () => {
+    assert.ok(ep);
+    assert.equal(episodeList[0], ep);
+    assert.equal(ep.slug, "jose-manuel-villarejo-rompe-su-silencio");
+    assert.equal(isoDuration(ep.duration), "PT1H34M1S");
+    assert.deepEqual(ep.quotes?.map((q) => q.start), [1232,1507,1780,2609,4820,4930,5533]);
+    assert.equal(ep.chapters?.length, 22);
+    assert.equal(ep.faq?.length, 5);
+  });
+  test("guest is published, without birth year, and links to the founder's page", () => {
+    const guest = getGuestBySlug("jose-manuel-villarejo");
+    assert.ok(guest);
+    assert.equal(guest.interviewStatus, undefined);
+    assert.equal(guest.birthDate, undefined);
+    assert.ok(!JSON.stringify(guest).includes("1951"));
+    assert.equal(personalInterviewUrl("jose-manuel-villarejo"), "https://alejandrosanchezmartinez.com/entrevistas/jose-manuel-villarejo/");
   });
 });

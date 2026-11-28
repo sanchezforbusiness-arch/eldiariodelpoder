@@ -14,6 +14,7 @@ import { uribeChapters, uribeQuotes, uribeFaq } from "./uribeEpisode";
 import { querubChapters, querubQuotes, querubFaq } from "./querubEpisode";
 import { falcoChapters, falcoQuotes, falcoFaq } from "./falcoEpisode";
 import { suarezChapters, suarezQuotes, suarezFaq } from "./suarezEpisode";
+import { villarejoChapters, villarejoQuotes, villarejoFaq, VILLAREJO_BIO } from "./villarejoEpisode";
 
 const jordiJuanImg = jordiJuanAssetEp.url;
 
@@ -52,6 +53,28 @@ export type EpisodeEntry = {
 };
 
 const episodesRaw: Omit<EpisodeEntry, "n">[] = [
+  {
+    episodeNumber: 16,
+    image: "https://i.ytimg.com/vi/lzd1-XZZihM/maxresdefault.jpg",
+    slug: "jose-manuel-villarejo-rompe-su-silencio",
+    youtubeId: "lzd1-XZZihM",
+    guestSlug: "jose-manuel-villarejo",
+    transcript: [],
+    guest: "José Manuel Villarejo",
+    role: "Excomisario del Cuerpo Nacional de Policía",
+    date: "2026-11-26",
+    duration: "1h 34m 01s",
+    durationSeconds: 5641,
+    chapters: villarejoChapters,
+    quotes: villarejoQuotes,
+    faq: villarejoFaq,
+    seoTitle: "Entrevista a Villarejo: Pedro Sánchez, el CNI y las cloacas del Estado | Diario del Poder",
+    seoDescription: "Entrevista completa a José Manuel Villarejo: el excomisario rompe su silencio sobre Pedro Sánchez, el CNI, la Corona y las cloacas del Estado.",
+    videoTitle: "Villarejo rompe su silencio: Pedro Sánchez, el CNI y las cloacas del Estado | El Diario Del Poder",
+    title: "Villarejo rompe su silencio: Pedro Sánchez, el CNI y las cloacas del Estado",
+    url: "https://www.youtube.com/watch?v=lzd1-XZZihM",
+    description: "José Manuel Villarejo, excomisario del Cuerpo Nacional de Policía, rompe su silencio en El Diario del Poder: cuenta su versión sobre las cloacas del Estado, el CNI, Pedro Sánchez, la Corona, los audios, su detención y los años en prisión. Desde su entrada en la policía en los años setenta y el 23-F visto desde una comisaría hasta el informe Veritas, Corinna, Ceuta y Marruecos y aquello de lo que se arrepiente. Las afirmaciones son del entrevistado y se publican como su versión de los hechos. Entrevista íntegra, sin cortes.",
+  },
   {
     episodeNumber: 15,
     image: "https://i.ytimg.com/vi/hbAYYXzxhOU/maxresdefault.jpg",
@@ -1058,13 +1081,14 @@ export const guestList: GuestEntry[] = [
     slug: "jose-manuel-villarejo",
     name: "José Manuel Villarejo",
     role: "Excomisario del Cuerpo Nacional de Policía",
-    bio: "Comisario jubilado del Cuerpo Nacional de Policía, donde trabajó durante décadas en el ámbito de la información. Nació en El Carpio (Córdoba) en 1951.",
-    interviewStatus: "recorded",
+    bio: VILLAREJO_BIO,
     birthPlace: "El Carpio, Córdoba",
-    topics: ["policía", "inteligencia", "poder", "justicia", "política española"],
+    youtubeId: "lzd1-XZZihM",
+    topics: ["policía", "inteligencia", "CNI", "cloacas del Estado", "justicia", "política española"],
     summary: [
-      "José Manuel Villarejo es comisario jubilado del Cuerpo Nacional de Policía. Nacido en El Carpio (Córdoba) en 1951, ingresó en la Policía en los años setenta y trabajó durante décadas en el ámbito de la información.",
-      "En Diario del Poder habla de su trayectoria y de cómo se ve el poder desde los servicios de información policial.",
+      "José Manuel Villarejo es excomisario del Cuerpo Nacional de Policía; entró en el cuerpo en los años setenta y trabajó durante décadas como agente encubierto.",
+      "La Audiencia Nacional le ha condenado en varias piezas del caso Tándem y le ha absuelto en otras.",
+      "En Diario del Poder: «Villarejo rompe su silencio» (episodio 16), entrevista conducida por Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés en el restaurante Finca La Espiga y publicada el 26/11/2026. Las afirmaciones son del entrevistado y se publican como su versión de los hechos.",
     ],
   },
 ];
