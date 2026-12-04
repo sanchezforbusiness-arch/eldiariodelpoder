@@ -38,7 +38,7 @@ export const founderVictor = {
 export const podcastSeriesSchema = {
   "@type": "PodcastSeries",
   "@id": `${COUNTRY_SITE}/#podcastseries`,
-  name: "Diario del Poder",
+  name: "El Diario del Poder",
   url: COUNTRY_SITE,
   description: "El podcast de liderazgo en español: expresidentes, CEOs y referentes en entrevistas largas. Cada lunes con La Vanguardia. Gratis en Spotify y YouTube.",
   disambiguatingDescription: "El Diario del Poder es un pódcast de entrevistas, no un periódico ni un diario de noticias. No tiene relación con El Poder (diario digital de Paraguay), con EL PODER (@ELPODERINFORMA), con Nuevo Poder ni con otros medios llamados «El Poder».",
@@ -46,7 +46,7 @@ export const podcastSeriesSchema = {
   numberOfEpisodes: episodeList.length,
   genre: ["Entrevistas", "Liderazgo", "Negocios", "Política", "Sociedad"],
   image: BRAND_IMAGES,
-  alternateName: ["El Diario del Poder", "Diary of Power"],
+  alternateName: ["Diario del Poder", "Diary of Power"],
   countryOfOrigin: { "@type": "Country", name: "España" },
   audience: { "@type": "Audience", geographicArea: countryList.map((country) => ({ "@type": "Country", name: country.name })) },
   publisher: { "@type": "Organization", "@id": `${COUNTRY_SITE}/#organization` },

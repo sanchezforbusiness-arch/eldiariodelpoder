@@ -132,9 +132,9 @@ export type LandingDict = {
 
 export const landingEs: LandingDict = {
   "meta": {
-    "title": "Diario del Poder — Entrevistas con jefes de Estado y CEOs",
+    "title": "El Diario del Poder — Entrevistas con jefes de Estado y CEOs",
     "description": "Entrevistas largas con jefes de Estado, CEOs y altos directivos. Conversaciones sin guion, grabadas en Madrid y publicadas sin recortes.",
-    "ogTitle": "Diario del Poder — Entrevistas con jefes de Estado y CEOs",
+    "ogTitle": "El Diario del Poder — Entrevistas con jefes de Estado y CEOs",
     "ogDescription": "Entrevistas largas con jefes de Estado, CEOs y altos directivos. Sin guion, sin recortes.",
     "ogLocale": "es_ES"
   },
@@ -324,7 +324,7 @@ export const landingEs: LandingDict = {
     "label": "Hablemos"
   },
   "nav": {
-    "brand": "Diario del Poder",
+    "brand": "El Diario del Poder",
     "labels": {
       "/episodios": "Episodios",
       "/invitados": "Invitados",
@@ -391,7 +391,7 @@ export const landingEs: LandingDict = {
       "chile": "Chile",
       "venezuela": "Venezuela"
     },
-    "copyright": "Diario del Poder",
+    "copyright": "El Diario del Poder",
     "copyrightSymbol": "©",
     "alejandro": "Alejandro Sánchez Martínez",
     "victor": "Víctor Hugo Gandarilla de Andrés",

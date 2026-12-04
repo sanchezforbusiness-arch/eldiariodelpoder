@@ -14,7 +14,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import appCss from "../styles.css?url";
 
 const SITE_URL = "https://eldiariodelpoder.com";
-const SITE_NAME = "Diario del Poder";
+const SITE_NAME = "El Diario del Poder";
 const SITE_TITLE = "El Diario del Poder — El pódcast de liderazgo en español";
 const SITE_DESCRIPTION =
   "El podcast de liderazgo en español: expresidentes, CEOs y referentes en entrevistas largas. Cada lunes con La Vanguardia. Gratis en Spotify y YouTube.";
@@ -26,7 +26,7 @@ const structuredData = {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
-      alternateName: ["DDP", "El Diario del Poder", "Diary of Power", "El Diario del Poder (pódcast)", "Diario del Poder podcast"],
+      alternateName: ["DDP", "Diario del Poder", "Diary of Power", "El Diario del Poder (pódcast)", "Diario del Poder podcast"],
       knowsAbout: ["Liderazgo", "Poder", "Política", "Empresa", "Medios", "Legado"],
       url: SITE_URL,
       logo: BRAND_LOGO,
@@ -72,7 +72,7 @@ const structuredData = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: SITE_NAME,
-      alternateName: ["DDP", "El Diario del Poder"],
+      alternateName: ["DDP", "Diario del Poder"],
       description: SITE_DESCRIPTION,
       disambiguatingDescription: "El Diario del Poder es un pódcast de entrevistas, no un periódico ni un diario de noticias. No tiene relación con El Poder (diario digital de Paraguay), con EL PODER (@ELPODERINFORMA), con Nuevo Poder ni con otros medios llamados «El Poder».",
       publisher: { "@id": `${SITE_URL}/#organization` },

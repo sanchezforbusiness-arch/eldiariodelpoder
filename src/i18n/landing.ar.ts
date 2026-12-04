@@ -66,7 +66,7 @@ export const landingAr: LandingDict = {
   },
   floatingCta: { label: "لنتحدّث" },
   nav: {
-    brand: "Diario del Poder", labels: { "/episodios": "الحلقات", "/invitados": "الضيوف", "/nosotros": "من نحن", "/manifiesto": "البيان", "/newsletter": "النشرة", "club": "النادي", "/prensa": "الصحافة", "/patrocinadores": "الرعاة", "/agenda": "احجز مكالمة" },
+    brand: "El Diario del Poder", labels: { "/episodios": "الحلقات", "/invitados": "الضيوف", "/nosotros": "من نحن", "/manifiesto": "البيان", "/newsletter": "النشرة", "club": "النادي", "/prensa": "الصحافة", "/patrocinadores": "الرعاة", "/agenda": "احجز مكالمة" },
     menuLabel: "القائمة", languageLabel: "تغيير اللغة", languageNames: landingEs.nav.languageNames,
   },
   footer: {
@@ -74,7 +74,7 @@ export const landingAr: LandingDict = {
     labels: { "/podcast-de-liderazgo-en-espanol": "البودكاست", "/episodios": "الحلقات", "/invitados": "الضيوف", "/newsletter": "النشرة", "club": "El Club del Poder", "/nosotros": "من نحن", "/manifiesto": "البيان", "/prensa": "الصحافة", "/patrocinadores": "الرعاة", "/agenda": "احجز مكالمة" },
     listenLabel: "استمع", socialLabels: landingEs.footer.socialLabels, countriesLabel: "الدول الناطقة بالإسبانية", allCountries: "جميع الدول",
     countryNames: { mexico: "المكسيك", colombia: "كولومبيا", argentina: "الأرجنتين", espana: "إسبانيا", "estados-unidos": "الولايات المتحدة", peru: "بيرو", chile: "تشيلي", venezuela: "فنزويلا" },
-    copyright: "Diario del Poder", copyrightSymbol: "©", alejandro: "Alejandro Sánchez Martínez", victor: "Víctor Hugo Gandarilla de Andrés", founderSeparator: " · ",
+    copyright: "El Diario del Poder", copyrightSymbol: "©", alejandro: "Alejandro Sánchez Martínez", victor: "Víctor Hugo Gandarilla de Andrés", founderSeparator: " · ",
   },
   linkPrefix: "/ar",
   guestRoleBySlug: {

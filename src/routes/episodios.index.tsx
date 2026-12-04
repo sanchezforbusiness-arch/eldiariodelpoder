@@ -49,7 +49,7 @@ export const Route = createFileRoute("/episodios/")({
               episodeNumber: e.episodeNumber,
               partOfSeries: {
 "@type": "PodcastSeries",
-                name: "Diario del Poder",
+                name: "El Diario del Poder",
                 url: "https://eldiariodelpoder.com/",
               },
               actor: { "@type": "Person", name: e.guest },

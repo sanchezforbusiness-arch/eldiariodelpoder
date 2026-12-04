@@ -50,7 +50,7 @@ export const Route = createFileRoute("/invitados/")({
               url: `https://eldiariodelpoder.com/invitados/${g.slug}`,
               subjectOf: {
                 "@type": "PodcastSeries",
-                name: "Diario del Poder",
+                name: "El Diario del Poder",
                 url: "https://eldiariodelpoder.com/",
               },
             },

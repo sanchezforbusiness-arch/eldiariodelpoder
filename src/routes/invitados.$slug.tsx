@@ -160,7 +160,7 @@ export const Route = createFileRoute("/invitados/$slug")({
                 inLanguage: "es-ES",
                 ...(ep?.date ? { datePublished: ep.date } : {}),
                 ...(ep?.episodeNumber ? { episodeNumber: ep.episodeNumber } : {}),
-                partOfSeries: { "@type": "PodcastSeries", name: "Diario del Poder", url: `${SITE}/` },
+                partOfSeries: { "@type": "PodcastSeries", name: "El Diario del Poder", url: `${SITE}/` },
                 ...(guest.youtubeId
                   ? {
                       associatedMedia: {

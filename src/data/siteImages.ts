@@ -18,7 +18,7 @@ export const ogImageMeta = [
   { name: "twitter:image", content: OG_IMAGE },
   { name: "twitter:image:alt", content: OG_IMAGE_ALT },
   { name: "twitter:card", content: "summary_large_image" },
-  { property: "og:site_name", content: "Diario del Poder" },
+  { property: "og:site_name", content: "El Diario del Poder" },
 ];
 
 export function homeWebPage(url: string, id: string, name: string, description: string, inLanguage: string) {

@@ -4,9 +4,9 @@ import { landingEs, type LandingDict } from "./landing";
 // English edition of the home landing. Hand-translated; the interviews themselves are in Spanish.
 export const landingEn: LandingDict = {
   meta: {
-    title: "Diario del Poder — The Spanish-language leadership podcast",
+    title: "El Diario del Poder — The Spanish-language leadership podcast",
     description: "Long-form interviews in Spanish with former heads of state, CEOs and leading figures. Recorded in Madrid, published every Monday with La Vanguardia.",
-    ogTitle: "Diario del Poder (Diary of Power) — Leadership podcast in Spanish",
+    ogTitle: "El Diario del Poder (Diary of Power) — Leadership podcast in Spanish",
     ogDescription: "Former heads of state, CEOs and leading figures in long-form, unscripted conversations. Recorded in Madrid, in Spanish.",
     ogLocale: "en_US",
   },
@@ -75,7 +75,7 @@ export const landingEn: LandingDict = {
   },
   floatingCta: { label: "Let's talk" },
   nav: {
-    brand: "Diario del Poder",
+    brand: "El Diario del Poder",
     labels: { "/episodios": "Episodes", "/invitados": "Guests", "/nosotros": "About us", "/manifiesto": "Manifesto", "/newsletter": "Newsletter", "club": "Club", "/prensa": "Press", "/patrocinadores": "Sponsors", "/agenda": "Book a call" },
     menuLabel: "Menu", languageLabel: "Change language", languageNames: landingEs.nav.languageNames,
   },
@@ -84,7 +84,7 @@ export const landingEn: LandingDict = {
     labels: { "/podcast-de-liderazgo-en-espanol": "The podcast", "/episodios": "Episodes", "/invitados": "Guests", "/newsletter": "Newsletter", "club": "El Club del Poder", "/nosotros": "About us", "/manifiesto": "Manifesto", "/prensa": "Press", "/patrocinadores": "Sponsors", "/agenda": "Book a call" },
     listenLabel: "Listen", socialLabels: landingEs.footer.socialLabels, countriesLabel: "Spanish-speaking countries", allCountries: "All countries",
     countryNames: { mexico: "Mexico", colombia: "Colombia", argentina: "Argentina", espana: "Spain", "estados-unidos": "United States", peru: "Peru", chile: "Chile", venezuela: "Venezuela" },
-    copyright: "Diario del Poder", copyrightSymbol: "©", alejandro: "Alejandro Sánchez Martínez", victor: "Víctor Hugo Gandarilla de Andrés", founderSeparator: " · ",
+    copyright: "El Diario del Poder", copyrightSymbol: "©", alejandro: "Alejandro Sánchez Martínez", victor: "Víctor Hugo Gandarilla de Andrés", founderSeparator: " · ",
   },
   linkPrefix: "/en",
   guestRoleBySlug: {

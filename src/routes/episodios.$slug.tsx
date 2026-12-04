@@ -66,7 +66,7 @@ export const Route = createFileRoute("/episodios/$slug")({
             episodeNumber: ep.episodeNumber,
             ...(ep.date ? { datePublished: ep.date } : {}),
             ...(isoDuration(ep.duration) ? { timeRequired: isoDuration(ep.duration) } : {}),
-            partOfSeries: { "@type": "PodcastSeries", "@id": `${SITE}/#podcastseries`, name: "Diario del Poder", url: `${SITE}/` },
+            partOfSeries: { "@type": "PodcastSeries", "@id": `${SITE}/#podcastseries`, name: "El Diario del Poder", url: `${SITE}/` },
             author: { "@id": ALEJANDRO_ID },
             creator: [{ "@id": ALEJANDRO_ID }, { "@id": VICTOR_ID }],
             ...(article
