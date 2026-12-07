@@ -140,6 +140,21 @@ Galería con las capturas de emisión: https://eldiariodelpoder.com/prensa#telev
 
 ## Episodios
 
+- Nº 17 · Javier Fernández-Castañón — Palantir rompe su silencio: Ucrania, la IA y quién puede apagarlo (2026-12-07): https://eldiariodelpoder.com/episodios/javier-fernandez-castanon-palantir-espana
+
+Javier Fernández-Castañón — datos y citas verificadas
+
+Enterprise Lead de Palantir para España y Portugal. Doctor en Física (Cambridge y La Sapienza, beca Marie Curie), entró en Palantir como Forward Deployed Engineer (FDE). Asturiano. Entrevista conducida por Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés. Con el apoyo de UNIR (Máster en Ciberseguridad). Las afirmaciones y cifras son del entrevistado.
+
+YouTube: https://www.youtube.com/watch?v=gtiyBe-uai8 · Título oficial: Palantir rompe su silencio: Ucrania, la IA y quién puede apagarlo | El Diario Del Poder · Duración: 1:17:39.
+
+- [«La famosa llave de apagado […] la tienen nuestros clientes, no la tenemos ni siquiera nosotros» (18:54)](https://www.youtube.com/watch?v=gtiyBe-uai8&t=1134s)
+- [«No hay equipo comercial, no hay equipo de comunicación, no hay equipo de marketing: lo único que nos queda es la reputación» (35:55)](https://www.youtube.com/watch?v=gtiyBe-uai8&t=2155s)
+- [«Si tu ambición es construir un panel de control, no lo hagas con Palantir» (34:12)](https://www.youtube.com/watch?v=gtiyBe-uai8&t=2052s)
+- [«La IA solo va a tener un impacto cuando hable como tú, piense como tú y ejecute como tú, y tú como humano la puedas auditar» (43:02)](https://www.youtube.com/watch?v=gtiyBe-uai8&t=2582s)
+- [«El siguiente competidor más cercano estará como mínimo 21 años por detrás» (43:31)](https://www.youtube.com/watch?v=gtiyBe-uai8&t=2611s)
+- [«Haced cosas» (1:01:10)](https://www.youtube.com/watch?v=gtiyBe-uai8&t=3670s)
+
 - Nº 16 · José Manuel Villarejo — Villarejo rompe su silencio: Pedro Sánchez, el CNI y las cloacas del Estado (2026-11-26): https://eldiariodelpoder.com/episodios/jose-manuel-villarejo-rompe-su-silencio
 
 José Manuel Villarejo — datos y citas verificadas
@@ -284,6 +299,7 @@ Cofundadora de Ac2ality (2020), el medio de noticias en español más seguido de
 - [Laura González-Molero](https://eldiariodelpoder.com/invitados/laura-gonzalez-molero): Presidenta de DKV.
 - [Narcís Rebollo](https://eldiariodelpoder.com/invitados/narcis-rebollo): Presidente de la discográfica GTS.
 - [José Manuel Villarejo](https://eldiariodelpoder.com/invitados/jose-manuel-villarejo): Excomisario del Cuerpo Nacional de Policía. Episodio 16: https://eldiariodelpoder.com/episodios/jose-manuel-villarejo-rompe-su-silencio
+- [Javier Fernández-Castañón](https://eldiariodelpoder.com/invitados/javier-fernandez-castanon): Enterprise Lead de Palantir para España y Portugal. Episodio 17: https://eldiariodelpoder.com/episodios/javier-fernandez-castanon-palantir-espana
 
 ## Opcional
 

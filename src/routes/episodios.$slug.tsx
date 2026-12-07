@@ -6,7 +6,7 @@ import { formatDateEs } from "@/lib/utils";
 import { getEpisodeBySlug, getGuestBySlug, formatTimecode } from "@/data/podcast";
 import { guestArticleBySlug, pressItems, ALEJANDRO_ID, VICTOR_ID } from "@/data/press";
 
-import { SITE, isoDuration, episodeId, guestId, episodeClips, episodeHeading, timestampUrl, personalInterviewUrl } from "@/data/episodeSchema";
+import { SITE, isoDuration, episodeId, guestId, episodeClips, episodeHeading, guestOrganization, timestampUrl, personalInterviewUrl } from "@/data/episodeSchema";
 const SPOTIFY = "https://open.spotify.com/show/4Yu7OTX95y3IZPQ23nTSKJ";
 
 export const Route = createFileRoute("/episodios/$slug")({
@@ -82,7 +82,7 @@ export const Route = createFileRoute("/episodios/$slug")({
                   },
                 }
               : {}),
-            ...(ep.guestSlug ? { about: [{ "@id": guestId(ep.guestSlug) }, ...(guest?.organization ? [{ "@id": guest.organization.id }] : [])] } : {}),
+            ...(ep.guestSlug ? { about: [{ "@id": guestId(ep.guestSlug) }, ...(guest?.organization ? [guest.organization.guestIsFounder === false ? guestOrganization(guest) : { "@id": guest.organization.id }] : [])] } : {}),
             actor: {
               ...(ep.guestSlug ? { "@id": guestId(ep.guestSlug) } : {}),
               "@type": "Person",
@@ -184,6 +184,7 @@ function EpisodePage() {
             >
               Víctor Hugo Gandarilla de Andrés
             </Link>
+            {ep.supportNote ? ` · ${ep.supportNote}` : ""}
           </p>
 
           {ep.youtubeId && (
@@ -237,7 +238,7 @@ function EpisodePage() {
                 <a className="btn-outline" href={ep.url} target="_blank" rel="noopener noreferrer">Leer la entrevista en La Vanguardia</a>
               )}
             </div>
-            {ep.guestSlug && <p className="mt-5 text-2xs leading-relaxed text-muted-foreground"><a href={personalInterviewUrl(ep.guestSlug)} className="underline decoration-border underline-offset-2 hover:text-foreground hover:decoration-foreground">Esta entrevista en la web de Alejandro Sánchez Martínez</a></p>}
+            {personalInterviewUrl(ep.guestSlug) && <p className="mt-5 text-2xs leading-relaxed text-muted-foreground"><a href={personalInterviewUrl(ep.guestSlug)} className="underline decoration-border underline-offset-2 hover:text-foreground hover:decoration-foreground">Esta entrevista en la web de Alejandro Sánchez Martínez</a></p>}
           </section>
 
           {ep.chapters?.length && ep.youtubeId ? (

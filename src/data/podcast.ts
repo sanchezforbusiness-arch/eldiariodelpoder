@@ -14,6 +14,7 @@ import { uribeChapters, uribeQuotes, uribeFaq } from "./uribeEpisode";
 import { querubChapters, querubQuotes, querubFaq } from "./querubEpisode";
 import { falcoChapters, falcoQuotes, falcoFaq } from "./falcoEpisode";
 import { suarezChapters, suarezQuotes, suarezFaq } from "./suarezEpisode";
+import { castanonChapters, castanonQuotes, castanonFaq, CASTANON_BIO } from "./castanonEpisode";
 import { villarejoChapters, villarejoQuotes, villarejoFaq, VILLAREJO_BIO } from "./villarejoEpisode";
 
 const jordiJuanImg = jordiJuanAssetEp.url;
@@ -50,9 +51,40 @@ export type EpisodeEntry = {
   seoDescription?: string;
   videoTitle?: string;
   videoUploadDate?: string;
+  /** H1 literal facilitado; si falta, se compone con invitado y título. */
+  heading?: string;
+  /** Texto alternativo literal de la miniatura; si falta, se usa el del invitado. */
+  imageAlt?: string;
+  /** Línea de apoyo o patrocinio del episodio, tal como se facilitó. */
+  supportNote?: string;
 };
 
 const episodesRaw: Omit<EpisodeEntry, "n">[] = [
+  {
+    episodeNumber: 17,
+    image: "https://i.ytimg.com/vi/gtiyBe-uai8/maxresdefault.jpg",
+    imageAlt: "Javier Fernández-Castañón, de Palantir, en El Diario del Poder",
+    slug: "javier-fernandez-castanon-palantir-espana",
+    youtubeId: "gtiyBe-uai8",
+    guestSlug: "javier-fernandez-castanon",
+    transcript: [],
+    guest: "Javier Fernández-Castañón",
+    role: "Enterprise Lead de Palantir para España y Portugal",
+    date: "2026-12-07",
+    duration: "1h 17m 39s",
+    durationSeconds: 4659,
+    chapters: castanonChapters,
+    quotes: castanonQuotes,
+    faq: castanonFaq,
+    heading: "Javier Fernández-Castañón (Palantir): «Lo único que nos queda es la reputación»",
+    supportNote: "Con el apoyo de UNIR (Máster en Ciberseguridad).",
+    seoTitle: "Palantir España: Javier Fernández-Castañón rompe el silencio | El Diario del Poder",
+    seoDescription: "El responsable de Palantir en España y Portugal explica quién controla su tecnología, sus límites en democracia, Ucrania, la IA y tus datos.",
+    videoTitle: "Palantir rompe su silencio: Ucrania, la IA y quién puede apagarlo | El Diario Del Poder",
+    title: "Palantir rompe su silencio: Ucrania, la IA y quién puede apagarlo",
+    url: "https://www.youtube.com/watch?v=gtiyBe-uai8",
+    description: "¿Quién controla realmente Palantir, la tecnológica más discutida del mundo? Por primera vez, su responsable en España y Portugal, Javier Fernández-Castañón, lo explica en El Diario del Poder: Ucrania, la IA, tus datos y el «kill switch». Palantir lleva 23 años en bolsa sin equipo de comunicación, de marketing ni de ventas. Habla de los límites de Palantir en una democracia, de la soberanía tecnológica europea, del RGPD, del lock-in, de la «ontología» de Palantir y de su consejo a los jóvenes: «Haced cosas». Las afirmaciones y cifras son del entrevistado.",
+  },
   {
     episodeNumber: 16,
     image: "https://i.ytimg.com/vi/lzd1-XZZihM/maxresdefault.jpg",
@@ -352,6 +384,7 @@ export const episodeList: EpisodeEntry[] = [...episodesRaw]
  * Se mantiene a mano: añade, quita o reordena slugs para cambiar la selección.
  */
 export const FEATURED_EPISODE_SLUGS = [
+  "javier-fernandez-castanon-palantir-espana",
   "andres-rodriguez-forbes-lujo-y-poder",
   "jose-maria-aznar-liderar-un-pais",
   "guillermo-lasso-gobernar-en-crisis",
@@ -369,7 +402,7 @@ export type GuestEntry = {
   birthDate?: string;
   birthPlace?: string;
   alumniOf?: { name: string; sameAs?: string };
-  organization?: { id: string; name: string; url: string; foundingDate: string; sameAs: string[]; parentOrganization?: { name: string; sameAs: string[] } };
+  organization?: { id: string; name: string; url: string; foundingDate?: string; /** false cuando el invitado trabaja en la organización pero no la fundó */ guestIsFounder?: boolean; sameAs: string[]; parentOrganization?: { name: string; sameAs: string[] } };
   /** Organizaciones a las que ha estado vinculado (JSON-LD affiliation) */
   affiliation?: { name: string; url?: string }[];
   /** Reconocimiento descrito con precisión (JSON-LD award) */
@@ -1089,6 +1122,23 @@ export const guestList: GuestEntry[] = [
       "José Manuel Villarejo es excomisario del Cuerpo Nacional de Policía; entró en el cuerpo en los años setenta y trabajó durante décadas como agente encubierto.",
       "La Audiencia Nacional le ha condenado en varias piezas del caso Tándem y le ha absuelto en otras.",
       "En Diario del Poder: «Villarejo rompe su silencio» (episodio 16), entrevista conducida por Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés en el restaurante Finca La Espiga y publicada el 26/11/2026. Las afirmaciones son del entrevistado y se publican como su versión de los hechos.",
+    ],
+  },
+  {
+    slug: "javier-fernandez-castanon",
+    name: "Javier Fernández-Castañón",
+    role: "Enterprise Lead de Palantir para España y Portugal",
+    bio: CASTANON_BIO,
+    organization: {
+      id: "https://eldiariodelpoder.com/invitados/javier-fernandez-castanon#palantir", name: "Palantir Technologies", url: "https://www.palantir.com",
+      guestIsFounder: false,
+      sameAs: ["https://www.palantir.com", "https://es.wikipedia.org/wiki/Palantir_Technologies"],
+    },
+    youtubeId: "gtiyBe-uai8",
+    topics: ["Palantir", "inteligencia artificial", "datos", "soberanía tecnológica", "ciberseguridad", "Ucrania"],
+    summary: [
+      "Javier Fernández-Castañón es Enterprise Lead de Palantir para España y Portugal. Doctor en Física (Cambridge y La Sapienza, beca Marie Curie), entró en Palantir como Forward Deployed Engineer (FDE). Es asturiano.",
+      "En El Diario del Poder: «Palantir rompe su silencio» (episodio 17), entrevista conducida por Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés y publicada el 07/12/2026. Las afirmaciones y cifras son del entrevistado.",
     ],
   },
 ];

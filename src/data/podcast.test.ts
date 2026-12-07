@@ -1,7 +1,7 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { episodeList, getGuestBySlug, FEATURED_EPISODE_SLUGS, featuredEpisodes } from "./podcast";
-import { episodeClips, episodeId, guestId, isoDuration, guestOrganization, guestBooks, personalInterviewUrl } from "./episodeSchema";
+import { episodeClips, episodeId, episodeHeading, guestId, isoDuration, guestOrganization, guestBooks, personalInterviewUrl } from "./episodeSchema";
 
 describe("Daniela verified episode data", () => {
   const ep = episodeList.find((entry) => entry.episodeNumber === 11);
@@ -45,7 +45,7 @@ describe("Daniela verified episode data", () => {
     assert.equal(uribe?.chapters?.length, 12);
     assert.equal(uribe?.quotes?.length, 10);
     assert.equal(uribe?.faq?.length, 5);
-    assert.equal(episodeList.length, 16);
+    assert.equal(episodeList.length, 17);
   });
   test("other ten episodes do not gain optional sections", () => {
     const others = episodeList.filter((entry) => entry.episodeNumber < 11);
@@ -62,18 +62,20 @@ describe("Daniela verified episode data", () => {
 describe("featured episodes of /episodios", () => {
   test("the selection is an explicit, hand-maintained slug list", () => {
     assert.deepEqual([...FEATURED_EPISODE_SLUGS], [
+      "javier-fernandez-castanon-palantir-espana",
       "andres-rodriguez-forbes-lujo-y-poder",
       "jose-maria-aznar-liderar-un-pais",
       "guillermo-lasso-gobernar-en-crisis",
       "alvaro-uribe-soy-superviviente-por-milagro",
     ]);
   });
-  test("exactly those four episodes resolve, in that order, with their visible names", () => {
+  test("exactly those five episodes resolve, in that order, with their visible names", () => {
     assert.deepEqual(featuredEpisodes.map((e) => e.slug), [...FEATURED_EPISODE_SLUGS]);
     assert.deepEqual(featuredEpisodes.map((e) => e.guest), [
-      "Andrés Rodríguez", "José María Aznar", "Guillermo Lasso", "Álvaro Uribe",
+      "Javier Fernández-Castañón", "Andrés Rodríguez", "José María Aznar", "Guillermo Lasso", "Álvaro Uribe",
     ]);
     assert.deepEqual(featuredEpisodes.map((e) => e.title), [
+      "Palantir rompe su silencio: Ucrania, la IA y quién puede apagarlo",
       "Forbes, lujo y poder desde la Forbes House",
       "Liderar un país",
       "Gobernar en plena crisis",
@@ -98,7 +100,7 @@ describe("Isaac Querub episode 13 is published", () => {
     assert.equal(ep?.chapters?.length, 19);
     assert.equal(ep?.quotes?.length, 11);
     assert.equal(ep?.faq?.length, 5);
-    assert.equal(episodeList.length, 16);
+    assert.equal(episodeList.length, 17);
   });
   test("quotes use the corrected seconds", () => {
     const ep = episodeList.find((e) => e.episodeNumber === 13);
@@ -156,7 +158,7 @@ describe("Diego Suárez episode 15", () => {
   const ep = episodeList.find((e) => e.episodeNumber === 15);
   test("episode 15 is the most recent with the verified data", () => {
     assert.ok(ep);
-    assert.equal(episodeList[1], ep);
+    assert.equal(episodeList[2], ep);
     assert.equal(ep.slug, "diego-suarez-como-vivir-mas-y-mejor-las-claves-de-la-longevidad");
     assert.equal(ep.date, "2026-11-23");
     assert.equal(ep.youtubeId, "hbAYYXzxhOU");
@@ -176,9 +178,9 @@ describe("Diego Suárez episode 15", () => {
 
 describe("José Manuel Villarejo episode 16", () => {
   const ep = episodeList.find((e) => e.episodeNumber === 16);
-  test("episode 16 is the most recent with the verified data", () => {
+  test("episode 16 keeps the verified data", () => {
     assert.ok(ep);
-    assert.equal(episodeList[0], ep);
+    assert.equal(episodeList[1], ep);
     assert.equal(ep.slug, "jose-manuel-villarejo-rompe-su-silencio");
     assert.equal(isoDuration(ep.duration), "PT1H34M1S");
     assert.deepEqual(ep.quotes?.map((q) => q.start), [1232,1507,1780,2609,4820,4930,5533]);
@@ -192,5 +194,30 @@ describe("José Manuel Villarejo episode 16", () => {
     assert.equal(guest.birthDate, undefined);
     assert.ok(!JSON.stringify(guest).includes("1951"));
     assert.equal(personalInterviewUrl("jose-manuel-villarejo"), "https://alejandrosanchezmartinez.com/entrevistas/jose-manuel-villarejo/");
+  });
+});
+
+describe("Javier Fernández-Castañón episode 17", () => {
+  const ep = episodeList.find((e) => e.episodeNumber === 17);
+  test("episode 17 is the most recent with the supplied data", () => {
+    assert.ok(ep);
+    assert.equal(episodeList[0], ep);
+    assert.equal(ep.slug, "javier-fernandez-castanon-palantir-espana");
+    assert.equal(ep.date, "2026-12-07");
+    assert.equal(isoDuration(ep.duration), "PT1H17M39S");
+    assert.deepEqual(ep.quotes?.map((q) => q.start), [1134, 2155, 2052, 2582, 2611, 3670]);
+    assert.equal(ep.chapters?.length, 28);
+    assert.equal(ep.faq?.length, 5);
+    assert.equal(episodeHeading(ep), "Javier Fernández-Castañón (Palantir): «Lo único que nos queda es la reputación»");
+  });
+  test("guest profile is linked, Palantir is not marked as founded by him, and no dead founder-site link is rendered", () => {
+    const guest = getGuestBySlug("javier-fernandez-castanon");
+    assert.ok(guest);
+    assert.equal(ep?.guestSlug, guest.slug);
+    const org = guestOrganization(guest);
+    assert.equal(org?.name, "Palantir Technologies");
+    assert.ok(!("founder" in (org ?? {})));
+    assert.ok(!("foundingDate" in (org ?? {})));
+    assert.equal(personalInterviewUrl("javier-fernandez-castanon"), undefined);
   });
 });

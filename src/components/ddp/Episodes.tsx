@@ -19,7 +19,7 @@ export function Episodes() {
           <div className="text-on-image relative aspect-[4/5] sm:aspect-[16/10] md:aspect-[16/9] overflow-hidden rounded-[24px] bg-card md:rounded-[32px]">
             <img
               src={featured.image}
-              alt={guestImageAlt(featured.guestSlug ?? featured.guest)}
+              alt={featured.imageAlt ?? guestImageAlt(featured.guestSlug ?? featured.guest)}
               loading="lazy"
               className="absolute inset-0 w-full h-full object-cover grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-[1100ms]"
             />
@@ -54,7 +54,7 @@ export function Episodes() {
               <div className="text-on-image relative aspect-[4/5] overflow-hidden rounded-[20px] bg-card hover-lift">
                 <img
                   src={e.image}
-                  alt={guestImageAlt(e.guestSlug ?? e.guest)}
+                  alt={e.imageAlt ?? guestImageAlt(e.guestSlug ?? e.guest)}
                   width={512}
                   height={640}
                   loading="lazy"
