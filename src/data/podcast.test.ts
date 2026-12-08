@@ -218,6 +218,6 @@ describe("Javier Fernández-Castañón episode 17", () => {
     assert.equal(org?.name, "Palantir Technologies");
     assert.ok(!("founder" in (org ?? {})));
     assert.ok(!("foundingDate" in (org ?? {})));
-    assert.equal(personalInterviewUrl("javier-fernandez-castanon"), undefined);
+    assert.equal(personalInterviewUrl("javier-fernandez-castanon"), "https://alejandrosanchezmartinez.com/entrevistas/javier-fernandez-castanon/");
   });
 });

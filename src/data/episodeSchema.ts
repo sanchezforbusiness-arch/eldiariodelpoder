@@ -41,7 +41,7 @@ export function guestBooks(guest: GuestEntry) {
     isbn: book.isbn, datePublished: book.datePublished, url: book.url }));
 }
 /** Guests whose interview page does not exist yet on the founder's site: no link is rendered. */
-const NO_PERSONAL_INTERVIEW_PAGE = new Set(["javier-fernandez-castanon"]);
+const NO_PERSONAL_INTERVIEW_PAGE = new Set<string>([]);
 /** Canonical personal-site interview paths, including the two editorial slug exceptions. */
 export function personalInterviewUrl(guestSlug?: string) {
   if (!guestSlug || NO_PERSONAL_INTERVIEW_PAGE.has(guestSlug)) return undefined;
