@@ -523,6 +523,29 @@ export const pressItems: PressItem[] = [
   },
 
   {
+    outlet: "20minutos",
+    context: "Cobertura Reina Letizia · Gente",
+    kind: "digital",
+    date: "2026-05-11T13:00:15+02:00",
+    dateModified: "2026-05-11T13:05:19+02:00",
+    headline: "La reina Letizia les devuelve la pregunta a los estudiantes que querían entrevistarla: «Vosotros, ¿sobre qué preguntáis?»",
+    url: "https://www.20minutos.es/gente/reina-letizia-les-devuelve-pregunta-los-estudiantes-que-querian-entrevistarla-vosotros-sobre-que-preguntais_6968857_0.html",
+    summary: "20minutos cuenta cómo la Reina Letizia, en Pamplona, devolvió la pregunta a los fundadores de El Diario del Poder, Víctor Hugo Gandarilla de Andrés y Alejandro Sánchez Martínez, y les despidió con un «Yo creo que lo estáis consiguiendo. Muchísimas gracias».",
+    schemaId: "https://eldiariodelpoder.com/prensa#20minutos-reina-letizia",
+    founderQuote: "Los jóvenes, llamados Víctor Hugo Gandarilla de Andrés y Alejandro Sánchez Martínez, trataron de abordar a la reina con el fin de 'hacerle una entrevista'.",
+    externalAuthor: { name: "20minutos", url: "https://www.20minutos.es/", type: "Organization" },
+    publisherAreaServed: "España",
+    aboutIds: [ALEJANDRO_ID, VICTOR_ID, PODCAST_SERIES_ID, ORGANIZATION_ID],
+    extraMentions: [
+      { "@id": ALEJANDRO_ID },
+      { "@id": VICTOR_ID },
+      { "@type": "Person", name: "Letizia Ortiz Rocasolano", sameAs: "https://www.wikidata.org/wiki/Q190176" },
+      { "@type": "Person", name: "José María Aznar", jobTitle: "Expresidente del Gobierno de España" },
+      { "@type": "Organization", name: "Cruz Roja Española" },
+      { "@type": "Place", name: "Pamplona" },
+    ],
+  },
+  {
     outlet: "Antena 3 — Espejo Público",
     context: "Cobertura Reina Letizia / Universidad de Navarra",
     url: "https://www.antena3.com/programas/espejo-publico/noticias/chascarrillo-reina-letizia-dos-jovenes-que-pedian-entrevista-antes-delante-camara-era-inviable_202605116a01daefb5b06629960c3679.html",
@@ -539,13 +562,6 @@ export const pressItems: PressItem[] = [
     headline: "Zapeando comenta el momento viral de la Reina Letizia con Diario del Poder",
     date: "2026-05-11",
     summary: "La Sexta emite el clip de los fundadores de Diario del Poder pidiendo una entrevista a la Reina Letizia.",
-  },
-  {
-    outlet: "20minutos",
-    kind: "digital",
-    date: "2026-05-11",
-    headline: "La reina Letizia les devuelve la pregunta a los estudiantes que querían entrevistarla: «Vosotros, ¿sobre qué preguntáis?»",
-    url: "https://www.20minutos.es/gente/reina-letizia-les-devuelve-pregunta-los-estudiantes-que-querian-entrevistarla-vosotros-sobre-que-preguntais_6968857_0.html",
   },
   {
     outlet: "Lecturas",

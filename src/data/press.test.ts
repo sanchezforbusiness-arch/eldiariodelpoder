@@ -19,6 +19,34 @@ import {
   vanguardiaAnswer,
 } from "./press";
 
+describe("20minutos Reina Letizia article", () => {
+  const item = pressItems.find((entry) => entry.outlet === "20minutos");
+
+  test("it immediately precedes Antena 3 in the Reina Letizia block", () => {
+    const index = pressItems.findIndex((entry) => entry.outlet === "20minutos");
+    assert.ok(index >= 0);
+    assert.equal(pressItems[index + 1]?.outlet, "Antena 3 — Espejo Público");
+  });
+
+  test("publication and modification timestamps match the supplied article", () => {
+    assert.ok(item);
+    const schema = pressArticleSchema(item);
+    assert.equal(schema.datePublished, "2026-05-11T13:00:15+02:00");
+    assert.equal(schema.dateModified, "2026-05-11T13:05:19+02:00");
+  });
+
+  test("the publisher is the organizational author and both founders are identified", () => {
+    assert.ok(item);
+    assert.ok(founderNamedArticles().includes(item));
+    const schema = pressArticleSchema(item);
+    assert.deepEqual(schema.author, { "@type": "Organization", name: "20minutos", url: "https://www.20minutos.es/" });
+    assert.deepEqual(schema.about, [ALEJANDRO_ID, VICTOR_ID, PODCAST_SERIES_ID, ORGANIZATION_ID].map((id) => ({ "@id": id })));
+    assert.equal(schema.mentions?.length, 6);
+    assert.ok(schema.mentions?.some((mention) => mention["@id"] === ALEJANDRO_ID));
+    assert.ok(schema.mentions?.some((mention) => mention["@id"] === VICTOR_ID));
+  });
+});
+
 describe("Diario Extra founders report", () => {
   const item = pressItems.find((entry) => entry.url === DIARIO_EXTRA_URL);
 
