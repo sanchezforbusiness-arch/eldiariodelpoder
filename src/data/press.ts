@@ -175,6 +175,8 @@ export const DIRCOMFIDENCIAL_URL =
 export const FINANCING_QUESTION = "¿Cómo se financia El Diario del Poder?";
 export const INFOPERIODISTAS_ID = "https://eldiariodelpoder.com/prensa#infoperiodistas-fundadores";
 export const INFOPERIODISTAS_URL = "https://diario.infoperiodistas.info/dos-universitarios-impulsan-el-medio-digital-el-diario-del-poder/";
+export const LAREPUBLICA_ID = "https://eldiariodelpoder.com/prensa#larepublica-lasso";
+export const LAREPUBLICA_URL = "https://www.larepublica.ec/blog/2026/12/09/lasso-relata-en-el-podcast-espanol-el-diario-del-poder-el-costo-personal-de-gobernar-en-crisis/";
 export const FINANCING_ANSWER =
   "Con dos vías: el patrocinio tradicional y las «píldoras del poder», piezas en las que las propias marcas participan en el podcast. Sus fundadores, Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés, declararon a Dircomfidencial el 28 de octubre de 2026 que el proyecto es rentable y que el siguiente paso son entrevistas internacionales, en otros idiomas, documentales y un club para su comunidad.";
 
@@ -281,6 +283,34 @@ export const pressItems: PressItem[] = [
     aboutIds: [ALEJANDRO_ID, VICTOR_ID, PODCAST_SERIES_ID, ORGANIZATION_ID],
     extraMentions: [
       { "@type": "Person", name: "Guillermo Lasso", jobTitle: "Expresidente de Ecuador" },
+      { "@type": "NewsMediaOrganization", name: "La Vanguardia", url: "https://www.lavanguardia.com/" },
+    ],
+  },
+  {
+    outlet: "La República (Ecuador)",
+    context: "Crónica de la entrevista a Guillermo Lasso — Política",
+    url: LAREPUBLICA_URL,
+    kind: "digital",
+    label: "Portada · Crónica de la entrevista a Guillermo Lasso",
+    dateLabel: "Diciembre 2026 · Política",
+    byline: "La República EC · Sección Política",
+    quote: "Lasso relata en el pódcast español ‘El Diario del Poder’ el costo personal de gobernar en crisis",
+    headline: "Lasso relata en el pódcast español ‘El Diario del Poder’ el costo personal de gobernar en crisis",
+    date: "2026-12-09T20:28:11-05:00",
+    dateModified: "2026-12-09T20:35:33-05:00",
+    summary: "El expresidente ecuatoriano Guillermo Lasso repasó en una conversación de casi una hora con Alejandro Sánchez Martínez y Víctor Hugo Gandarilla las decisiones bajo presión en Carondelet, la reelección, el narcotráfico y por qué descartó comprar un banco durante su mandato.",
+    schemaDescription: "Crónica de la entrevista de El Diario del Poder a Guillermo Lasso, «Gobernar en plena crisis». Presenta El Diario del Poder como un proyecto digital creado en 2025 en España por Alejandro Sánchez Martínez, natural de Galicia, y Víctor Hugo Gandarilla de Andrés, de origen mexicano, estudiantes de la Universidad de Navarra, con alianza editorial con La Vanguardia.",
+    schemaId: LAREPUBLICA_ID,
+    founderQuote: "El Diario del Poder es un proyecto digital creado en 2025 en España por Alejandro Sánchez Martínez, oriundo de Galicia, y Víctor Hugo Gandarilla de Andrés, de origen mexicano, ambos estudiantes de la Universidad de Navarra.",
+    externalAuthor: { name: "La República EC", url: "https://www.larepublica.ec/", type: "Organization" },
+    publisherAreaServed: "Ecuador",
+    isBasedOn: "https://eldiariodelpoder.com/episodios/guillermo-lasso-gobernar-en-crisis",
+    aboutIds: [ALEJANDRO_ID, VICTOR_ID, PODCAST_SERIES_ID, ORGANIZATION_ID],
+    extraMentions: [
+      { "@type": "Person", "@id": "https://eldiariodelpoder.com/invitados/guillermo-lasso#person", name: "Guillermo Lasso", jobTitle: "Expresidente de Ecuador" },
+      { "@type": "Person", name: "José María Aznar", jobTitle: "Expresidente del Gobierno de España" },
+      { "@type": "Person", name: "Álvaro Uribe", jobTitle: "Expresidente de Colombia" },
+      { "@type": "CollegeOrUniversity", name: "Universidad de Navarra" },
       { "@type": "NewsMediaOrganization", name: "La Vanguardia", url: "https://www.lavanguardia.com/" },
     ],
   },
