@@ -10,6 +10,7 @@ import {
   DIRCOMFIDENCIAL_ID,
   INFOPERIODISTAS_ID,
   INFOPERIODISTAS_URL,
+  LAREPUBLICA_URL,
   FALCO_LAVANGUARDIA_URL, SUAREZ_LAVANGUARDIA_URL,
   QUERUB_LAVANGUARDIA_URL,
   founderNamedArticles,
@@ -91,10 +92,11 @@ describe("Diario Extra founders report", () => {
 });
 
 describe("Manolo Falcó La Vanguardia article", () => {
-  test("the new article takes Querub's position immediately before it", () => {
-    assert.equal(pressItems[3]?.url, SUAREZ_LAVANGUARDIA_URL);
-    assert.equal(pressItems[4]?.url, FALCO_LAVANGUARDIA_URL);
-    assert.equal(pressItems[5]?.url, QUERUB_LAVANGUARDIA_URL);
+  test("La República precedes Suárez, Falcó and Querub in that order", () => {
+    assert.equal(pressItems[3]?.url, LAREPUBLICA_URL);
+    assert.equal(pressItems[4]?.url, SUAREZ_LAVANGUARDIA_URL);
+    assert.equal(pressItems[5]?.url, FALCO_LAVANGUARDIA_URL);
+    assert.equal(pressItems[6]?.url, QUERUB_LAVANGUARDIA_URL);
   });
   test("brand authorship and both founder mentions use canonical identities", () => {
     const item = pressItems.find((i) => i.url === FALCO_LAVANGUARDIA_URL);
