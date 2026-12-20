@@ -34,6 +34,7 @@ import joseManuelVillarejoAsset from "@/assets/guest-jose-manuel-villarejo.jpg.a
 
 /** Retratos alojados de forma estable (URL absoluta válida para og:image). */
 export const guestImageBySlug: Record<string, string> = {
+  "aline-finat": "https://alejandrosanchezmartinez.com/assets/img/invitados/aline-finat.webp",
   "arturo-coello": coelloAsset.url,
   "jordi-juan": jordiAsset.url,
   "rosa-lagarrigue": rosaAsset.url,

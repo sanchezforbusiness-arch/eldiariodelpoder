@@ -1,7 +1,16 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { episodeList, getGuestBySlug, FEATURED_EPISODE_SLUGS, featuredEpisodes } from "./podcast";
-import { episodeClips, episodeId, episodeHeading, guestId, isoDuration, guestOrganization, guestBooks, personalInterviewUrl } from "./episodeSchema";
+import {
+  episodeClips,
+  episodeId,
+  episodeHeading,
+  guestId,
+  isoDuration,
+  guestOrganization,
+  guestBooks,
+  personalInterviewUrl,
+} from "./episodeSchema";
 
 describe("Daniela verified episode data", () => {
   const ep = episodeList.find((entry) => entry.episodeNumber === 11);
@@ -12,23 +21,48 @@ describe("Daniela verified episode data", () => {
   });
   test("all 29 official chapter boundaries and links are exact", () => {
     assert.ok(ep);
-    const starts = [0,179,319,390,531,631,736,856,1067,1163,1267,1306,1460,1575,1656,1793,1902,2033,2193,2395,2472,2566,2723,2874,3000,3153,3274,3339,3439];
+    const starts = [
+      0, 179, 319, 390, 531, 631, 736, 856, 1067, 1163, 1267, 1306, 1460, 1575, 1656, 1793, 1902, 2033, 2193, 2395,
+      2472, 2566, 2723, 2874, 3000, 3153, 3274, 3339, 3439,
+    ];
     const clips = episodeClips(ep);
-    assert.deepEqual(clips.map((c) => c.startOffset), starts);
-    assert.deepEqual(clips.map((c) => c.endOffset), [...starts.slice(1), 3667]);
-    assert.deepEqual(clips.map((c) => c.url), starts.map((start) => `https://www.youtube.com/watch?v=t0ivuqdA4js&t=${start}s`));
+    assert.deepEqual(
+      clips.map((c) => c.startOffset),
+      starts,
+    );
+    assert.deepEqual(
+      clips.map((c) => c.endOffset),
+      [...starts.slice(1), 3667],
+    );
+    assert.deepEqual(
+      clips.map((c) => c.url),
+      starts.map((start) => `https://www.youtube.com/watch?v=t0ivuqdA4js&t=${start}s`),
+    );
   });
   test("eleven quotations have their supplied timestamps", () => {
-    assert.deepEqual(ep?.quotes?.map((q) => q.start), [743,235,472,1159,1403,1427,2370,2486,3015,3434,3574]);
+    assert.deepEqual(
+      ep?.quotes?.map((q) => q.start),
+      [743, 235, 472, 1159, 1403, 1427, 2370, 2486, 3015, 3434, 3574],
+    );
   });
   test("six FAQ references use the supplied moments and do not duplicate guest questions", () => {
     assert.equal(ep?.faq?.length, 6);
-    assert.deepEqual(ep?.faq?.map((q) => q.start), [3000,2370,531,1306,1575,2472]);
-    assert.equal(ep?.faq?.some((q) => guest?.qa?.some((g) => g.q === q.question)), false);
+    assert.deepEqual(
+      ep?.faq?.map((q) => q.start),
+      [3000, 2370, 531, 1306, 1575, 2472],
+    );
+    assert.equal(
+      ep?.faq?.some((q) => guest?.qa?.some((g) => g.q === q.question)),
+      false,
+    );
   });
   test("canonical guest, company and book identities are preserved", () => {
-    assert.ok(ep); assert.ok(guest);
-    assert.equal(episodeId(ep), "https://eldiariodelpoder.com/episodios/daniela-mcarena-crear-un-proyecto-viral-desde-cero#episode");
+    assert.ok(ep);
+    assert.ok(guest);
+    assert.equal(
+      episodeId(ep),
+      "https://eldiariodelpoder.com/episodios/daniela-mcarena-crear-un-proyecto-viral-desde-cero#episode",
+    );
     assert.equal(guestId(guest.slug), "https://eldiariodelpoder.com/invitados/daniela-macarena#person");
     assert.deepEqual(guest.alternateName, ["Daniela Macarena", "Daniela Álvarez"]);
     assert.equal(guest.birthDate, "1996");
@@ -45,42 +79,57 @@ describe("Daniela verified episode data", () => {
     assert.equal(uribe?.chapters?.length, 12);
     assert.equal(uribe?.quotes?.length, 10);
     assert.equal(uribe?.faq?.length, 5);
-    assert.equal(episodeList.length, 17);
+    assert.equal(episodeList.length, 18);
   });
-  test("other ten episodes do not gain optional sections", () => {
+  test("the first ten episodes carry video, chapters, quotes and FAQ", () => {
     const others = episodeList.filter((entry) => entry.episodeNumber < 11);
     assert.equal(others.length, 10);
     for (const other of others) {
-      assert.equal(other.chapters, undefined);
-      assert.equal(other.quotes, undefined);
-      assert.equal(other.faq, undefined);
-      assert.deepEqual(episodeClips(other), []);
+      assert.ok(other.youtubeId);
+      assert.ok((other.chapters?.length ?? 0) >= 10);
+      assert.equal(other.quotes?.length, 4);
+      assert.ok((other.faq?.length ?? 0) >= 4);
+      assert.equal(episodeClips(other).at(-1)?.endOffset, other.durationSeconds);
     }
+  });
+  test("episode 18 (Aline Finat) is the most recent", () => {
+    assert.equal(episodeList[0]?.slug, "aline-finat-el-poder-es-servicio");
+    assert.equal(episodeList[0]?.durationSeconds, 1914);
   });
 });
 
 describe("featured episodes of /episodios", () => {
   test("the selection is an explicit, hand-maintained slug list", () => {
-    assert.deepEqual([...FEATURED_EPISODE_SLUGS], [
-      "javier-fernandez-castanon-palantir-espana",
-      "andres-rodriguez-forbes-lujo-y-poder",
-      "jose-maria-aznar-liderar-un-pais",
-      "guillermo-lasso-gobernar-en-crisis",
-      "alvaro-uribe-soy-superviviente-por-milagro",
-    ]);
+    assert.deepEqual(
+      [...FEATURED_EPISODE_SLUGS],
+      [
+        "javier-fernandez-castanon-palantir-espana",
+        "andres-rodriguez-forbes-lujo-y-poder",
+        "jose-maria-aznar-liderar-un-pais",
+        "guillermo-lasso-gobernar-en-crisis",
+        "alvaro-uribe-soy-superviviente-por-milagro",
+      ],
+    );
   });
   test("exactly those five episodes resolve, in that order, with their visible names", () => {
-    assert.deepEqual(featuredEpisodes.map((e) => e.slug), [...FEATURED_EPISODE_SLUGS]);
-    assert.deepEqual(featuredEpisodes.map((e) => e.guest), [
-      "Javier Fernández-Castañón", "Andrés Rodríguez", "José María Aznar", "Guillermo Lasso", "Álvaro Uribe",
-    ]);
-    assert.deepEqual(featuredEpisodes.map((e) => e.title), [
-      "Palantir rompe su silencio: Ucrania, la IA y quién puede apagarlo",
-      "Forbes, lujo y poder desde la Forbes House",
-      "Liderar un país",
-      "Gobernar en plena crisis",
-      "Soy superviviente por milagro",
-    ]);
+    assert.deepEqual(
+      featuredEpisodes.map((e) => e.slug),
+      [...FEATURED_EPISODE_SLUGS],
+    );
+    assert.deepEqual(
+      featuredEpisodes.map((e) => e.guest),
+      ["Javier Fernández-Castañón", "Andrés Rodríguez", "José María Aznar", "Guillermo Lasso", "Álvaro Uribe"],
+    );
+    assert.deepEqual(
+      featuredEpisodes.map((e) => e.title),
+      [
+        "Palantir rompe su silencio: Ucrania, la IA y quién puede apagarlo",
+        "Forbes, lujo y poder desde la Forbes House",
+        "Liderar un país",
+        "Gobernar en plena crisis",
+        "Soy superviviente por milagro",
+      ],
+    );
   });
   test("every featured slug exists in the archive, so the hand list cannot silently drop one", () => {
     assert.equal(featuredEpisodes.length, FEATURED_EPISODE_SLUGS.length);
@@ -100,11 +149,14 @@ describe("Isaac Querub episode 13 is published", () => {
     assert.equal(ep?.chapters?.length, 19);
     assert.equal(ep?.quotes?.length, 11);
     assert.equal(ep?.faq?.length, 5);
-    assert.equal(episodeList.length, 17);
+    assert.equal(episodeList.length, 18);
   });
   test("quotes use the corrected seconds", () => {
     const ep = episodeList.find((e) => e.episodeNumber === 13);
-    assert.deepEqual(ep?.quotes?.map((q) => q.start), [575, 700, 930, 1120, 1145, 1325, 1430, 1595, 1890, 2280, 3090]);
+    assert.deepEqual(
+      ep?.quotes?.map((q) => q.start),
+      [575, 700, 930, 1120, 1145, 1325, 1430, 1595, 1890, 2280, 3090],
+    );
   });
 });
 
@@ -121,15 +173,33 @@ describe("Manolo Falcó episode 14", () => {
   });
   test("the 26 official clips have exact start and end boundaries", () => {
     assert.ok(ep);
-    const starts = [0,123,154,288,415,583,740,879,945,1102,1290,1429,1574,1645,1800,1961,2024,2143,2429,2531,2700,2750,3071,3167,3414,3534];
+    const starts = [
+      0, 123, 154, 288, 415, 583, 740, 879, 945, 1102, 1290, 1429, 1574, 1645, 1800, 1961, 2024, 2143, 2429, 2531, 2700,
+      2750, 3071, 3167, 3414, 3534,
+    ];
     const clips = episodeClips(ep);
-    assert.deepEqual(clips.map((c) => c.startOffset), starts);
-    assert.deepEqual(clips.map((c) => c.endOffset), [...starts.slice(1),3630]);
-    assert.deepEqual(clips.map((c) => c.url), starts.map((start) => `https://www.youtube.com/watch?v=SOnC06oWQ0w&t=${start}s`));
+    assert.deepEqual(
+      clips.map((c) => c.startOffset),
+      starts,
+    );
+    assert.deepEqual(
+      clips.map((c) => c.endOffset),
+      [...starts.slice(1), 3630],
+    );
+    assert.deepEqual(
+      clips.map((c) => c.url),
+      starts.map((start) => `https://www.youtube.com/watch?v=SOnC06oWQ0w&t=${start}s`),
+    );
   });
   test("eleven verified quotes retain their supplied seconds and five FAQ exist", () => {
-    assert.deepEqual(ep?.quotes?.map((q) => q.start), [886,898,1500,1563,532,1690,1949,2051,3297,3438,3538]);
-    assert.equal(ep?.quotes?.[0]?.text, "Es la oportunidad de hacer cosas y de hacerlas a tu manera; es una responsabilidad obviamente, porque si te equivocas es culpa tuya y no debes esconderte");
+    assert.deepEqual(
+      ep?.quotes?.map((q) => q.start),
+      [886, 898, 1500, 1563, 532, 1690, 1949, 2051, 3297, 3438, 3538],
+    );
+    assert.equal(
+      ep?.quotes?.[0]?.text,
+      "Es la oportunidad de hacer cosas y de hacerlas a tu manera; es una responsabilidad obviamente, porque si te equivocas es culpa tuya y no debes esconderte",
+    );
     assert.equal(ep?.faq?.length, 5);
   });
   test("the existing guest identity has no birth year and only verified affiliations", () => {
@@ -139,7 +209,10 @@ describe("Manolo Falcó episode 14", () => {
     assert.deepEqual(guest.alternateName, ["Manuel Falcó y Girod", "Manuel Falcó Girod"]);
     assert.equal(guest.birthDate, undefined);
     assert.equal(guest.birthPlace, "California");
-    assert.deepEqual(guest.sameAs, ["https://es.wikipedia.org/wiki/Manuel_Falc%C3%B3_Girod", "https://www.wikidata.org/wiki/Q88587621"]);
+    assert.deepEqual(guest.sameAs, [
+      "https://es.wikipedia.org/wiki/Manuel_Falc%C3%B3_Girod",
+      "https://www.wikidata.org/wiki/Q88587621",
+    ]);
     assert.deepEqual(guest.affiliation, [{ name: "Citi" }]);
     assert.deepEqual(guest.alumniOf, { name: "Universidad CEU San Pablo" });
     assert.equal(guest.interviewStatus, undefined);
@@ -148,31 +221,54 @@ describe("Manolo Falcó episode 14", () => {
 });
 
 describe("personal interview links", () => {
-  test("uses the guest slug with a trailing slash", () => {assert.equal(personalInterviewUrl("isaac-querub"), "https://alejandrosanchezmartinez.com/entrevistas/isaac-querub/");});
-  test("Falcó uses manolo-falco", () => {assert.equal(personalInterviewUrl("manuel-falco"), "https://alejandrosanchezmartinez.com/entrevistas/manolo-falco/");});
-  test("Daniela uses daniela-mcarena", () => {assert.equal(personalInterviewUrl("daniela-macarena"), "https://alejandrosanchezmartinez.com/entrevistas/daniela-mcarena/");});
-  test("no guest means no personal link", () => {assert.equal(personalInterviewUrl(), undefined);});
+  test("uses the guest slug with a trailing slash", () => {
+    assert.equal(
+      personalInterviewUrl("isaac-querub"),
+      "https://alejandrosanchezmartinez.com/entrevistas/isaac-querub/",
+    );
+  });
+  test("Falcó uses manolo-falco", () => {
+    assert.equal(
+      personalInterviewUrl("manuel-falco"),
+      "https://alejandrosanchezmartinez.com/entrevistas/manolo-falco/",
+    );
+  });
+  test("Daniela uses daniela-mcarena", () => {
+    assert.equal(
+      personalInterviewUrl("daniela-macarena"),
+      "https://alejandrosanchezmartinez.com/entrevistas/daniela-mcarena/",
+    );
+  });
+  test("no guest means no personal link", () => {
+    assert.equal(personalInterviewUrl(), undefined);
+  });
 });
 
 describe("Diego Suárez episode 15", () => {
   const ep = episodeList.find((e) => e.episodeNumber === 15);
-  test("episode 15 is the most recent with the verified data", () => {
+  test("episode 15 keeps the verified data", () => {
     assert.ok(ep);
-    assert.equal(episodeList[2], ep);
+    assert.equal(episodeList[3], ep);
     assert.equal(ep.slug, "diego-suarez-como-vivir-mas-y-mejor-las-claves-de-la-longevidad");
     assert.equal(ep.date, "2026-11-23");
     assert.equal(ep.youtubeId, "hbAYYXzxhOU");
     assert.equal(isoDuration(ep.duration), "PT1H36M29S");
     assert.equal(ep.durationSeconds, 5789);
     assert.equal(episodeClips(ep).length, 32);
-    assert.deepEqual(ep.quotes?.map((q) => q.start), [160,514,529,538,1129,1278,1384,3451,5456,5719,5734]);
+    assert.deepEqual(
+      ep.quotes?.map((q) => q.start),
+      [160, 514, 529, 538, 1129, 1278, 1384, 3451, 5456, 5719, 5734],
+    );
     assert.equal(ep.faq?.length, 5);
   });
   test("guest has no birth data and links to the founder's page", () => {
     const guest = getGuestBySlug("diego-suarez-liceras");
     assert.ok(guest);
     assert.equal(guest.birthDate, undefined);
-    assert.equal(personalInterviewUrl("diego-suarez-liceras"), "https://alejandrosanchezmartinez.com/entrevistas/diego-suarez/");
+    assert.equal(
+      personalInterviewUrl("diego-suarez-liceras"),
+      "https://alejandrosanchezmartinez.com/entrevistas/diego-suarez/",
+    );
   });
 });
 
@@ -180,10 +276,13 @@ describe("José Manuel Villarejo episode 16", () => {
   const ep = episodeList.find((e) => e.episodeNumber === 16);
   test("episode 16 keeps the verified data", () => {
     assert.ok(ep);
-    assert.equal(episodeList[1], ep);
+    assert.equal(episodeList[2], ep);
     assert.equal(ep.slug, "jose-manuel-villarejo-rompe-su-silencio");
     assert.equal(isoDuration(ep.duration), "PT1H34M1S");
-    assert.deepEqual(ep.quotes?.map((q) => q.start), [1232,1507,1780,2609,4820,4930,5533]);
+    assert.deepEqual(
+      ep.quotes?.map((q) => q.start),
+      [1232, 1507, 1780, 2609, 4820, 4930, 5533],
+    );
     assert.equal(ep.chapters?.length, 22);
     assert.equal(ep.faq?.length, 5);
   });
@@ -193,19 +292,25 @@ describe("José Manuel Villarejo episode 16", () => {
     assert.equal(guest.interviewStatus, undefined);
     assert.equal(guest.birthDate, undefined);
     assert.ok(!JSON.stringify(guest).includes("1951"));
-    assert.equal(personalInterviewUrl("jose-manuel-villarejo"), "https://alejandrosanchezmartinez.com/entrevistas/jose-manuel-villarejo/");
+    assert.equal(
+      personalInterviewUrl("jose-manuel-villarejo"),
+      "https://alejandrosanchezmartinez.com/entrevistas/jose-manuel-villarejo/",
+    );
   });
 });
 
 describe("Javier Fernández-Castañón episode 17", () => {
   const ep = episodeList.find((e) => e.episodeNumber === 17);
-  test("episode 17 is the most recent with the supplied data", () => {
+  test("episode 17 keeps the supplied data", () => {
     assert.ok(ep);
-    assert.equal(episodeList[0], ep);
+    assert.equal(episodeList[1], ep);
     assert.equal(ep.slug, "javier-fernandez-castanon-palantir-espana");
     assert.equal(ep.date, "2026-12-07");
     assert.equal(isoDuration(ep.duration), "PT1H17M39S");
-    assert.deepEqual(ep.quotes?.map((q) => q.start), [1134, 2155, 2052, 2582, 2611, 3670]);
+    assert.deepEqual(
+      ep.quotes?.map((q) => q.start),
+      [1134, 2155, 2052, 2582, 2611, 3670],
+    );
     assert.equal(ep.chapters?.length, 28);
     assert.equal(ep.faq?.length, 5);
     assert.equal(episodeHeading(ep), "Javier Fernández-Castañón (Palantir): «Lo único que nos queda es la reputación»");
@@ -218,6 +323,9 @@ describe("Javier Fernández-Castañón episode 17", () => {
     assert.equal(org?.name, "Palantir Technologies");
     assert.ok(!("founder" in (org ?? {})));
     assert.ok(!("foundingDate" in (org ?? {})));
-    assert.equal(personalInterviewUrl("javier-fernandez-castanon"), "https://alejandrosanchezmartinez.com/entrevistas/javier-fernandez-castanon/");
+    assert.equal(
+      personalInterviewUrl("javier-fernandez-castanon"),
+      "https://alejandrosanchezmartinez.com/entrevistas/javier-fernandez-castanon/",
+    );
   });
 });

@@ -61,6 +61,22 @@ export type EpisodeEntry = {
 
 const episodesRaw: Omit<EpisodeEntry, "n">[] = [
   {
+    episodeNumber: 18,
+    image: "https://i.ytimg.com/vi/n1yDq8iPGGI/maxresdefault.jpg",
+    imageAlt: "Aline Finat, presidenta de la Orden de Malta en España, en El Diario del Poder",
+    slug: "aline-finat-el-poder-es-servicio",
+    guestSlug: "aline-finat",
+    transcript: [],
+    guest: "Aline Finat",
+    role: "Presidenta de la Orden de Malta en España",
+    date: "2026-12-14",
+    keepTitleCase: true,
+    title: "«El poder es servicio»: dentro de la Orden de Malta",
+    url: "https://www.youtube.com/watch?v=n1yDq8iPGGI",
+    description:
+      "Aline Finat, presidenta de la Orden de Malta en España, explica en El Diario del Poder por qué para ella «el poder es servicio». Habla de los más de 900 años de la Orden, de los «nuestros señores» del Beato Gerardo, de liderar a más de 1.100 voluntarios, de la soledad como gran enfermedad de nuestro siglo, de la fe y de lo que aprendió en Lourdes.",
+  },
+  {
     episodeNumber: 17,
     image: "https://i.ytimg.com/vi/gtiyBe-uai8/maxresdefault.jpg",
     imageAlt: "Javier Fernández-Castañón, de Palantir, en El Diario del Poder",
@@ -79,11 +95,13 @@ const episodesRaw: Omit<EpisodeEntry, "n">[] = [
     heading: "Javier Fernández-Castañón (Palantir): «Lo único que nos queda es la reputación»",
     supportNote: "Con el apoyo de UNIR (Máster en Ciberseguridad).",
     seoTitle: "Palantir España: Javier Fernández-Castañón rompe el silencio | El Diario del Poder",
-    seoDescription: "El responsable de Palantir en España y Portugal explica quién controla su tecnología, sus límites en democracia, Ucrania, la IA y tus datos.",
+    seoDescription:
+      "El responsable de Palantir en España y Portugal explica quién controla su tecnología, sus límites en democracia, Ucrania, la IA y tus datos.",
     videoTitle: "Palantir rompe su silencio: Ucrania, la IA y quién puede apagarlo | El Diario Del Poder",
     title: "Palantir rompe su silencio: Ucrania, la IA y quién puede apagarlo",
     url: "https://www.youtube.com/watch?v=gtiyBe-uai8",
-    description: "¿Quién controla realmente Palantir, la tecnológica más discutida del mundo? Por primera vez, su responsable en España y Portugal, Javier Fernández-Castañón, lo explica en El Diario del Poder: Ucrania, la IA, tus datos y el «kill switch». Palantir lleva 23 años en bolsa sin equipo de comunicación, de marketing ni de ventas. Habla de los límites de Palantir en una democracia, de la soberanía tecnológica europea, del RGPD, del lock-in, de la «ontología» de Palantir y de su consejo a los jóvenes: «Haced cosas». Las afirmaciones y cifras son del entrevistado.",
+    description:
+      "¿Quién controla realmente Palantir, la tecnológica más discutida del mundo? Por primera vez, su responsable en España y Portugal, Javier Fernández-Castañón, lo explica en El Diario del Poder: Ucrania, la IA, tus datos y el «kill switch». Palantir lleva 23 años en bolsa sin equipo de comunicación, de marketing ni de ventas. Habla de los límites de Palantir en una democracia, de la soberanía tecnológica europea, del RGPD, del lock-in, de la «ontología» de Palantir y de su consejo a los jóvenes: «Haced cosas». Las afirmaciones y cifras son del entrevistado.",
   },
   {
     episodeNumber: 16,
@@ -101,11 +119,13 @@ const episodesRaw: Omit<EpisodeEntry, "n">[] = [
     quotes: villarejoQuotes,
     faq: villarejoFaq,
     seoTitle: "Entrevista a Villarejo: Pedro Sánchez, el CNI y las cloacas del Estado | Diario del Poder",
-    seoDescription: "Entrevista completa a José Manuel Villarejo: el excomisario rompe su silencio sobre Pedro Sánchez, el CNI, la Corona y las cloacas del Estado.",
+    seoDescription:
+      "Entrevista completa a José Manuel Villarejo: el excomisario rompe su silencio sobre Pedro Sánchez, el CNI, la Corona y las cloacas del Estado.",
     videoTitle: "Villarejo rompe su silencio: Pedro Sánchez, el CNI y las cloacas del Estado | El Diario Del Poder",
     title: "Villarejo rompe su silencio: Pedro Sánchez, el CNI y las cloacas del Estado",
     url: "https://www.youtube.com/watch?v=lzd1-XZZihM",
-    description: "José Manuel Villarejo, excomisario del Cuerpo Nacional de Policía, rompe su silencio en El Diario del Poder: cuenta su versión sobre las cloacas del Estado, el CNI, Pedro Sánchez, la Corona, los audios, su detención y los años en prisión. Desde su entrada en la policía en los años setenta y el 23-F visto desde una comisaría hasta el informe Veritas, Corinna, Ceuta y Marruecos y aquello de lo que se arrepiente. Las afirmaciones son del entrevistado y se publican como su versión de los hechos. Entrevista íntegra, sin cortes.",
+    description:
+      "José Manuel Villarejo, excomisario del Cuerpo Nacional de Policía, rompe su silencio en El Diario del Poder: cuenta su versión sobre las cloacas del Estado, el CNI, Pedro Sánchez, la Corona, los audios, su detención y los años en prisión. Desde su entrada en la policía en los años setenta y el 23-F visto desde una comisaría hasta el informe Veritas, Corinna, Ceuta y Marruecos y aquello de lo que se arrepiente. Las afirmaciones son del entrevistado y se publican como su versión de los hechos. Entrevista íntegra, sin cortes.",
   },
   {
     episodeNumber: 15,
@@ -123,11 +143,13 @@ const episodesRaw: Omit<EpisodeEntry, "n">[] = [
     quotes: suarezQuotes,
     faq: suarezFaq,
     seoTitle: "Diego Suárez: las claves de la longevidad | Diario del Poder",
-    seoDescription: "Diego Suárez, presidente de COEUS Retroaging, habla de éxito, fracaso, poder y longevidad: edad biológica, nutrición, fuerza, sol y sueño.",
+    seoDescription:
+      "Diego Suárez, presidente de COEUS Retroaging, habla de éxito, fracaso, poder y longevidad: edad biológica, nutrición, fuerza, sol y sueño.",
     videoTitle: "Cómo vivir más y mejor: las claves de la longevidad con Diego Suárez | El Diario Del Poder",
     title: "Cómo vivir más y mejor: las claves de la longevidad",
     url: "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261123/11691342/diego-suarez-millon-euros-negocios-longevidad-secreto-exito-tropezarte-cinco-veces-levantarte-seis.html",
-    description: "Diego Suárez Liceras, presidente de COEUS Retroaging, cuenta cómo pasó de una familia humilde y de trabajar en Telefónica con 18 años a ganar su primer millón a los 28, perderlo todo y volver a empezar: «el secreto del éxito es tropezarte cinco veces y levantarte seis». Habla del poder —«cuando tienes demasiado poder, creo que el poder termina corrompiéndote»—, de la diferencia entre lealtad y confianza, de su papel como proveedor de material sanitario durante la pandemia y de longevidad: edad biológica, nutrición, azúcar, ejercicio de fuerza, sol y sueño. Sus opiniones sobre alimentación y salud son valoraciones personales y no sustituyen el consejo médico.",
+    description:
+      "Diego Suárez Liceras, presidente de COEUS Retroaging, cuenta cómo pasó de una familia humilde y de trabajar en Telefónica con 18 años a ganar su primer millón a los 28, perderlo todo y volver a empezar: «el secreto del éxito es tropezarte cinco veces y levantarte seis». Habla del poder —«cuando tienes demasiado poder, creo que el poder termina corrompiéndote»—, de la diferencia entre lealtad y confianza, de su papel como proveedor de material sanitario durante la pandemia y de longevidad: edad biológica, nutrición, azúcar, ejercicio de fuerza, sol y sueño. Sus opiniones sobre alimentación y salud son valoraciones personales y no sustituyen el consejo médico.",
   },
   {
     episodeNumber: 14,
@@ -145,12 +167,14 @@ const episodesRaw: Omit<EpisodeEntry, "n">[] = [
     quotes: falcoQuotes,
     faq: falcoFaq,
     seoTitle: "Manolo Falcó: carrera de éxito y valores | Diario del Poder",
-    seoDescription: "Manolo Falcó comparte cómo tomar decisiones, construir confianza y asumir riesgos sin perder la humildad, la familia ni los valores.",
+    seoDescription:
+      "Manolo Falcó comparte cómo tomar decisiones, construir confianza y asumir riesgos sin perder la humildad, la familia ni los valores.",
     videoTitle: "Manolo Falcó: Cómo construir una carrera de éxito sin perder tus valores | El Diario Del Poder",
     videoUploadDate: "2026-11-16T06:00:55-08:00",
     title: "Cómo construir una carrera de éxito sin perder tus valores",
     url: "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261116/11685229/manolo-falco-anuncia-marcha-citi-28-anos-oportunidad-responsabilidad.html",
-    description: "Manolo Falcó comparte las lecciones que lo llevaron a liderar en la banca internacional: cómo tomar decisiones, construir confianza, asumir riesgos y alcanzar el éxito sin perder la humildad, la familia ni los valores.",
+    description:
+      "Manolo Falcó comparte las lecciones que lo llevaron a liderar en la banca internacional: cómo tomar decisiones, construir confianza, asumir riesgos y alcanzar el éxito sin perder la humildad, la familia ni los valores.",
   },
   {
     episodeNumber: 13,
@@ -168,7 +192,8 @@ const episodesRaw: Omit<EpisodeEntry, "n">[] = [
     quotes: querubQuotes,
     faq: querubFaq,
     seoTitle: "Isaac Querub: las 3 reglas de oro de los negocios | Diario del Poder",
-    seoDescription: "Entrevista a Isaac Querub, expresidente de la FCJE: de Tánger a Glencore, las 3 reglas de oro de Marc Rich, el poder, la libertad y las tres leyes.",
+    seoDescription:
+      "Entrevista a Isaac Querub, expresidente de la FCJE: de Tánger a Glencore, las 3 reglas de oro de Marc Rich, el poder, la libertad y las tres leyes.",
     title: "Las 3 reglas de oro para triunfar en los negocios",
     url: "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261109/11680189/isaac-querub-ex-lider-comunidad-judia-espanola-capacidad-hombre-contribuir-comun.html",
     description:
@@ -190,7 +215,8 @@ const episodesRaw: Omit<EpisodeEntry, "n">[] = [
     quotes: uribeQuotes,
     faq: uribeFaq,
     seoTitle: "Álvaro Uribe: «Soy superviviente por milagro» | Diario del Poder",
-    seoDescription: "Entrevista a Álvaro Uribe, expresidente de Colombia: el país que heredó en 2002, la seguridad democrática, la fe, su legado y su consejo a los jóvenes.",
+    seoDescription:
+      "Entrevista a Álvaro Uribe, expresidente de Colombia: el país que heredó en 2002, la seguridad democrática, la fe, su legado y su consejo a los jóvenes.",
     title: "Soy superviviente por milagro",
     url: "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261102/11674281/alvaro-uribe-seguridad-hay-paz-seguridad-democratica.html",
     description:
@@ -212,7 +238,8 @@ const episodesRaw: Omit<EpisodeEntry, "n">[] = [
     quotes: danielaQuotes,
     faq: danielaFaq,
     seoTitle: "Daniela McArena (Ac2ality): crear un proyecto viral desde cero | Diario del Poder",
-    seoDescription: "Entrevista a Daniela McArena, cofundadora de Ac2ality: cómo nació, la venta a Atresmedia, cómo lidera y los 29 momentos clave de la conversación.",
+    seoDescription:
+      "Entrevista a Daniela McArena, cofundadora de Ac2ality: cómo nació, la venta a Atresmedia, cómo lidera y los 29 momentos clave de la conversación.",
     title: "Crear un proyecto viral desde cero",
     url: "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261027/11669209/daniela-mcarena-cofundadora-ac2ality-liderar-empresa-gente-te-admirar.html",
     description:
@@ -375,7 +402,700 @@ const episodesRaw: Omit<EpisodeEntry, "n">[] = [
 ];
 
 /** Ordenados por fecha descendente; el número visible se calcula, no se mantiene a mano. */
-export const episodeList: EpisodeEntry[] = [...episodesRaw]
+/** Vídeo, capítulos, citas literales y preguntas de cada episodio, verificados contra los subtítulos. */
+const EPISODE_EXTRAS: Record<string, Partial<EpisodeEntry>> = {
+  "federica-fornaciari-la-maravilla-de-ser-prescindible": {
+    youtubeId: "03FllesvHxc",
+    duration: "50m 29s",
+    durationSeconds: 3029,
+    seoTitle: "Federica Fornaciari: liderazgo, éxito y soledad | Entrevista",
+    seoDescription:
+      "Federica Fornaciari habla del precio oculto del éxito, del mayor error de un líder, de aprender a decir que no y de por qué ser prescindible es poder.",
+    chapters: [
+      { start: 0, title: "¿Quién es Federica Fornaciari?" },
+      { start: 242, title: "El regalo que le enseñó a decir que no" },
+      { start: 459, title: "El mayor error que puede cometer un líder" },
+      { start: 632, title: "¿Las empresas ponen realmente a las personas en el centro?" },
+      { start: 802, title: "El peligro de la inteligencia artificial no es la tecnología" },
+      { start: 1059, title: "La decisión empresarial más difícil" },
+      { start: 1265, title: "Cuando hay que elegir entre la empresa y las personas" },
+      { start: 1383, title: "Éxito y felicidad no son lo mismo" },
+      { start: 1534, title: "Los fracasos que no se ven detrás del éxito" },
+      { start: 1776, title: "Qué significa realmente tener poder" },
+      { start: 1940, title: "Las renuncias personales de una carrera brillante" },
+      { start: 2158, title: "Por qué la insatisfacción puede convertirse en una droga" },
+      { start: 2410, title: "Cómo mide el éxito Federica Fornaciari" },
+      { start: 2546, title: "De la inseguridad a encontrar la paz" },
+      { start: 2607, title: "El propósito y la importancia de dejar un legado" },
+      { start: 2794, title: "¿Cómo quiere ser recordada?" },
+      { start: 2895, title: "El valor de tener un buen mentor" },
+    ],
+    quotes: [
+      { start: 1803, text: "Tú eres mucho más que lo que haces" },
+      { start: 1810, text: "De estos fracasos se aprende muchísimo" },
+      { start: 1943, text: "La maravilla de ser prescindible, esto es poder" },
+      {
+        start: 1950,
+        text: "Me quito de encima porque han llegado a un punto donde son mejores que yo y estoy solo feliz de esto",
+      },
+    ],
+    faq: [
+      {
+        question: "¿Qué es el poder para Federica Fornaciari?",
+        answer:
+          "Saber retirarse cuando la otra persona ya ha crecido: «La maravilla de ser prescindible, esto es poder». Añade que el poder conlleva responsabilidad y que se gana con años de discernimiento.",
+        start: 1940,
+      },
+      {
+        question: "¿Qué consejo le enseñó a decir que no?",
+        answer:
+          "Que decir sí a cualquier opción y a cualquier persona diluye el valor y el tiempo propios, y quita prioridad a lo más importante, como los amigos cercanos y la familia. Lo considera uno de los regalos más importantes que ha recibido.",
+        start: 459,
+      },
+      {
+        question: "¿Qué dice Federica Fornaciari del fracaso?",
+        answer:
+          "Que está más agradecida a los fracasos y a los sufrimientos que ha pasado, porque permiten relativizar lo demás. También considera un fracaso no ser capaz de pedir ayuda.",
+        start: 1776,
+      },
+      {
+        question: "¿Qué legado quiere dejar?",
+        answer:
+          "Haber tenido un impacto en las empresas y, sobre todo, que quienes trabajaron con ella recuerden que aprendieron algo o que los hizo mejores personas.",
+        start: 2895,
+      },
+    ],
+  },
+  "jose-carlos-gonzalez-hurtado-el-poder-es-hacer-el-bien": {
+    youtubeId: "GeOpCzkA0pA",
+    duration: "1h 00m 57s",
+    durationSeconds: 3657,
+    seoTitle: "José Carlos González-Hurtado: ciencia, fe y éxito",
+    seoDescription:
+      "El presidente de EWTN España expone las evidencias que, según defiende, apuntan a Dios y habla de éxito, fracaso, talento y poder. Entrevista completa.",
+    chapters: [
+      { start: 0, title: "Los momentos más impactantes de la entrevista" },
+      { start: 97, title: "¿Quién es José Carlos González-Hurtado?" },
+      { start: 260, title: "Los valores que marcaron su trayectoria" },
+      { start: 508, title: "Querer no basta: cómo convertir una meta en realidad" },
+      { start: 613, title: "Cómo descubrir y desarrollar tu talento" },
+      { start: 740, title: "El fracaso empresarial que le dio una gran lección" },
+      { start: 941, title: "Su fórmula para alcanzar el éxito" },
+      { start: 1250, title: "Por qué la fe puede hacernos más felices" },
+      { start: 1443, title: "¿Qué pruebas existen de que Jesús fue Dios?" },
+      { start: 2061, title: "¿Por qué algunas personas rechazan a Dios?" },
+      { start: 2376, title: "¿Debemos interpretar la Biblia literalmente?" },
+      { start: 2517, title: "Milagros, ciencia y un universo diseñado" },
+      { start: 3049, title: "Qué es el poder y cuál es el propósito de la vida" },
+      { start: 3342, title: "El mensaje que dejaría a los jóvenes" },
+      { start: 3483, title: "El legado que quiere dejar" },
+    ],
+    quotes: [
+      { start: 520, text: "Los deseos no se convierten en realidad, salvo que actúes sobre ellos" },
+      { start: 798, text: "Se aprende mucho de los errores" },
+      { start: 2558, text: "Nuestra existencia es contingente" },
+      {
+        start: 3075,
+        text: "Es la capacidad para hacer cosas, la capacidad para cambiar el mundo, la capacidad para hacer el bien",
+      },
+    ],
+    faq: [
+      {
+        question: "¿Qué es el poder para José Carlos González-Hurtado?",
+        answer:
+          "«Es la capacidad para hacer cosas, la capacidad para cambiar el mundo, la capacidad para hacer el bien». Reconoce que es una palabra que está muy denigrada.",
+        start: 3049,
+      },
+      {
+        question: "¿Basta con querer algo para conseguirlo?",
+        answer:
+          "No. Sostiene que «los deseos no se convierten en realidad, salvo que actúes sobre ellos» y que hay que ser estratégico: elegir aquello para lo que uno tiene cualidades. Pone de ejemplo que jugó al baloncesto porque era alto y muy malo al fútbol.",
+        start: 508,
+      },
+      {
+        question: "¿Qué argumento da sobre la existencia de Dios?",
+        answer:
+          "Parte de un argumento filosófico: la existencia humana es contingente y, por tanto, necesita de alguien cuya existencia sea esencial. Cita los argumentos de Leibniz y de Gödel. Es la opinión del entrevistado.",
+        start: 2517,
+      },
+      {
+        question: "¿Qué libros ha publicado José Carlos González-Hurtado?",
+        answer:
+          "«Nuevas evidencias científicas de la existencia de Dios» y «Jesús es Dios», que centra parte de esta conversación.",
+        start: 1443,
+      },
+    ],
+  },
+  "miguel-anxo-bastos-si-quieres-puedes-es-un-mito": {
+    youtubeId: "YdFiuLe6c1g",
+    duration: "57m 35s",
+    durationSeconds: 3455,
+    seoTitle: "Miguel Anxo Bastos: Bitcoin, euro digital y capitalismo",
+    seoDescription:
+      "Miguel Anxo Bastos explica por qué el Estado no debería controlar tu dinero: Bitcoin, euro digital, patrón oro, capitalismo y el mito del «si quieres, puedes».",
+    chapters: [
+      { start: 0, title: "La frase que lo define y sus raíces en la Galicia rural" },
+      { start: 259, title: "De estudiar a los ateos a reafirmar su fe" },
+      { start: 478, title: "Cómo nació su pasión por la economía" },
+      { start: 534, title: "Por qué el capitalismo funciona y el comunismo fracasa" },
+      { start: 735, title: "¿El mejor sistema o el menos malo?" },
+      { start: 837, title: "Qué responder a quien critica al empresario" },
+      { start: 1068, title: "Dedícate a lo que se te da bien, no solo a lo que te gusta" },
+      { start: 1360, title: "Talento, trabajo duro y estoicismo" },
+      { start: 1669, title: "La propiedad privada en la era tecnológica: llega Bitcoin" },
+      { start: 1853, title: "1971: el fin del patrón oro" },
+      { start: 2006, title: "Stablecoins: el negocio detrás del dólar digital" },
+      { start: 2162, title: "El peligro de las CBDC: cuando el Estado controla tu dinero" },
+      { start: 2340, title: "Blockchain y la tokenización de la propiedad" },
+      { start: 2449, title: "Por qué en España se ve al empresario como un ladrón" },
+      { start: 2692, title: "Qué haría si fuera ministro de Economía" },
+      { start: 2879, title: "Familia y religión: los últimos frenos al Estado" },
+      { start: 3043, title: "El consejo a su yo de 20 años" },
+      { start: 3202, title: "Su propósito: el deber frente al placer" },
+      { start: 3291, title: "El legado que quiere dejar a los jóvenes" },
+    ],
+    quotes: [
+      { start: 900, text: "Todos somos empresarios" },
+      { start: 1699, text: "El comercio suaviza las relaciones entre personas y las hace más pacíficas" },
+      { start: 1858, text: "Si lo que yo ahorro no vale nada, entonces voy a vivir al día" },
+      { start: 2233, text: "No digo que lo vayan a hacer, el problema es que lo pueden hacer" },
+    ],
+    faq: [
+      {
+        question: "¿Qué opina Miguel Anxo Bastos de Bitcoin?",
+        answer:
+          "Lo compara con el oro: cree que evita que el futuro de quien ahorra esté en manos de otras personas, porque la inflación empuja a vivir al día en lugar de ahorrar.",
+        start: 1853,
+      },
+      {
+        question: "¿Qué le preocupa del euro digital y de las CBDC?",
+        answer:
+          "La tecnología que hay detrás. Como medio de pago no le ve diferencia con Bizum o una tarjeta, pero advierte de que es dinero programable.",
+        start: 2162,
+      },
+      {
+        question: "¿Cuándo terminó el patrón oro?",
+        answer:
+          "Bastos explica que se fue rompiendo a lo largo del siglo XX y que el último paso fue en 1971, con Nixon.",
+        start: 1890,
+      },
+      {
+        question: "¿Quién más participa en la conversación?",
+        answer:
+          "Pablo Gómez, CEO y fundador de Metlabs, que conversa con él sobre Bitcoin, stablecoins y tokenización.",
+        start: 1700,
+      },
+    ],
+  },
+  "esperanza-aguirre-cuatro-decadas-en-politica": {
+    youtubeId: "ZcB6bsjsmbY",
+    duration: "30m 44s",
+    durationSeconds: 1844,
+    seoTitle: "Esperanza Aguirre: poder, educación y política | Entrevista",
+    seoDescription:
+      "Esperanza Aguirre repasa cuarenta años en política: qué es el poder, el precio que ha pagado, la educación, sus referentes y el error que hoy corregiría.",
+    chapters: [
+      { start: 0, title: "Introducción: infancia, familia y primeros valores" },
+      { start: 131, title: "De estudiar Derecho a la política: sus inicios en el Ayuntamiento de Madrid" },
+      { start: 354, title: "Su primer cargo político: concejala de Medio Ambiente" },
+      { start: 423, title: "Qué es el poder para Esperanza Aguirre" },
+      { start: 481, title: "El precio del éxito: «todos los días me llaman corrupta»" },
+      { start: 644, title: "Sus logros en Madrid: educación bilingüe y libertad de elegir" },
+      { start: 928, title: "Los problemas de la juventud y el nivel educativo actual" },
+      { start: 1005, title: "La enseñanza de la historia de España y la leyenda negra" },
+      { start: 1140, title: "Quién es fuera de la política y su versión de la Segunda República" },
+      { start: 1324, title: "Sus referentes: Thatcher, Churchill y el deporte" },
+      { start: 1401, title: "El consejo a su yo de 20 años: «no busques las soluciones fáciles»" },
+      { start: 1596, title: "Qué es el éxito y el problema de la vivienda de los jóvenes" },
+      { start: 1677, title: "El error de su carrera que cambiaría" },
+      { start: 1754, title: "El legado que quiere dejar a los jóvenes" },
+    ],
+    quotes: [
+      { start: 478, text: "El poder hay que utilizarlo para acrecentar las libertades de los ciudadanos" },
+      { start: 519, text: "Que todos los días me llamen corrupta" },
+      { start: 1192, text: "Mientras Dios me dé salud, seguiré en la política" },
+      { start: 1694, text: "Hacen falta más viviendas porque somos muchos más" },
+    ],
+    faq: [
+      {
+        question: "¿Qué es el poder para Esperanza Aguirre?",
+        answer:
+          "«El poder hay que utilizarlo para acrecentar las libertades de los ciudadanos», ya sea desde un ayuntamiento, una comunidad autónoma o el Gobierno de la nación.",
+        start: 478,
+      },
+      {
+        question: "¿Qué precio dice haber pagado por su carrera?",
+        answer:
+          "Que la llamen corrupta a diario en las redes. Responde que, si hubiera habido algún indicio de que hizo algo incorrecto en lo económico, estaría en todos los medios.",
+        start: 512,
+      },
+      {
+        question: "¿Quiénes son sus referentes?",
+        answer: "Margaret Thatcher y Winston Churchill en política. En el deporte, menciona a Severiano Ballesteros.",
+        start: 1371,
+      },
+      {
+        question: "¿Qué error de su carrera corregiría?",
+        answer:
+          "Mantendría el real decreto de mejora de la enseñanza de las humanidades en secundaria, de su etapa como ministra de Educación y Cultura.",
+        start: 1700,
+      },
+    ],
+  },
+  "rosa-lagarrigue-ser-ambicioso-es-sano": {
+    youtubeId: "PRKJenZJpJo",
+    duration: "1h 04m 54s",
+    durationSeconds: 3894,
+    seoTitle: "Rosa Lagarrigue: Mecano, Alejandro Sanz y Raphael",
+    seoDescription:
+      "La mánager Rosa Lagarrigue cuenta cómo fichó a Mecano, descubrió a Alejandro Sanz y recibió una carta de Raphael. Entrevista completa en El Diario del Poder.",
+    chapters: [
+      { start: 0, title: "Introducción: quién es Rosa Lagarrigue" },
+      { start: 24, title: "Sus orígenes: de Chile a Francia y España" },
+      { start: 112, title: "Los valores de sus padres: libertad e independencia" },
+      { start: 321, title: "Miguel Bosé: amigos desde el colegio" },
+      { start: 513, title: "El secreto de su intuición: sentido común antes que estrategia" },
+      { start: 607, title: "De bailarina a mánager: Sicilia, Israel e Inglaterra" },
+      { start: 792, title: "Sus inicios como mánager de Miguel Bosé" },
+      { start: 1078, title: "Por qué crea su propia empresa, RLM" },
+      { start: 1253, title: "Cómo fichó a Mecano" },
+      { start: 1393, title: "El día que descubrió a Alejandro Sanz" },
+      { start: 1596, title: "Trabajar con Raphael" },
+      { start: 1681, title: "Cómo descubrió a Rozalén" },
+      { start: 1781, title: "Lecciones de los artistas: psicología y timing" },
+      { start: 1864, title: "Su vida personal: familia, amigos y equilibrio" },
+      { start: 2102, title: "Qué es el poder para Rosa Lagarrigue" },
+      { start: 2263, title: "Su filosofía de la felicidad" },
+      { start: 2503, title: "Su propósito vital: «ser feliz»" },
+      { start: 2659, title: "Los hitos que más han marcado su carrera" },
+      { start: 2787, title: "Sus referentes en la industria musical" },
+      { start: 2884, title: "El entrevistador comparte su propia historia con la música" },
+      { start: 3034, title: "Cómo evitar que la fama destruya a un artista" },
+      { start: 3242, title: "Mensaje para los jóvenes que escuchan el podcast" },
+      { start: 3425, title: "Si dejara la música, ¿a qué se dedicaría Rosa?" },
+      { start: 3489, title: "El precio que pagó por su éxito" },
+      { start: 3591, title: "Poder y responsabilidad" },
+      { start: 3615, title: "El legado que quiere dejar" },
+      { start: 3782, title: "El artista que le gustaría traer al podcast" },
+      { start: 3878, title: "Despedida" },
+    ],
+    quotes: [
+      { start: 1432, text: "Mecano estaba llenando estadios y yo voy y firmo este pipiolo" },
+      { start: 2125, text: "Para mí el poder es realmente poder ayudar a la gente con más facilidad que otros" },
+      { start: 3040, text: "Es muy importante cómo te rodeas" },
+      { start: 3652, text: "Mi legado es dejar unos hijos con la cabeza bien puesta" },
+    ],
+    faq: [
+      {
+        question: "¿Cómo fichó Rosa Lagarrigue a Mecano?",
+        answer:
+          "José María Cano le pidió que tradujera del italiano unas letras de Angelo Branduardi. Después le propuso ser mánager del grupo porque querían triunfar fuera de España. Ella comió con los tres, fue a verlos a un concierto y aceptó.",
+        start: 1253,
+      },
+      {
+        question: "¿Cómo descubrió a Alejandro Sanz?",
+        answer:
+          "Le habló de su talento Íñigo Zabala, de Warner. Ella considera que su acierto fue interesarse por él cuando Mecano estaba en su mayor éxito.",
+        start: 1393,
+      },
+      {
+        question: "¿Cómo empezó a trabajar con Raphael?",
+        answer:
+          "Raphael le escribió una carta a mano para invitarla a comer, tras recuperarse de su trasplante, y le pidió que llevara su carrera.",
+        start: 1596,
+      },
+      {
+        question: "¿Qué es el poder para Rosa Lagarrigue?",
+        answer:
+          "«Para mí el poder es realmente poder ayudar a la gente con más facilidad que otros». Incluye en él poder ser generosa.",
+        start: 2102,
+      },
+      {
+        question: "¿Cómo se evita que la fama destruya a un artista?",
+        answer:
+          "Con los pies en la tierra y rodeándose bien. La mánager aconseja y avisa cuando ve a alguien que se acerca por interés.",
+        start: 3034,
+      },
+    ],
+  },
+  "jordi-juan-la-teoria-de-los-cajones": {
+    youtubeId: "onHImjPIYJI",
+    duration: "49m 04s",
+    durationSeconds: 2944,
+    seoTitle: "Jordi Juan, director de La Vanguardia: periodismo y poder",
+    seoDescription:
+      "Jordi Juan, director de La Vanguardia, habla de la distancia entre el periodista y el poder, del cierre de Spanair y del precio que ha pagado su familia.",
+    chapters: [
+      { start: 0, title: "Nueva etapa del podcast y partners" },
+      { start: 165, title: "Avance de la entrevista" },
+      { start: 283, title: "Sus primeros años" },
+      { start: 589, title: "Cómo su juventud marcó su forma de entender el poder" },
+      { start: 712, title: "Qué se malinterpreta del poder mediático" },
+      { start: 914, title: "Su salida de La Vanguardia en 2009" },
+      { start: 1131, title: "La mañana del cierre de Spanair" },
+      { start: 1576, title: "El precio emocional y la empresa que fundó" },
+      { start: 2028, title: "Decir la verdad cerca del poder" },
+      { start: 2280, title: "Por qué importan hoy los medios tradicionales" },
+      { start: 2606, title: "El legado que quiere dejar" },
+      { start: 2656, title: "El precio que pagó" },
+      { start: 2801, title: "Su pregunta para el siguiente invitado" },
+    ],
+    quotes: [
+      { start: 758, text: "Hay muchas teorías de la conspiración en todo lo que hacemos" },
+      { start: 2055, text: "Has de mantener un cierto distanciamiento" },
+      { start: 2076, text: "Ni los políticos, ni los empresarios, ni los científicos pueden ser amigos tuyos" },
+      { start: 2662, text: "Los que más lo han pagado es mi familia" },
+    ],
+    faq: [
+      {
+        question: "¿Puede un periodista ser amigo de los poderosos?",
+        answer:
+          "Jordi Juan cree que no: «Ni los políticos, ni los empresarios, ni los científicos pueden ser amigos tuyos». Defiende un trato habitual, pero con cierto distanciamiento.",
+        start: 2028,
+      },
+      {
+        question: "¿Qué se malinterpreta del poder de los medios?",
+        answer:
+          "Que detrás de cada noticia haya una intención. Dice que todo es mucho más sencillo y que a veces es fruto de la casualidad.",
+        start: 712,
+      },
+      {
+        question: "¿Qué papel tuvo en el cierre de Spanair?",
+        answer:
+          "Era responsable de Relaciones Institucionales y Comunicación de la compañía. Recuerda que los directivos decidieron dar la cara en los medios.",
+        start: 1131,
+      },
+      {
+        question: "¿Qué precio ha pagado por su carrera?",
+        answer:
+          "Cree que el precio lo ha pagado sobre todo su familia, por los horarios y las vacaciones interrumpidas, como el día del atentado de las Ramblas.",
+        start: 2656,
+      },
+    ],
+  },
+  "andres-rodriguez-forbes-lujo-y-poder": {
+    youtubeId: "nTtgtxG7UNs",
+    duration: "1h 01m 18s",
+    durationSeconds: 3678,
+    seoTitle: "Cómo se hace la lista Forbes: Andrés Rodríguez, Forbes España",
+    seoDescription:
+      "Andrés Rodríguez explica cómo se hace la lista Forbes de los más ricos de España, qué defectos tiene y por qué rehipotecó su casa para lanzar Esquire.",
+    chapters: [
+      { start: 0, title: "Avance" },
+      { start: 76, title: "Bienvenida a Forbes House" },
+      { start: 127, title: "Sus inicios en la música" },
+      { start: 363, title: "El Independiente, El Sol y el cierre de dos periódicos" },
+      { start: 490, title: "Rehipotecar su casa para emprender" },
+      { start: 752, title: "Cómo lanzó Esquire sin dinero" },
+      { start: 837, title: "Cómo consigue ser rentable un medio" },
+      { start: 923, title: "¿Periodista o empresario?" },
+      { start: 964, title: "Pablo Gómez, emprendimiento e inteligencia artificial" },
+      { start: 1463, title: "Qué recomienda a un emprendedor" },
+      { start: 1612, title: "Quién entra en la lista Forbes y cómo se hace" },
+      { start: 1823, title: "Los defectos de la lista" },
+      { start: 2075, title: "¿Hay grandes fortunas fuera de la lista?" },
+      { start: 2298, title: "Qué valores tienen en común los más ricos" },
+      { start: 2538, title: "Amancio Ortega y las nuevas generaciones" },
+      { start: 2703, title: "Cómo nació Forbes House" },
+      { start: 3069, title: "El legado que quiere dejar" },
+      { start: 3457, title: "Lo que haría diferente" },
+      { start: 3491, title: "El libro que regalaría a un joven emprendedor" },
+    ],
+    quotes: [
+      { start: 1652, text: "No es perfecta" },
+      { start: 1840, text: "Porque seguimos la metodología americana no restamos la deuda" },
+      { start: 2315, text: "Hay muchos tipos de ricos" },
+      { start: 2575, text: "Ojalá tuviéramos 10 Amancios Ortegas en distintos sectores en nuestro país" },
+    ],
+    faq: [
+      {
+        question: "¿Cómo se hace la lista Forbes de los más ricos de España?",
+        answer:
+          "Con la misma metodología que usan todas las ediciones de Forbes en el mundo. Andrés Rodríguez la describe como sencilla, muy laboriosa y no perfecta.",
+        start: 1612,
+      },
+      {
+        question: "¿Qué defectos tiene la lista Forbes?",
+        answer:
+          "El principal matiz es que no resta la deuda, porque sigue la metodología americana. Forbes lo publica junto a la lista.",
+        start: 1823,
+      },
+      {
+        question: "¿Qué opina de Amancio Ortega?",
+        answer:
+          "Lo considera un titán y cree que los españoles le deben su visión. Le gustaría que la dejara escrita o la contara en una entrevista, y se ofrece a hacerla.",
+        start: 2538,
+      },
+      {
+        question: "¿Cómo lanzó Esquire en España?",
+        answer:
+          "Rehipotecó su casa y publicó la revista en octubre de 2007, cuando se acercaba la crisis. Dice que entonces no lo sabía.",
+        start: 490,
+      },
+    ],
+  },
+  "guillermo-lasso-gobernar-en-crisis": {
+    youtubeId: "2XZuIBfyBH0",
+    duration: "56m 38s",
+    durationSeconds: 3398,
+    seoTitle: "Guillermo Lasso, expresidente de Ecuador | Entrevista completa",
+    seoDescription:
+      "Guillermo Lasso cuenta cómo fue gobernar Ecuador en plena pandemia, el paro de junio de 2022, la acogida a los venezolanos y su consejo a los jóvenes.",
+    chapters: [
+      { start: 0, title: "Avance" },
+      { start: 131, title: "Su infancia: el menor de 11 hermanos" },
+      { start: 221, title: "Los valores de su casa" },
+      { start: 253, title: "Su paso a la política" },
+      { start: 360, title: "Cómo se vive el rechazo electoral" },
+      { start: 664, title: "¿Sintió miedo?" },
+      { start: 1030, title: "Cuando supo que el país se iba a paralizar" },
+      { start: 1317, title: "Las emociones de aquellos momentos" },
+      { start: 1442, title: "Decidir cuando puede haber más conflicto" },
+      { start: 1540, title: "Las relaciones durante su mandato" },
+      { start: 1661, title: "Su refugio emocional" },
+      { start: 1743, title: "La situación de Venezuela" },
+      { start: 2343, title: "Qué siente después de haber sido presidente" },
+      { start: 2542, title: "Lo que aprendió sobre sí mismo" },
+      { start: 2640, title: "¿Dejan más cicatrices la política o la soledad?" },
+      { start: 2899, title: "Su consejo a los jóvenes que quieran servir" },
+      { start: 3139, title: "Cómo quiere que le recuerde su nieto" },
+    ],
+    quotes: [
+      { start: 664, text: "Miedo no. Sentí una emoción profunda" },
+      { start: 2645, text: "Ni la política ni la soledad. No me han dejado cicatrices. Yo soy un tipo feliz" },
+      { start: 2903, text: "Que entre en política. Que no tenga miedo" },
+      { start: 2964, text: "Mientras yo sea presidente de la República, el Banco Guayaquil no puede comprar un banco" },
+    ],
+    faq: [
+      {
+        question: "¿Qué situación encontró Guillermo Lasso al llegar a la presidencia?",
+        answer:
+          "Habla de cuatro crisis a la vez: la pandemia, la económica, la de seguridad y una crisis moral de corrupción. Según él, el país tenía 20.000 dosis de vacunas para 17 millones de habitantes.",
+        start: 664,
+      },
+      {
+        question: "¿Cómo vivió sus derrotas electorales?",
+        answer:
+          "No las considera un rechazo. Recuerda que le auguraban un 1 o un 2 % de los votos por ser banquero y sacó el 23 % en su primera campaña.",
+        start: 360,
+      },
+      {
+        question: "¿Por qué acogió Ecuador a los venezolanos durante su mandato?",
+        answer:
+          "Porque antes Estados Unidos, Venezuela y España habían acogido a los ecuatorianos que emigraron. Decidió una política totalmente abierta.",
+        start: 1743,
+      },
+      {
+        question: "¿Qué consejo da a un joven que quiere servir?",
+        answer:
+          "«Que entre en política. Que no tenga miedo». Cree que sale con problemas quien llega con malas intenciones.",
+        start: 2899,
+      },
+      {
+        question: "¿Por qué no dejó que su banco comprara otro?",
+        answer:
+          "Porque era presidente y nadie iba a creer que la operación se había hecho bien: «Mientras yo sea presidente de la República, el Banco Guayaquil no puede comprar un banco».",
+        start: 2940,
+      },
+    ],
+  },
+  "jose-maria-aznar-liderar-un-pais": {
+    youtubeId: "ZydPM-xkYvA",
+    duration: "34m 29s",
+    durationSeconds: 2069,
+    seoTitle: "José María Aznar: poder, ETA, inmigración e IA | Entrevista",
+    seoDescription:
+      "Entrevista a José María Aznar, publicada el 16 de marzo de 2026: el poder y el populismo, el atentado de ETA, la inmigración, la IA y el futuro de España.",
+    chapters: [
+      { start: 0, title: "Avance" },
+      { start: 92, title: "El atentado de ETA del 19 de abril de 1995" },
+      { start: 206, title: "Las personas que más le han marcado" },
+      { start: 371, title: "«Sin orden no hay libertad»" },
+      { start: 480, title: "¿Cree en Dios?" },
+      { start: 580, title: "Qué es el poder y qué es el populismo" },
+      { start: 707, title: "¿El poder corrompe?" },
+      { start: 780, title: "El día después de dejar el Gobierno" },
+      { start: 917, title: "¿Nuevo orden mundial? «Desorden mundial»" },
+      { start: 1048, title: "Cómo debe ser la economía de un país" },
+      { start: 1140, title: "El arma más poderosa del siglo XXI" },
+      { start: 1202, title: "Inteligencia artificial: «una amenaza existencial»" },
+      { start: 1306, title: "¿Tiene España un problema de inmigración?" },
+      { start: 1511, title: "«Las peores manos posibles» y el futuro de España" },
+      { start: 1686, title: "¿Están preparados los jóvenes?" },
+      { start: 1786, title: "Qué necesita España para ser una potencia mundial" },
+      { start: 1930, title: "El consejo a sus nietos" },
+      { start: 2021, title: "El legado que quiere dejar" },
+    ],
+    quotes: [
+      { start: 595, text: "El poder es un medio para hacer cosas" },
+      { start: 1227, text: "Una amenaza existencial" },
+      { start: 1603, text: "Creo en el futuro de España" },
+      { start: 1848, text: "O estás sentado en la mesa o eres parte del menú" },
+    ],
+    faq: [
+      {
+        question: "¿Qué es el poder para José María Aznar?",
+        answer: "«El poder es un medio para hacer cosas». Critica que el populismo lo trate como un fin en sí mismo.",
+        start: 580,
+      },
+      {
+        question: "¿Qué opina Aznar de la inteligencia artificial?",
+        answer: "La considera una amenaza existencial para el ser humano y advierte de que es un arma poderosísima.",
+        start: 1202,
+      },
+      {
+        question: "¿Qué dice Aznar de la inmigración en España?",
+        answer:
+          "Reconoce un problema de orden y de control de fronteras. Defiende una inmigración legal y ordenada y que la ley sea la misma para todos.",
+        start: 1306,
+      },
+      {
+        question: "¿Cuándo se publicó esta entrevista?",
+        answer:
+          "El 16 de marzo de 2026, meses antes de las elecciones generales del 29 de noviembre. No valora su resultado.",
+      },
+    ],
+  },
+  "mikel-echavarren-real-estate-ciclos": {
+    youtubeId: "ARO5S1I5cg8",
+    duration: "1h 12m 01s",
+    durationSeconds: 4321,
+    seoTitle: "Mikel Echavarren: ¿tiene solución la crisis de la vivienda?",
+    seoDescription:
+      "Mikel Echavarren explica por qué cree que la crisis de la vivienda en España tardaría entre 15 y 20 años en resolverse, y habla de invertir y emprender.",
+    chapters: [
+      { start: 0, title: "Presentación" },
+      { start: 52, title: "Sus orígenes" },
+      { start: 366, title: "La habilidad clave para crecer" },
+      { start: 483, title: "¿Empresario o empleado?" },
+      { start: 628, title: "Cómo cuidar la relación entre socios" },
+      { start: 824, title: "¿Tiene España una crisis de la vivienda?" },
+      { start: 980, title: "Qué solución tiene la vivienda para los jóvenes" },
+      { start: 1336, title: "Antes de la crisis inmobiliaria" },
+      { start: 1821, title: "Cómo es un buen jefe" },
+      { start: 2121, title: "Cómo invertir en el sector inmobiliario" },
+      { start: 2346, title: "Qué requiere la inteligencia artificial" },
+      { start: 2472, title: "Cómo gestionó la pandemia" },
+      { start: 2702, title: "El consejo que no daría a la juventud" },
+      { start: 2967, title: "Lo que le pone nervioso" },
+      { start: 3108, title: "Qué ley quitaría" },
+      { start: 3397, title: "Un consejo de humildad" },
+      { start: 3575, title: "El legado que quiere dejar" },
+      { start: 3667, title: "Familia y trabajo" },
+      { start: 4011, title: "Lo que le enseñan los maratones" },
+      { start: 4210, title: "Su consejo para el próximo presidente de Colliers" },
+    ],
+    quotes: [
+      { start: 826, text: "Crisis de oferta de vivienda" },
+      { start: 1352, text: "Aterrizaje suave sobre un bosque de pinos" },
+      { start: 2171, text: "Para invertir en inmobiliario hay que invertir en cosas líquidas" },
+      { start: 3134, text: "La ley de sucesiones es un escándalo" },
+    ],
+    faq: [
+      {
+        question: "¿Por qué hay una crisis de la vivienda en España?",
+        answer:
+          "Mikel Echavarren la atribuye a la falta de oferta: según sus cifras, la población crece entre 500.000 y 600.000 personas al año y se construyen entre 80.000 y 100.000 viviendas. Añade el estancamiento de la productividad.",
+        start: 824,
+      },
+      {
+        question: "¿Tiene solución para los jóvenes?",
+        answer:
+          "No a corto plazo, según él. Calcula que, cambiando la forma de gestionar España, llevaría entre 15 y 20 años.",
+        start: 980,
+      },
+      {
+        question: "¿Qué aconseja para invertir en el sector inmobiliario?",
+        answer:
+          "Invertir en activos líquidos, tener antes el dinero y endeudarse lo justo. Aclara que él no tiene inversiones inmobiliarias. No es asesoramiento financiero.",
+        start: 2121,
+      },
+      {
+        question: "¿Qué leyes quitaría?",
+        answer: "La de sucesiones, que considera un escándalo, y la ley de la vivienda, que califica de absurda.",
+        start: 3108,
+      },
+    ],
+  },
+  "aline-finat-el-poder-es-servicio": {
+    youtubeId: "n1yDq8iPGGI",
+    duration: "31m 54s",
+    durationSeconds: 1914,
+    seoTitle: "Aline Finat y la Orden de Malta: «El poder es servicio»",
+    seoDescription:
+      "Aline Finat, presidenta de la Orden de Malta en España, habla de servir, de la soledad, de Lourdes, de la fe y de liderar a más de 1.100 voluntarios.",
+    chapters: [
+      { start: 0, title: "Avance del episodio" },
+      { start: 120, title: "«Quien no vive para servir, no sirve para vivir»: presentación de Aline Finat" },
+      { start: 176, title: "Una infancia austera y el perro de la carretera" },
+      { start: 273, title: "Sus primeros voluntariados y la llegada a la Orden de Malta" },
+      { start: 437, title: "Lourdes: «Estaba totalmente equivocada»" },
+      { start: 502, title: "Consejo para quien quiera empezar a servir" },
+      { start: 549, title: "«No es solo dar un plato de comida»" },
+      { start: 586, title: "«Nuestros señores»: el legado del Beato Gerardo" },
+      { start: 660, title: "Lavar los pies: una semana dedicada a un solo invitado" },
+      { start: 826, title: "Cómo se lidera a más de 1.100 voluntarios" },
+      { start: 975, title: "¿Qué es el poder?" },
+      { start: 1086, title: "La fe en el día a día" },
+      { start: 1146, title: "¿Qué es más importante, la fe o el servir?" },
+      { start: 1239, title: "La gran enfermedad de este siglo: la soledad" },
+      { start: 1390, title: "Qué le diría a una persona joven" },
+      { start: 1501, title: "Si Dios estuviera aquí sentado" },
+      { start: 1572, title: "El precio de servir" },
+      { start: 1658, title: "Su propósito y su legado" },
+      { start: 1811, title: "La Orden de Malta, un Estado soberano sin territorio" },
+    ],
+    quotes: [
+      { start: 470, text: "Soy yo la que tiene que estar agradecida" },
+      { start: 985, text: "El poder es servicio" },
+      { start: 1000, text: "Creo que es muy importante dar ejemplo" },
+      { start: 1286, text: "La persona que está enfrente no es más que tú, no es menos que tú" },
+    ],
+    faq: [
+      {
+        question: "¿Quién es Aline Finat?",
+        answer:
+          "La presidenta de la Orden de Malta en España. En esta entrevista cuenta cómo llegó al voluntariado y cómo se lidera a más de 1.100 voluntarios.",
+        start: 120,
+      },
+      {
+        question: "¿Qué es el poder para Aline Finat?",
+        answer: "«El poder es servicio». Lo define como responsabilidad, ejemplo y estar al servicio de los demás.",
+        start: 975,
+      },
+      {
+        question: "¿Qué es la Orden de Malta?",
+        answer:
+          "Aline Finat la describe como un Estado soberano sin territorio, con más de 900 años de historia y sede en Roma, dedicado a la defensa de la fe y al servicio a los necesitados.",
+        start: 1811,
+      },
+      {
+        question: "¿Por qué llaman «nuestros señores» a las personas que atienden?",
+        answer:
+          "Porque así lo instituyó su fundador, el Beato Gerardo, hace más de 900 años en el hospital de Jerusalén: quien ayuda se pone a su servicio.",
+        start: 586,
+      },
+      {
+        question: "¿Cuál es, según ella, la gran enfermedad de este siglo?",
+        answer:
+          "La soledad y el aislamiento. Cuenta que hay quien acude solo a tomar un café para poder hablar con alguien.",
+        start: 1239,
+      },
+    ],
+  },
+  "javier-fernandez-castanon-palantir-espana": {
+    seoTitle: "Palantir España rompe su silencio: Javier Fernández-Castañón",
+  },
+  "jose-manuel-villarejo-rompe-su-silencio": {
+    seoTitle: "José Manuel Villarejo rompe su silencio | Entrevista completa",
+  },
+  "daniela-mcarena-crear-un-proyecto-viral-desde-cero": {
+    seoTitle: "Daniela McArena (Ac2ality): crear un proyecto viral",
+  },
+};
+
+export const episodeList: EpisodeEntry[] = episodesRaw
+  .map((e) => ({ ...e, ...EPISODE_EXTRAS[e.slug] }))
   .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
   .map((e, i) => ({ ...e, n: String(i + 1).padStart(2, "0") }));
 
@@ -391,7 +1111,6 @@ export const FEATURED_EPISODE_SLUGS = [
   "alvaro-uribe-soy-superviviente-por-milagro",
 ];
 
-
 export type GuestEntry = {
   /** URL slug: /invitados/<slug> */
   slug: string;
@@ -402,7 +1121,15 @@ export type GuestEntry = {
   birthDate?: string;
   birthPlace?: string;
   alumniOf?: { name: string; sameAs?: string };
-  organization?: { id: string; name: string; url: string; foundingDate?: string; /** false cuando el invitado trabaja en la organización pero no la fundó */ guestIsFounder?: boolean; sameAs: string[]; parentOrganization?: { name: string; sameAs: string[] } };
+  organization?: {
+    id: string;
+    name: string;
+    url: string;
+    foundingDate?: string;
+    /** false cuando el invitado trabaja en la organización pero no la fundó */ guestIsFounder?: boolean;
+    sameAs: string[];
+    parentOrganization?: { name: string; sameAs: string[] };
+  };
   /** Organizaciones a las que ha estado vinculado (JSON-LD affiliation) */
   affiliation?: { name: string; url?: string }[];
   /** Reconocimiento descrito con precisión (JSON-LD award) */
@@ -428,6 +1155,9 @@ export type GuestEntry = {
   qa?: { q: string; a: string }[];
   /** Transcripción en párrafos */
   transcript?: string[];
+  /** Título y descripción para buscadores; si faltan, se componen. */
+  seoTitle?: string;
+  seoDescription?: string;
   /** Slugs de invitados relacionados (enlazado interno) */
   relatedSlugs?: string[];
 };
@@ -441,8 +1171,28 @@ export const formatTimecode = (s: number) => {
   return h > 0 ? `${h}:${pad(m)}:${pad(sec)}` : `${m}:${pad(sec)}`;
 };
 
-
 export const guestList: GuestEntry[] = [
+  {
+    slug: "aline-finat",
+    name: "Aline Finat",
+    role: "Presidenta de la Orden de Malta en España",
+    bio: "Presidenta de la Orden de Malta en España. Empezó como voluntaria y antes fue su hospitalaria, la responsable de la obra asistencial.",
+    youtubeId: "n1yDq8iPGGI",
+    seoTitle: "Aline Finat: quién es la presidenta de la Orden de Malta",
+    seoDescription:
+      "Quién es Aline Finat, presidenta de la Orden de Malta en España: su camino de voluntaria a presidenta, sus ideas sobre el poder y la entrevista completa.",
+    topics: ["Orden de Malta", "voluntariado", "liderazgo", "servicio", "soledad", "fe"],
+    summary: [
+      "Aline Finat, presidenta de la Orden de Malta en España, explica en El Diario del Poder por qué para ella «el poder es servicio». Habla de los más de 900 años de la Orden, de los «nuestros señores» del Beato Gerardo, de liderar a más de 1.100 voluntarios, de la soledad como gran enfermedad de nuestro siglo, de la fe y de lo que aprendió en Lourdes.",
+      "Aline Finat describe la Orden de Malta como un Estado soberano sin territorio, dedicado a la defensa de la fe y al servicio a los necesitados. Llaman «nuestros señores» a las personas que atienden porque así lo instituyó su fundador en el hospital de Jerusalén: quien ayuda se pone a su servicio.",
+    ],
+    keyIdeas: [
+      "«El poder es servicio».",
+      "«La persona que está enfrente no es más que tú, no es menos que tú».",
+      "«Soy yo la que tiene que estar agradecida», dice sobre lo que aprendió en Lourdes.",
+      "La soledad y el aislamiento son, para ella, la gran enfermedad de este siglo.",
+    ],
+  },
   {
     slug: "jose-maria-aznar",
     name: "José María Aznar",
@@ -483,12 +1233,21 @@ export const guestList: GuestEntry[] = [
   },
   {
     slug: "esperanza-aguirre",
+    youtubeId: "ZcB6bsjsmbY",
     name: "Esperanza Aguirre",
     role: "Expresidenta de la Comunidad de Madrid",
     bio: "Referente político español. Poder, prensa y convicciones.",
     externalUrl:
       "https://www.lavanguardia.com/podcast/el-diario-del-poder/20260928/11645564/esperanza-aguirre-cuatro-decadas-politica-conviccion-hijos-son-padres-regimen.html",
-    topics: ["Madrid", "política española", "libertad", "prensa", "liderazgo", "educación", "libertad de elección educativa"],
+    topics: [
+      "Madrid",
+      "política española",
+      "libertad",
+      "prensa",
+      "liderazgo",
+      "educación",
+      "libertad de elección educativa",
+    ],
     summary: [
       "Esperanza Aguirre, expresidenta de la Comunidad de Madrid, repasa en Diario del Poder cuatro décadas en política con una convicción central: «Los hijos son de los padres, no del régimen». Reivindica la libertad de elección educativa como eje de su etapa al frente de Madrid.",
       "Cuenta cómo impulsó la enseñanza bilingüe en la región, que pasó de 25 colegios a cerca del 80% de los centros: «Los niños de barrios pobres hablan inglés perfectamente. Eso me emociona».",
@@ -599,6 +1358,7 @@ export const guestList: GuestEntry[] = [
   },
   {
     slug: "rosa-lagarrigue",
+    youtubeId: "PRKJenZJpJo",
     name: "Rosa Lagarrigue",
     role: "Fundadora de RLM · Manager de artistas",
     bio: "La manager más influyente de la música en España.",
@@ -616,7 +1376,17 @@ export const guestList: GuestEntry[] = [
     youtubeId: "GeOpCzkA0pA",
     externalUrl:
       "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261013/11657651/jose-carlos-gonzalez-cupula-empresarial-television-catolica.html",
-    topics: ["EWTN", "fe y ciencia", "empresa", "P&G", "Carrefour", "liderazgo", "responsabilidad individual", "propósito vital", "medios religiosos"],
+    topics: [
+      "EWTN",
+      "fe y ciencia",
+      "empresa",
+      "P&G",
+      "Carrefour",
+      "liderazgo",
+      "responsabilidad individual",
+      "propósito vital",
+      "medios religiosos",
+    ],
     summary: [
       "José Carlos González Hurtado preside EWTN, la cadena de televisión católica más grande del mundo. Entró en Procter & Gamble al terminar sus estudios y llegó a director general, vicepresidente y presidente; después fue chief commercial officer de Carrefour —«algo así como el número dos de todo Carrefour global»— y dirigió IRI Worldwide. Hoy combina EWTN con consejos empresariales y la asesoría a un fondo de inversión.",
       "Para él, el poder «es la capacidad para hacer el bien, para cambiar el mundo». Recuerda una frase de su padre que le ha acompañado siempre: «Alguien tiene que ser el primero. ¿Por qué no tú?». Y defiende la responsabilidad individual: «No eres producto de tus padres, ni de tu ambiente, ni de donde estudiaste. Eres el producto de tus decisiones».",
@@ -655,13 +1425,26 @@ export const guestList: GuestEntry[] = [
   },
   {
     slug: "federica-fornaciari",
+    seoTitle: "Federica Fornaciari: quién es y entrevista completa",
+    seoDescription:
+      "Quién es Federica Fornaciari, fundadora de NoBrainer Partners y SenYours Consulting: trayectoria, liderazgo y entrevista completa en vídeo.",
     name: "Federica Fornaciari",
     role: "Founder de SenYours y NoBrainer Partners",
     bio: "Experta en liderazgo y estrategia empresarial. Fundadora de NoBrainer Partners y SenYours Consulting; advisor de Diario del Poder.",
     youtubeId: "03FllesvHxc",
     externalUrl:
       "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261019/11662685/federica-fornaciari-experta-liderazgo-estrategia-empresarial-verdadero-hacerse-prescindible.html",
-    topics: ["liderazgo", "estrategia empresarial", "M&A", "captación de fondos", "ética", "claridad", "inteligencia artificial", "éxito y felicidad", "legado"],
+    topics: [
+      "liderazgo",
+      "estrategia empresarial",
+      "M&A",
+      "captación de fondos",
+      "ética",
+      "claridad",
+      "inteligencia artificial",
+      "éxito y felicidad",
+      "legado",
+    ],
     summary: [
       "Federica Fornaciari ha pasado por Jakala, Bain & Company, Yoox Net-a-Porter, Havas y VML (grupo WPP), y fue vicepresidenta ejecutiva global de Marketing y Estrategia de WAM Global, donde trabajó en expansión internacional y M&A. Fue directora general por primera vez a los 28 años y lleva 12 años como profesora.",
       "Hoy dirige NoBrainer Partners —M&A, captación de fondos y asesoría de liderazgo— y SenYours Consulting, que lidera con Cristina Núñez. Es autora del libro «El arte de quedarse» y forma parte del advisory board de Diario del Poder.",
@@ -700,6 +1483,9 @@ export const guestList: GuestEntry[] = [
   },
   {
     slug: "miguel-anxo-bastos",
+    seoTitle: "Miguel Anxo Bastos: quién es, ideas y entrevista completa",
+    seoDescription:
+      "Quién es Miguel Anxo Bastos, economista y profesor en Santiago de Compostela: sus ideas sobre el Estado, Bitcoin y el capitalismo, con entrevista completa.",
     name: "Miguel Anxo Bastos",
     role: "Economista · Profesor de la Universidad de Santiago de Compostela",
     bio: "Escuela austriaca, libertad económica y análisis del poder.",
@@ -756,24 +1542,62 @@ export const guestList: GuestEntry[] = [
   },
   {
     slug: "daniela-macarena",
+    seoTitle: "Quién es Daniela McArena (Macarena), fundadora de Ac2ality",
+    seoDescription:
+      "Quién es Daniela McArena, también buscada como Daniela Macarena: cofundadora de Ac2ality y autora de «Los 10 poderes del éxito». Entrevista completa.",
     name: "Daniela McArena",
     alternateName: ["Daniela Macarena", "Daniela Álvarez"],
-    sameAs: ["https://www.youtube.com/@danielamcarena", "https://www.planetadelibros.com/autor/daniela-mcarena/000063873"],
+    sameAs: [
+      "https://www.youtube.com/@danielamcarena",
+      "https://www.planetadelibros.com/autor/daniela-mcarena/000063873",
+    ],
     birthDate: "1996",
     birthPlace: "Torrelodones, Comunidad de Madrid, España",
-    alumniOf: { name: "Queen Mary University of London", sameAs: "https://en.wikipedia.org/wiki/Queen_Mary_University_of_London" },
-    organization: {
-      id: "https://eldiariodelpoder.com/invitados/daniela-macarena#ac2ality", name: "Ac2ality", url: "https://www.ac2ality.com", foundingDate: "2020",
-      sameAs: ["https://es.wikipedia.org/wiki/Ac2ality", "https://www.wikidata.org/wiki/Q123185900", "https://www.tiktok.com/@ac2ality", "https://www.instagram.com/ac2ality/"],
-      parentOrganization: { name: "Atresmedia", sameAs: ["https://es.wikipedia.org/wiki/Atresmedia", "https://www.wikidata.org/wiki/Q3118227"] },
+    alumniOf: {
+      name: "Queen Mary University of London",
+      sameAs: "https://en.wikipedia.org/wiki/Queen_Mary_University_of_London",
     },
-    books: [{ name: "Los 10 poderes del éxito", publisher: "Espasa", isbn: "978-84-670-7794-0", datePublished: "2025-10-29", url: "https://www.planetadelibros.com/libro-los-10-poderes-del-exito/419806" }],
+    organization: {
+      id: "https://eldiariodelpoder.com/invitados/daniela-macarena#ac2ality",
+      name: "Ac2ality",
+      url: "https://www.ac2ality.com",
+      foundingDate: "2020",
+      sameAs: [
+        "https://es.wikipedia.org/wiki/Ac2ality",
+        "https://www.wikidata.org/wiki/Q123185900",
+        "https://www.tiktok.com/@ac2ality",
+        "https://www.instagram.com/ac2ality/",
+      ],
+      parentOrganization: {
+        name: "Atresmedia",
+        sameAs: ["https://es.wikipedia.org/wiki/Atresmedia", "https://www.wikidata.org/wiki/Q3118227"],
+      },
+    },
+    books: [
+      {
+        name: "Los 10 poderes del éxito",
+        publisher: "Espasa",
+        isbn: "978-84-670-7794-0",
+        datePublished: "2025-10-29",
+        url: "https://www.planetadelibros.com/libro-los-10-poderes-del-exito/419806",
+      },
+    ],
     role: "Cofundadora de Ac2ality",
     bio: "Cofundadora de Ac2ality, el medio que resume la actualidad en redes sociales, y autora de «Los 10 poderes del éxito» (Espasa).",
     youtubeId: "t0ivuqdA4js",
     externalUrl:
       "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261027/11669209/daniela-mcarena-cofundadora-ac2ality-liderar-empresa-gente-te-admirar.html",
-    topics: ["medios digitales", "Ac2ality", "TikTok", "Instagram", "creatividad", "visualización", "liderazgo", "emprendimiento", "Atresmedia"],
+    topics: [
+      "medios digitales",
+      "Ac2ality",
+      "TikTok",
+      "Instagram",
+      "creatividad",
+      "visualización",
+      "liderazgo",
+      "emprendimiento",
+      "Atresmedia",
+    ],
     summary: [
       "Daniela McArena nació en Madrid en 1996 y se licenció en Relaciones Internacionales y Ciencias Políticas por la Queen Mary University of London. Trabajando en la Misión Permanente de España ante Naciones Unidas en Nueva York empezó a resumir noticias en Instagram y, después, en TikTok: «Yo sin quererlo creé algo que no existía».",
       "Así nació Ac2ality, que hoy supera los siete millones de seguidores en TikTok y tiene a Atresmedia como accionista mayoritario. Su equipo ronda las doce personas y asegura que nunca ha leído un currículum para seleccionarlo. «La mayoría de las noticias, créeme, en un minuto las puedes contar».",
@@ -924,14 +1748,7 @@ export const guestList: GuestEntry[] = [
     name: "Katalin Karikó",
     role: "Premio Nobel de Medicina 2023",
     bio: "Bioquímica pionera del ARN mensajero, base de las vacunas de la pandemia. Premio Nobel de Medicina 2023.",
-    topics: [
-      "ARN mensajero",
-      "vacunas",
-      "ciencia",
-      "Premio Nobel",
-      "investigación",
-      "perseverancia",
-    ],
+    topics: ["ARN mensajero", "vacunas", "ciencia", "Premio Nobel", "investigación", "perseverancia"],
     summary: [
       "Katalin Karikó es bioquímica y Premio Nobel de Medicina 2023 por sus investigaciones que hicieron posible el ARN mensajero modificado, la base de las vacunas que enfrentaron la pandemia.",
       "En Diario del Poder cuenta una vida de persistencia: décadas de investigación sin reconocimiento, un descuento salarial tras perder su puesto por apostar por una idea que nadie financiaba y la paciencia de trabajar a muy largo plazo.",
@@ -965,15 +1782,9 @@ export const guestList: GuestEntry[] = [
     bio: "Empresario español, presidente de COEUS Retroaging, compañía de longevidad y retroenvejecimiento. Antes se dio a conocer con Vin Doré 24K, un proyecto de vinos con oro, y fue proveedor de material sanitario de la Comunidad de Madrid durante la pandemia.",
     affiliation: [{ name: "COEUS Retroaging" }],
     youtubeId: "hbAYYXzxhOU",
-    externalUrl: "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261123/11691342/diego-suarez-millon-euros-negocios-longevidad-secreto-exito-tropezarte-cinco-veces-levantarte-seis.html",
-    topics: [
-      "longevidad",
-      "COEUS Retroaging",
-      "emprendimiento",
-      "poder",
-      "nutrición",
-      "ejercicio de fuerza",
-    ],
+    externalUrl:
+      "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261123/11691342/diego-suarez-millon-euros-negocios-longevidad-secreto-exito-tropezarte-cinco-veces-levantarte-seis.html",
+    topics: ["longevidad", "COEUS Retroaging", "emprendimiento", "poder", "nutrición", "ejercicio de fuerza"],
     summary: [
       "Diego Suárez Liceras es un empresario español, presidente de COEUS Retroaging, compañía de longevidad y retroenvejecimiento. Antes se dio a conocer con Vin Doré 24K, un proyecto de vinos con oro, y fue proveedor de material sanitario de la Comunidad de Madrid durante la pandemia.",
       "Empezó a trabajar con 18 años en telecomunicaciones (Telefónica).",
@@ -982,6 +1793,9 @@ export const guestList: GuestEntry[] = [
   },
   {
     slug: "manuel-falco",
+    seoTitle: "Manuel Falcó Girod (Manolo Falcó): quién es y entrevista",
+    seoDescription:
+      "Quién es Manuel Falcó y Girod, presidente de banca de inversión de Citi e hijo del marqués de Griñón: trayectoria, salida del banco y entrevista completa.",
     name: "Manolo Falcó",
     alternateName: ["Manuel Falcó y Girod", "Manuel Falcó Girod"],
     role: "Presidente de la Banca de Inversión y Corporativa Global de Citi",
@@ -991,16 +1805,9 @@ export const guestList: GuestEntry[] = [
     affiliation: [{ name: "Citi" }],
     alumniOf: { name: "Universidad CEU San Pablo" },
     youtubeId: "SOnC06oWQ0w",
-    externalUrl: "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261116/11685229/manolo-falco-anuncia-marcha-citi-28-anos-oportunidad-responsabilidad.html",
-    topics: [
-      "banca",
-      "Citi",
-      "liderazgo",
-      "confianza",
-      "valores",
-      "Marqués de Griñón",
-      "emprendimiento",
-    ],
+    externalUrl:
+      "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261116/11685229/manolo-falco-anuncia-marcha-citi-28-anos-oportunidad-responsabilidad.html",
+    topics: ["banca", "Citi", "liderazgo", "confianza", "valores", "Marqués de Griñón", "emprendimiento"],
     summary: [
       "Manolo Falcó, también conocido como Manuel Falcó y Girod o Manuel Falcó Girod, nació en California y es licenciado en Administración y Dirección de Empresas por la Universidad CEU San Pablo (Madrid). Empezó en banca de inversión en SG Warburg en 1989; en 1998 entró en Schroders, cuya división de banca de inversión pasó después a Citi.",
       "Dirigió el negocio en España y Portugal, encabezó la banca corporativa y de inversión para Europa, Oriente Medio y África y en 2018 fue nombrado codirector global. Es presidente de la Banca de Inversión y Corporativa Global de Citi y dejará la entidad a final de 2026 tras 28 años, para una nueva etapa profesional en España ligada al proyecto familiar.",
@@ -1013,13 +1820,7 @@ export const guestList: GuestEntry[] = [
     name: "Mariano Barbacid",
     role: "Bioquímico · Codiscubridor del primer oncogén humano",
     bio: "Codescubridor del primer oncogén humano y exdirector del CNIO. Ciencia, cáncer y decisiones con impacto de décadas.",
-    topics: [
-      "ciencia",
-      "investigación oncológica",
-      "CNIO",
-      "oncogenes",
-      "liderazgo científico",
-    ],
+    topics: ["ciencia", "investigación oncológica", "CNIO", "oncogenes", "liderazgo científico"],
     summary: [
       "Mariano Barbacid es bioquímico y uno de los científicos españoles más citados de la historia: en 1982 codescubrió el primer oncogén humano, el hallazgo que abrió la puerta a entender el cáncer a nivel molecular.",
       "Dirigió el Centro Nacional de Investigaciones Oncológicas (CNIO) durante más de una década, consolidándolo como referencia internacional, y ha dedicado su carrera a la investigación contra el cáncer.",
@@ -1038,13 +1839,7 @@ export const guestList: GuestEntry[] = [
     youtubeId: "dtzr09bnxCc",
     externalUrl:
       "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261102/11674281/alvaro-uribe-seguridad-hay-paz-seguridad-democratica.html",
-    topics: [
-      "Colombia",
-      "América Latina",
-      "seguridad democrática",
-      "liderazgo político",
-      "legado",
-    ],
+    topics: ["Colombia", "América Latina", "seguridad democrática", "liderazgo político", "legado"],
     summary: [
       "Álvaro Uribe Vélez nació en Medellín en 1952. Fue alcalde de Medellín, senador y gobernador de Antioquia; tras la gobernación estudió en St Antony's College (Oxford). Presidió Colombia entre 2002 y 2010, reelegido en 2006.",
       "En la conversación recuerda el país que heredó en 2002 y el paso del círculo vicioso al virtuoso: «Más seguridad, más inversión, menos pobreza». Defiende una seguridad democrática frente a «la seguridad de las viejas dictaduras latinoamericanas».",
@@ -1070,7 +1865,8 @@ export const guestList: GuestEntry[] = [
       { name: "Yad Vashem" },
       { name: "Universidad de Tel Aviv" },
     ],
-    award: "Premio Príncipe de Asturias de la Concordia 2007, concedido a Yad Vashem; Isaac Querub lo recogió en su nombre",
+    award:
+      "Premio Príncipe de Asturias de la Concordia 2007, concedido a Yad Vashem; Isaac Querub lo recogió en su nombre",
     role: "Expresidente de la Federación de Comunidades Judías de España",
     bio: "Presidió la Federación de Comunidades Judías de España (FCJE) entre 2011 y 2020. Antes, fue consejero delegado de Glencore España durante más de dos décadas. Hoy es consejero independiente en el consejo de supervisión de Unimot.",
     youtubeId: "e4SucwXWQ9U",
@@ -1082,14 +1878,7 @@ export const guestList: GuestEntry[] = [
       "Presidió la Comunidad Judía de Madrid con 39 años, Yad Vashem España y la FCJE entre 2011 y 2020, y es gobernador de la Universidad de Tel Aviv. Durante su mandato se aprobaron por unanimidad tres leyes: el antisemitismo y la negación del Holocausto en el Código Penal, el estudio obligatorio del Holocausto en la escuela y la Ley 12/2015 de nacionalidad para los descendientes de los sefardíes. Recogió en nombre de Yad Vashem el Premio Príncipe de Asturias de la Concordia 2007.",
       "Sus mentores fueron Eduardo García de Enterría, Max Mazin y Marc Rich. Para él, el poder es «la capacidad de poder tener influencia, pero para hacer el bien».",
     ],
-    topics: [
-      "negocios",
-      "materias primas",
-      "Glencore",
-      "comunidad judía",
-      "FCJE",
-      "liderazgo",
-    ],
+    topics: ["negocios", "materias primas", "Glencore", "comunidad judía", "FCJE", "liderazgo"],
     keyIdeas: [
       "«Primera, las relaciones personales. Segundo, las relaciones personales y tercero, las relaciones personales».",
       "«Para Mark Rich la flexibilidad era el sinónimo de la inteligencia».",
@@ -1130,7 +1919,9 @@ export const guestList: GuestEntry[] = [
     role: "Enterprise Lead de Palantir para España y Portugal",
     bio: CASTANON_BIO,
     organization: {
-      id: "https://eldiariodelpoder.com/invitados/javier-fernandez-castanon#palantir", name: "Palantir Technologies", url: "https://www.palantir.com",
+      id: "https://eldiariodelpoder.com/invitados/javier-fernandez-castanon#palantir",
+      name: "Palantir Technologies",
+      url: "https://www.palantir.com",
       guestIsFounder: false,
       sameAs: ["https://www.palantir.com", "https://es.wikipedia.org/wiki/Palantir_Technologies"],
     },
@@ -1148,7 +1939,6 @@ export const getGuestBySlug = (slug: string) => guestList.find((g) => g.slug ===
 export const getEpisodeBySlug = (slug: string) => episodeList.find((e) => e.slug === slug);
 
 /** Episodios destacados en el orden exacto de FEATURED_EPISODE_SLUGS. */
-export const featuredEpisodes: EpisodeEntry[] = FEATURED_EPISODE_SLUGS
-  .map((slug) => getEpisodeBySlug(slug))
-  .filter((e): e is EpisodeEntry => Boolean(e));
-
+export const featuredEpisodes: EpisodeEntry[] = FEATURED_EPISODE_SLUGS.map((slug) => getEpisodeBySlug(slug)).filter(
+  (e): e is EpisodeEntry => Boolean(e),
+);

@@ -3,10 +3,20 @@ import { Navbar } from "@/components/ddp/Navbar";
 import { FooterGrid } from "@/components/ddp/FooterGrid";
 import { Masthead } from "@/components/ddp/Masthead";
 import { formatDateEs } from "@/lib/utils";
-import { getEpisodeBySlug, getGuestBySlug, formatTimecode } from "@/data/podcast";
+import { episodeList, getEpisodeBySlug, getGuestBySlug, formatTimecode } from "@/data/podcast";
 import { guestArticleBySlug, pressItems, ALEJANDRO_ID, VICTOR_ID } from "@/data/press";
 
-import { SITE, isoDuration, episodeId, guestId, episodeClips, episodeHeading, guestOrganization, timestampUrl, personalInterviewUrl } from "@/data/episodeSchema";
+import {
+  SITE,
+  isoDuration,
+  episodeId,
+  guestId,
+  episodeClips,
+  episodeHeading,
+  guestOrganization,
+  timestampUrl,
+  personalInterviewUrl,
+} from "@/data/episodeSchema";
 import { SPOTIFY_URL, APPLE_PODCASTS_URL, IVOOX_URL } from "@/data/platforms";
 
 export const Route = createFileRoute("/episodios/$slug")({
@@ -36,7 +46,12 @@ export const Route = createFileRoute("/episodios/$slug")({
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
-        ...(img ? [{ property: "og:image", content: img }, { name: "twitter:image", content: img }] : []),
+        ...(img
+          ? [
+              { property: "og:image", content: img },
+              { name: "twitter:image", content: img },
+            ]
+          : []),
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: url }],
@@ -66,7 +81,12 @@ export const Route = createFileRoute("/episodios/$slug")({
             episodeNumber: ep.episodeNumber,
             ...(ep.date ? { datePublished: ep.date } : {}),
             ...(isoDuration(ep.duration) ? { timeRequired: isoDuration(ep.duration) } : {}),
-            partOfSeries: { "@type": "PodcastSeries", "@id": `${SITE}/#podcastseries`, name: "El Diario del Poder", url: `${SITE}/` },
+            partOfSeries: {
+              "@type": "PodcastSeries",
+              "@id": `${SITE}/#podcastseries`,
+              name: "El Diario del Poder",
+              url: `${SITE}/`,
+            },
             author: { "@id": ALEJANDRO_ID },
             creator: [{ "@id": ALEJANDRO_ID }, { "@id": VICTOR_ID }],
             ...(article
@@ -82,7 +102,20 @@ export const Route = createFileRoute("/episodios/$slug")({
                   },
                 }
               : {}),
-            ...(ep.guestSlug ? { about: [{ "@id": guestId(ep.guestSlug) }, ...(guest?.organization ? [guest.organization.guestIsFounder === false ? guestOrganization(guest) : { "@id": guest.organization.id }] : [])] } : {}),
+            ...(ep.guestSlug
+              ? {
+                  about: [
+                    { "@id": guestId(ep.guestSlug) },
+                    ...(guest?.organization
+                      ? [
+                          guest.organization.guestIsFounder === false
+                            ? guestOrganization(guest)
+                            : { "@id": guest.organization.id },
+                        ]
+                      : []),
+                  ],
+                }
+              : {}),
             actor: {
               ...(ep.guestSlug ? { "@id": guestId(ep.guestSlug) } : {}),
               "@type": "Person",
@@ -100,18 +133,29 @@ export const Route = createFileRoute("/episodios/$slug")({
                     contentUrl: `https://www.youtube.com/watch?v=${ep.youtubeId}`,
                     thumbnailUrl: `https://i.ytimg.com/vi/${ep.youtubeId}/maxresdefault.jpg`,
                     ...(isoDuration(ep.duration) ? { duration: isoDuration(ep.duration) } : {}),
-                    ...(ep.videoUploadDate ?? ep.date ? { uploadDate: ep.videoUploadDate ?? ep.date } : {}),
+                    ...((ep.videoUploadDate ?? ep.date) ? { uploadDate: ep.videoUploadDate ?? ep.date } : {}),
                     ...(ep.chapters?.length ? { hasPart: episodeClips(ep) } : {}),
                   },
                 }
               : {}),
           }),
         },
-        ...(ep.faq?.length ? [{
-          type: "application/ld+json",
-          children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage",
-            mainEntity: ep.faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }),
-        }] : []),
+        ...(ep.faq?.length
+          ? [
+              {
+                type: "application/ld+json",
+                children: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: ep.faq.map((item) => ({
+                    "@type": "Question",
+                    name: item.question,
+                    acceptedAnswer: { "@type": "Answer", text: item.answer },
+                  })),
+                }),
+              },
+            ]
+          : []),
       ],
     };
   },
@@ -125,7 +169,9 @@ function EpisodeNotFound() {
       <Navbar />
       <main className="container-ddp pt-40 pb-24">
         <h1 className="tracking-tight text-2xl font-medium">No encontramos ese episodio</h1>
-        <Link to="/episodios" className="btn-outline mt-8 inline-flex">Ver todos los episodios</Link>
+        <Link to="/episodios" className="btn-outline mt-8 inline-flex">
+          Ver todos los episodios
+        </Link>
       </main>
       <FooterGrid />
     </div>
@@ -135,6 +181,8 @@ function EpisodeNotFound() {
 function EpisodePage() {
   const { episode: ep } = Route.useLoaderData();
   const guest = ep.guestSlug ? getGuestBySlug(ep.guestSlug) : undefined;
+  const position = episodeList.findIndex((entry) => entry.slug === ep.slug);
+  const others = [1, 2, 3, 4, 5, 6].map((step) => episodeList[(position + step) % episodeList.length]);
 
   return (
     <div className="bg-background text-foreground">
@@ -142,7 +190,9 @@ function EpisodePage() {
       <main className="pt-28 md:pt-32">
         <article className="container-ddp">
           <nav aria-label="Migas de pan" className="text-2xs tracking-label uppercase text-muted-foreground">
-            <Link to="/episodios" className="hover:text-foreground">Episodios</Link>
+            <Link to="/episodios" className="hover:text-foreground">
+              Episodios
+            </Link>
             <span className="mx-2 text-muted-foreground">/</span>
             <span className="text-muted-foreground">Episodio {ep.n}</span>
           </nav>
@@ -204,9 +254,7 @@ function EpisodePage() {
           )}
 
           <section className="mt-12 md:mt-16 max-w-[68ch]">
-            <h2 className="tracking-tight text-2xl md:text-2xl font-medium">
-              De qué va la conversación
-            </h2>
+            <h2 className="tracking-tight text-2xl md:text-2xl font-medium">De qué va la conversación</h2>
             <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed">{ep.description}</p>
 
             {ep.transcript && ep.transcript.length > 0 && (
@@ -222,7 +270,12 @@ function EpisodePage() {
 
             <div className="mt-10 flex flex-wrap gap-3">
               {ep.youtubeId && (
-                <a className="btn-primary" href={`https://www.youtube.com/watch?v=${ep.youtubeId}`} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="btn-primary"
+                  href={`https://www.youtube.com/watch?v=${ep.youtubeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Ver en YouTube
                 </a>
               )}
@@ -243,10 +296,21 @@ function EpisodePage() {
                 </Link>
               )}
               {ep.chapters?.length && ep.url.includes("lavanguardia.com") && (
-                <a className="btn-outline" href={ep.url} target="_blank" rel="noopener noreferrer">Leer la entrevista en La Vanguardia</a>
+                <a className="btn-outline" href={ep.url} target="_blank" rel="noopener noreferrer">
+                  Leer la entrevista en La Vanguardia
+                </a>
               )}
             </div>
-            {personalInterviewUrl(ep.guestSlug) && <p className="mt-5 text-2xs leading-relaxed text-muted-foreground"><a href={personalInterviewUrl(ep.guestSlug)} className="underline decoration-border underline-offset-2 hover:text-foreground hover:decoration-foreground">Esta entrevista en la web de Alejandro Sánchez Martínez</a></p>}
+            {personalInterviewUrl(ep.guestSlug) && (
+              <p className="mt-5 text-2xs leading-relaxed text-muted-foreground">
+                <a
+                  href={personalInterviewUrl(ep.guestSlug)}
+                  className="underline decoration-border underline-offset-2 hover:text-foreground hover:decoration-foreground"
+                >
+                  Esta entrevista en la web de Alejandro Sánchez Martínez
+                </a>
+              </p>
+            )}
           </section>
 
           {ep.chapters?.length && ep.youtubeId ? (
@@ -255,9 +319,18 @@ function EpisodePage() {
               <ol className="mt-6 divide-y divide-border border-y border-border">
                 {ep.chapters.map((chapter) => (
                   <li key={chapter.start} className="py-3">
-                    <a href={timestampUrl(ep.youtubeId ?? "", chapter.start)} className="group flex items-baseline gap-4 tap" target="_blank" rel="noopener noreferrer">
-                      <span className="font-mono text-xs tabular-nums text-signal">{formatTimecode(chapter.start).padStart(5, "0")}</span>
-                      <span className="text-base text-muted-foreground group-hover:text-foreground transition-colors">{chapter.title}</span>
+                    <a
+                      href={timestampUrl(ep.youtubeId ?? "", chapter.start)}
+                      className="group flex items-baseline gap-4 tap"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="font-mono text-xs tabular-nums text-signal">
+                        {formatTimecode(chapter.start).padStart(5, "0")}
+                      </span>
+                      <span className="text-base text-muted-foreground group-hover:text-foreground transition-colors">
+                        {chapter.title}
+                      </span>
                     </a>
                   </li>
                 ))}
@@ -272,7 +345,23 @@ function EpisodePage() {
                 {ep.quotes.map((quote) => (
                   <figure key={quote.start}>
                     <blockquote>«{quote.text}»</blockquote>
-                    <figcaption className="mt-3 text-xs">{ep.guest}{ep.youtubeId && <> · <a className="font-mono text-signal tabular-nums" href={timestampUrl(ep.youtubeId, quote.start)} target="_blank" rel="noopener noreferrer">{formatTimecode(quote.start).padStart(5, "0")}</a></>}</figcaption>
+                    <figcaption className="mt-3 text-xs">
+                      {ep.guest}
+                      {ep.youtubeId && (
+                        <>
+                          {" "}
+                          ·{" "}
+                          <a
+                            className="font-mono text-signal tabular-nums"
+                            href={timestampUrl(ep.youtubeId, quote.start)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {formatTimecode(quote.start).padStart(5, "0")}
+                          </a>
+                        </>
+                      )}
+                    </figcaption>
                   </figure>
                 ))}
               </div>
@@ -287,15 +376,42 @@ function EpisodePage() {
                   <details key={item.question} className="border-b border-border py-5">
                     <summary className="cursor-pointer text-base font-medium leading-relaxed">{item.question}</summary>
                     <p className="mt-4 text-base text-muted-foreground leading-relaxed">{item.answer}</p>
-                    {ep.youtubeId && item.start !== undefined && <a className="mt-3 inline-flex font-mono text-xs tabular-nums text-signal" href={timestampUrl(ep.youtubeId, item.start)} target="_blank" rel="noopener noreferrer">{formatTimecode(item.start).padStart(5, "0")}</a>}
+                    {ep.youtubeId && item.start !== undefined && (
+                      <a
+                        className="mt-3 inline-flex font-mono text-xs tabular-nums text-signal"
+                        href={timestampUrl(ep.youtubeId, item.start)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {formatTimecode(item.start).padStart(5, "0")}
+                      </a>
+                    )}
                   </details>
                 ))}
               </div>
             </section>
           ) : null}
 
-          <div className="mt-16 md:mt-24 py-12 border-t border-border">
-            <Link to="/episodios" className="link-rule tap inline-flex font-mono text-2xs uppercase tracking-label">Todos los episodios</Link>
+          <section className="mt-16 md:mt-24 pt-12 border-t border-border">
+            <h2 className="tracking-tight text-2xl font-medium">Otras conversaciones</h2>
+            <ul className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
+              {others.map((other) => (
+                <li key={other.slug}>
+                  <Link to="/episodios/$slug" params={{ slug: other.slug }} className="group block">
+                    <h3 className="tracking-tight text-xl leading-tight group-hover:text-signal transition-colors">
+                      {other.guest}
+                    </h3>
+                    <p className="mt-1.5 font-serif text-xs font-light text-muted-foreground">{other.title}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <div className="mt-12 pb-12">
+            <Link to="/episodios" className="link-rule tap inline-flex font-mono text-2xs uppercase tracking-label">
+              Todos los episodios
+            </Link>
           </div>
         </article>
       </main>

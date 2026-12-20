@@ -3,19 +3,27 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Navbar } from "@/components/ddp/Navbar";
 import { FooterGrid } from "@/components/ddp/FooterGrid";
 import { Masthead } from "@/components/ddp/Masthead";
-import {
-  getGuestBySlug,
-  guestList,
-  episodeList,
-  formatTimecode,
-  type GuestEntry,
-} from "@/data/podcast";
+import { getGuestBySlug, guestList, episodeList, formatTimecode, type GuestEntry } from "@/data/podcast";
 import { formatDateEs } from "@/lib/utils";
 import { guestCardImageBySlug } from "@/data/guestImages";
 import { advisors, advisorPerson, advisorMembership } from "@/data/advisors";
-import { guestArticleBySlug, AGUIRRE_LAVANGUARDIA_ID, AGUIRRE_LAVANGUARDIA_URL, VICTOR_ID, ALEJANDRO_INSTAGRAM, ALEJANDRO_X, ALEJANDRO_WIKIDATA } from "@/data/press";
+import {
+  guestArticleBySlug,
+  AGUIRRE_LAVANGUARDIA_ID,
+  AGUIRRE_LAVANGUARDIA_URL,
+  VICTOR_ID,
+  ALEJANDRO_INSTAGRAM,
+  ALEJANDRO_X,
+  ALEJANDRO_WIKIDATA,
+} from "@/data/press";
 
-const ALEJANDRO_SAMEAS = ["https://alejandrosanchezmartinez.com/", "https://www.linkedin.com/in/alejandrosanchezmartinez/", ALEJANDRO_INSTAGRAM, ALEJANDRO_X, ALEJANDRO_WIKIDATA];
+const ALEJANDRO_SAMEAS = [
+  "https://alejandrosanchezmartinez.com/",
+  "https://www.linkedin.com/in/alejandrosanchezmartinez/",
+  ALEJANDRO_INSTAGRAM,
+  ALEJANDRO_X,
+  ALEJANDRO_WIKIDATA,
+];
 
 import { SITE, episodeId, isoDuration, episodeClips, guestOrganization, guestBooks } from "@/data/episodeSchema";
 import { SPOTIFY_URL, APPLE_PODCASTS_URL, IVOOX_URL, AUDIO_PLATFORMS_ES } from "@/data/platforms";
@@ -64,6 +72,16 @@ function buildFaq(guest: GuestEntry) {
   return [...items, ...(guest.qa ?? [])];
 }
 
+/** Descripción para buscadores: se quitan temas enteros hasta caber en 155 caracteres. */
+function guestDescription(guest: GuestEntry) {
+  const base = `${guest.name}, ${guest.role}. Entrevista completa, ideas clave y preguntas`;
+  for (let n = Math.min(4, guest.topics.length); n > 0; n--) {
+    const text = `${base}: ${guest.topics.slice(0, n).join(", ")}.`;
+    if (text.length <= 155) return text;
+  }
+  return base.length < 155 ? `${base}.` : `${guest.name}. Entrevista completa en El Diario del Poder.`;
+}
+
 export const Route = createFileRoute("/invitados/$slug")({
   loader: ({ params }) => {
     const guest = getGuestBySlug(params.slug);
@@ -77,10 +95,11 @@ export const Route = createFileRoute("/invitados/$slug")({
     }
     const url = `${SITE}/invitados/${guest.slug}`;
     const recorded = guest.interviewStatus === "recorded";
-    const title = `${guest.name} en Diario del Poder | ${recorded ? "Próximamente" : "Entrevista completa"}`;
+    const title =
+      guest.seoTitle ?? `${guest.name} en Diario del Poder | ${recorded ? "Próximamente" : "Entrevista completa"}`;
     const description = recorded
       ? `${guest.name}, ${guest.role}. Entrevista grabada. Próximamente.`
-      : `${guest.name}, ${guest.role}. Entrevista completa, resumen, ideas clave y preguntas frecuentes en el podcast Diario del Poder: ${guest.topics.slice(0, 4).join(", ")}.`;
+      : (guest.seoDescription ?? guestDescription(guest));
     const img = guestCardImageBySlug[guest.slug];
     const absImg = img ? (img.startsWith("http") ? img : `${SITE}${img}`) : undefined;
     const ep = episodeList.find((e) => e.guestSlug === guest.slug);
@@ -90,24 +109,40 @@ export const Route = createFileRoute("/invitados/$slug")({
     const organization = guestOrganization(guest);
     const books = guestBooks(guest);
     const advisor = advisors.find((entry) => entry.guestSlug === guest.slug);
-    const clips = ep?.chapters?.length ? episodeClips(ep) : (guest.chapters ?? []).map((c, i) => ({
-      "@type": "Clip",
-      name: c.title,
-      startOffset: c.seconds,
-      ...(guest.chapters?.[i + 1] ? { endOffset: guest.chapters?.[i + 1]?.seconds } : {}),
-      url: `https://www.youtube.com/watch?v=${guest.youtubeId}&t=${c.seconds}s`,
-    }));
+    const clips = ep?.chapters?.length
+      ? episodeClips(ep)
+      : (guest.chapters ?? []).map((c, i) => ({
+          "@type": "Clip",
+          name: c.title,
+          startOffset: c.seconds,
+          ...(guest.chapters?.[i + 1] ? { endOffset: guest.chapters?.[i + 1]?.seconds } : {}),
+          url: `https://www.youtube.com/watch?v=${guest.youtubeId}&t=${c.seconds}s`,
+        }));
 
     return {
       meta: [
         { title },
         { name: "description", content: description },
-        { name: "keywords", content: [guest.name, `${guest.name} entrevista`, `${guest.name} podcast`, `${guest.name} Diario del Poder`, ...guest.topics].join(", ") },
+        {
+          name: "keywords",
+          content: [
+            guest.name,
+            `${guest.name} entrevista`,
+            `${guest.name} podcast`,
+            `${guest.name} Diario del Poder`,
+            ...guest.topics,
+          ].join(", "),
+        },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "profile" },
         { property: "og:url", content: url },
-        ...(absImg ? [{ property: "og:image", content: absImg }, { name: "twitter:image", content: absImg }] : []),
+        ...(absImg
+          ? [
+              { property: "og:image", content: absImg },
+              { name: "twitter:image", content: absImg },
+            ]
+          : []),
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: url }],
@@ -144,93 +179,105 @@ export const Route = createFileRoute("/invitados/$slug")({
               ...(guest.birthPlace ? { birthPlace: { "@type": "Place", name: guest.birthPlace } } : {}),
               ...(guest.alumniOf ? { alumniOf: { "@type": "CollegeOrUniversity", ...guest.alumniOf } } : {}),
               ...(organization ? { worksFor: organization } : {}),
-              ...(guest.affiliation ? { affiliation: guest.affiliation.map((o) => ({ "@type": "Organization", ...o })) } : {}),
+              ...(guest.affiliation
+                ? { affiliation: guest.affiliation.map((o) => ({ "@type": "Organization", ...o })) }
+                : {}),
               ...(guest.award ? { award: guest.award } : {}),
               jobTitle: guest.role,
               description: guest.bio,
               ...(absImg ? { image: absImg } : {}),
               knowsAbout: guest.topics,
               ...(advisor ? { ...advisorPerson(advisor), memberOf: advisorMembership(advisor) } : {}),
-              ...(!recorded ? { subjectOf: {
-                "@type": "PodcastEpisode",
-                ...(ep ? { "@id": episodeId(ep) } : {}),
-                name: ep ? `${guest.name} — ${ep.title}` : `${guest.name} — Diario del Poder`,
-                url: epUrl ?? url,
-                description: ep?.description ?? guest.summary[0],
-                inLanguage: "es-ES",
-                ...(ep?.date ? { datePublished: ep.date } : {}),
-                ...(ep?.episodeNumber ? { episodeNumber: ep.episodeNumber } : {}),
-                partOfSeries: { "@type": "PodcastSeries", name: "El Diario del Poder", url: `${SITE}/` },
-                ...(guest.youtubeId
-                  ? {
-                      associatedMedia: {
-                        "@type": "VideoObject",
-                        name: ep?.videoTitle ?? `${guest.name} en Diario del Poder`,
-                        description: ep?.videoTitle ? ep.description : guest.summary[0],
-                        embedUrl: `https://www.youtube.com/embed/${guest.youtubeId}`,
-                        contentUrl: `https://www.youtube.com/watch?v=${guest.youtubeId}`,
-                        thumbnailUrl: `https://i.ytimg.com/vi/${guest.youtubeId}/maxresdefault.jpg`,
-                        ...(ep?.videoUploadDate ?? ep?.date ? { uploadDate: ep?.videoUploadDate ?? ep?.date } : {}),
-                        ...(isoDuration(ep?.duration) ? { duration: isoDuration(ep?.duration) } : {}),
-                        ...(clips.length ? { hasPart: clips } : {}),
-                        ...(guest.transcript?.length ? { transcript: guest.transcript.join("\n\n") } : {}),
-                      },
-                    }
-                  : {}),
-              } } : {}),
+              ...(!recorded
+                ? {
+                    subjectOf: {
+                      "@type": "PodcastEpisode",
+                      ...(ep ? { "@id": episodeId(ep) } : {}),
+                      name: ep ? `${guest.name} — ${ep.title}` : `${guest.name} — Diario del Poder`,
+                      url: epUrl ?? url,
+                      description: ep?.description ?? guest.summary[0],
+                      inLanguage: "es-ES",
+                      ...(ep?.date ? { datePublished: ep.date } : {}),
+                      ...(ep?.episodeNumber ? { episodeNumber: ep.episodeNumber } : {}),
+                      partOfSeries: { "@type": "PodcastSeries", name: "El Diario del Poder", url: `${SITE}/` },
+                      ...(guest.youtubeId && !ep
+                        ? {
+                            associatedMedia: {
+                              "@type": "VideoObject",
+                              name: ep?.videoTitle ?? `${guest.name} en Diario del Poder`,
+                              description: ep?.videoTitle ? ep.description : guest.summary[0],
+                              embedUrl: `https://www.youtube.com/embed/${guest.youtubeId}`,
+                              contentUrl: `https://www.youtube.com/watch?v=${guest.youtubeId}`,
+                              thumbnailUrl: `https://i.ytimg.com/vi/${guest.youtubeId}/maxresdefault.jpg`,
+                              ...((ep?.videoUploadDate ?? ep?.date)
+                                ? { uploadDate: ep?.videoUploadDate ?? ep?.date }
+                                : {}),
+                              ...(isoDuration(ep?.duration) ? { duration: isoDuration(ep?.duration) } : {}),
+                              ...(clips.length ? { hasPart: clips } : {}),
+                              ...(guest.transcript?.length ? { transcript: guest.transcript.join("\n\n") } : {}),
+                            },
+                          }
+                        : {}),
+                    },
+                  }
+                : {}),
             },
           }),
         },
-        ...(!recorded ? [{
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "PodcastEpisode",
-            ...(ep ? { "@id": episodeId(ep) } : {}),
-            name: ep ? `${guest.name} — ${ep.title}` : `${guest.name} en Diario del Poder`,
-            url: epUrl ?? url,
-            inLanguage: "es",
-            partOfSeries: { "@id": `${SITE}/#podcastseries` },
-            ...(ep?.date ? { datePublished: ep.date } : {}),
-            author: {
-              "@id": "https://alejandrosanchezmartinez.com/#persona",
-              "@type": "Person",
-              name: "Alejandro Sánchez Martínez",
-              sameAs: ALEJANDRO_SAMEAS,
-            },
-            creator: [
+        ...(!recorded
+          ? [
               {
-                "@id": "https://alejandrosanchezmartinez.com/#persona",
-                "@type": "Person",
-                name: "Alejandro Sánchez Martínez",
-                sameAs: ALEJANDRO_SAMEAS,
-              },
-              {
-                "@id": VICTOR_ID,
-                "@type": "Person",
-                name: "Víctor Hugo Gandarilla de Andrés",
-              },
-            ],
-            about: [{ "@id": `${url}#person` }, ...(organization ? [{ "@id": organization["@id"] }] : [])],
-            actor: { "@id": `${url}#person` },
-            ...(guest.slug === "esperanza-aguirre"
-              ? {
-                  subjectOf: {
-                    "@type": "NewsArticle",
-                    "@id": AGUIRRE_LAVANGUARDIA_ID,
-                    headline:
-                      "Esperanza Aguirre, cuatro décadas en política y una convicción: «Los hijos son de los padres, no del régimen»",
-                    url: AGUIRRE_LAVANGUARDIA_URL,
-                    datePublished: "2026-09-28",
-                    inLanguage: "es",
-                    publisher: { "@type": "NewsMediaOrganization", name: "La Vanguardia" },
+                type: "application/ld+json",
+                children: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "PodcastEpisode",
+                  ...(ep ? { "@id": episodeId(ep) } : {}),
+                  name: ep ? `${guest.name} — ${ep.title}` : `${guest.name} en Diario del Poder`,
+                  url: epUrl ?? url,
+                  inLanguage: "es",
+                  partOfSeries: { "@id": `${SITE}/#podcastseries` },
+                  ...(ep?.date ? { datePublished: ep.date } : {}),
+                  author: {
+                    "@id": "https://alejandrosanchezmartinez.com/#persona",
+                    "@type": "Person",
+                    name: "Alejandro Sánchez Martínez",
+                    sameAs: ALEJANDRO_SAMEAS,
                   },
-                }
-              : guestArticleBySlug[guest.slug]
-                ? { subjectOf: { "@id": guestArticleBySlug[guest.slug].schemaId } }
-                : {}),
-          }),
-        }] : []),
+                  creator: [
+                    {
+                      "@id": "https://alejandrosanchezmartinez.com/#persona",
+                      "@type": "Person",
+                      name: "Alejandro Sánchez Martínez",
+                      sameAs: ALEJANDRO_SAMEAS,
+                    },
+                    {
+                      "@id": VICTOR_ID,
+                      "@type": "Person",
+                      name: "Víctor Hugo Gandarilla de Andrés",
+                    },
+                  ],
+                  about: [{ "@id": `${url}#person` }, ...(organization ? [{ "@id": organization["@id"] }] : [])],
+                  actor: { "@id": `${url}#person` },
+                  ...(guest.slug === "esperanza-aguirre"
+                    ? {
+                        subjectOf: {
+                          "@type": "NewsArticle",
+                          "@id": AGUIRRE_LAVANGUARDIA_ID,
+                          headline:
+                            "Esperanza Aguirre, cuatro décadas en política y una convicción: «Los hijos son de los padres, no del régimen»",
+                          url: AGUIRRE_LAVANGUARDIA_URL,
+                          datePublished: "2026-09-28",
+                          inLanguage: "es",
+                          publisher: { "@type": "NewsMediaOrganization", name: "La Vanguardia" },
+                        },
+                      }
+                    : guestArticleBySlug[guest.slug]
+                      ? { subjectOf: { "@id": guestArticleBySlug[guest.slug].schemaId } }
+                      : {}),
+                }),
+              },
+            ]
+          : []),
         {
           type: "application/ld+json",
           children: JSON.stringify({
@@ -243,7 +290,10 @@ export const Route = createFileRoute("/invitados/$slug")({
             })),
           }),
         },
-        ...books.map((book) => ({ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", ...book }) })),
+        ...books.map((book) => ({
+          type: "application/ld+json",
+          children: JSON.stringify({ "@context": "https://schema.org", ...book }),
+        })),
       ],
     };
   },
@@ -257,7 +307,9 @@ function GuestNotFound() {
       <Navbar />
       <main className="container-ddp pt-40 pb-24">
         <h1 className="tracking-tight text-2xl font-medium">No encontramos a ese invitado</h1>
-        <Link to="/invitados" className="btn-outline mt-8 inline-flex">Ver todos los invitados</Link>
+        <Link to="/invitados" className="btn-outline mt-8 inline-flex">
+          Ver todos los invitados
+        </Link>
       </main>
       <FooterGrid />
     </div>
@@ -279,9 +331,12 @@ function GuestPage() {
   const recorded = guest.interviewStatus === "recorded";
   const faq = buildFaq(guest);
 
-  const related = (guest.relatedSlugs?.length
-    ? guest.relatedSlugs.map((s) => guestList.find((g) => g.slug === s)).filter(Boolean as unknown as (g?: GuestEntry) => g is GuestEntry)
-    : guestList.filter((g) => g.slug !== guest.slug && g.topics.some((t) => guest.topics.includes(t)))
+  const related = (
+    guest.relatedSlugs?.length
+      ? guest.relatedSlugs
+          .map((s) => guestList.find((g) => g.slug === s))
+          .filter(Boolean as unknown as (g?: GuestEntry) => g is GuestEntry)
+      : guestList.filter((g) => g.slug !== guest.slug && g.topics.some((t) => guest.topics.includes(t)))
   ).slice(0, 6);
   const others = (related.length ? related : guestList.filter((g) => g.slug !== guest.slug)).slice(0, 6);
 
@@ -307,14 +362,21 @@ function GuestPage() {
           />
 
           <nav aria-label="Migas de pan" className="mt-6 text-2xs tracking-label uppercase text-muted-foreground">
-            <Link to="/invitados" className="tap hover:text-foreground">Invitados</Link>
+            <Link to="/invitados" className="tap hover:text-foreground">
+              Invitados
+            </Link>
             <span className="mx-2 text-muted-foreground">/</span>
-            <span className="notranslate text-muted-foreground" translate="no">{guest.name}</span>
+            <span className="notranslate text-muted-foreground" translate="no">
+              {guest.name}
+            </span>
           </nav>
 
           <header className="mt-6 grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
             <div>
-              <h1 className="notranslate text-2xl sm:text-display md:text-display leading-[0.98] font-medium tracking-tight" translate="no">
+              <h1
+                className="notranslate text-2xl sm:text-display md:text-display leading-[0.98] font-medium tracking-tight"
+                translate="no"
+              >
                 {guest.name}
               </h1>
               <p className="mt-4 font-serif text-base font-light text-muted-foreground">{guest.role}</p>
@@ -331,13 +393,21 @@ function GuestPage() {
             )}
           </header>
 
-          {advisors.filter((entry) => entry.guestSlug === guest.slug).map((advisor) => (
-            <section key={advisor.slug} className="mt-12 border-t border-border pt-8">
-              <h2 className="text-xl font-medium">Advisor de Diario del Poder · {advisor.area}</h2>
-              <div className="mt-4 max-w-3xl space-y-4 text-base text-muted-foreground leading-relaxed">{advisor.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-              <Link to="/nosotros" className="tap mt-4 text-sm text-muted-foreground hover:text-signal">Consejo asesor de Diario del Poder</Link>
-            </section>
-          ))}
+          {advisors
+            .filter((entry) => entry.guestSlug === guest.slug)
+            .map((advisor) => (
+              <section key={advisor.slug} className="mt-12 border-t border-border pt-8">
+                <h2 className="text-xl font-medium">Advisor de Diario del Poder · {advisor.area}</h2>
+                <div className="mt-4 max-w-3xl space-y-4 text-base text-muted-foreground leading-relaxed">
+                  {advisor.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+                <Link to="/nosotros" className="tap mt-4 text-sm text-muted-foreground hover:text-signal">
+                  Consejo asesor de Diario del Poder
+                </Link>
+              </section>
+            ))}
 
           {guest.youtubeId && (
             <section id="entrevista" className="mt-12 md:mt-16 scroll-mt-28" aria-label="Entrevista en vídeo">
@@ -356,55 +426,61 @@ function GuestPage() {
           )}
 
           {recorded && <p className="mono-label mt-8">Próximamente</p>}
-          {!recorded && <div className="mt-8 flex flex-wrap gap-3">
-            {guest.youtubeId && (
-              <a
-                className="btn-primary"
-                href={`https://www.youtube.com/watch?v=${guest.youtubeId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ver en YouTube
+          {!recorded && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {guest.youtubeId && (
+                <a
+                  className="btn-primary"
+                  href={`https://www.youtube.com/watch?v=${guest.youtubeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ver en YouTube
+                </a>
+              )}
+              <a className="btn-outline" href={SPOTIFY_URL} target="_blank" rel="noopener noreferrer">
+                Escuchar en Spotify
               </a>
-            )}
-            <a className="btn-outline" href={SPOTIFY_URL} target="_blank" rel="noopener noreferrer">
-              Escuchar en Spotify
-            </a>
-            <a className="btn-outline" href={APPLE_PODCASTS_URL} target="_blank" rel="noopener noreferrer">
-              Escuchar en Apple Podcasts
-            </a>
-            {IVOOX_URL && (
-              <a className="btn-outline" href={IVOOX_URL} target="_blank" rel="noopener noreferrer">
-                Escuchar en iVoox
+              <a className="btn-outline" href={APPLE_PODCASTS_URL} target="_blank" rel="noopener noreferrer">
+                Escuchar en Apple Podcasts
               </a>
-            )}
-            {guestArticleBySlug[guest.slug] && (
-              <a
-                className="btn-outline"
-                href={guestArticleBySlug[guest.slug].url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Leer la entrevista en La Vanguardia
-              </a>
-            )}
-            {episode && (
-              <Link to="/episodios/$slug" params={{ slug: episode.slug }} className="btn-outline">
-                {episode.chapters?.length ? `Ver los ${episode.chapters.length} momentos clave del episodio` : "Ver el episodio"}
-              </Link>
-            )}
-            {guest.externalUrl && (
-              <a className="btn-outline" href={guest.externalUrl} target="_blank" rel="noopener noreferrer">
-                Leer la entrevista
-              </a>
-            )}
-          </div>}
+              {IVOOX_URL && (
+                <a className="btn-outline" href={IVOOX_URL} target="_blank" rel="noopener noreferrer">
+                  Escuchar en iVoox
+                </a>
+              )}
+              {guestArticleBySlug[guest.slug] && (
+                <a
+                  className="btn-outline"
+                  href={guestArticleBySlug[guest.slug].url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Leer la entrevista en La Vanguardia
+                </a>
+              )}
+              {episode && (
+                <Link to="/episodios/$slug" params={{ slug: episode.slug }} className="btn-outline">
+                  {episode.chapters?.length
+                    ? `Ver los ${episode.chapters.length} momentos clave del episodio`
+                    : "Ver el episodio"}
+                </Link>
+              )}
+              {guest.externalUrl && (
+                <a className="btn-outline" href={guest.externalUrl} target="_blank" rel="noopener noreferrer">
+                  Leer la entrevista
+                </a>
+              )}
+            </div>
+          )}
 
           <nav aria-label="En esta página" className="mt-10 border-y border-border py-4">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-2xs tracking-label uppercase text-muted-foreground">
               {toc.map((t) => (
                 <li key={t.id}>
-                  <a href={`#${t.id}`} className="tap hover:text-foreground transition-colors">{t.label}</a>
+                  <a href={`#${t.id}`} className="tap hover:text-foreground transition-colors">
+                    {t.label}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -424,7 +500,10 @@ function GuestPage() {
                   <SectionTitle id="ideas">Ideas clave</SectionTitle>
                   <ul className="mt-6 space-y-4">
                     {guest.keyIdeas.map((k) => (
-                      <li key={k.slice(0, 24)} className="flex gap-3 text-base md:text-lg text-muted-foreground leading-relaxed">
+                      <li
+                        key={k.slice(0, 24)}
+                        className="flex gap-3 text-base md:text-lg text-muted-foreground leading-relaxed"
+                      >
                         <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
                         <span>{k}</span>
                       </li>
@@ -445,8 +524,12 @@ function GuestPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <span className="font-mono text-xs tabular-nums text-signal">{formatTimecode(c.seconds)}</span>
-                          <span className="text-base text-muted-foreground group-hover:text-foreground transition-colors">{c.title}</span>
+                          <span className="font-mono text-xs tabular-nums text-signal">
+                            {formatTimecode(c.seconds)}
+                          </span>
+                          <span className="text-base text-muted-foreground group-hover:text-foreground transition-colors">
+                            {c.title}
+                          </span>
                         </a>
                       </li>
                     ))}
@@ -455,34 +538,43 @@ function GuestPage() {
               ) : null}
             </div>
 
-            {!recorded && <aside className="panel rounded-sm p-6 h-fit md:sticky md:top-28">
-              <h2 id="temas" className="scroll-mt-28 text-2xs tracking-label uppercase text-muted-foreground">Temas</h2>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {guest.topics.map((t) => (
-                  <li key={t} className="rounded-sm border border-border px-3 py-1.5 font-serif text-xs font-light text-muted-foreground">{t}</li>
-                ))}
-              </ul>
-              {episode && (
-                <dl className="mt-6 space-y-2 text-xs text-muted-foreground">
-                  {episode.date && (
+            {!recorded && (
+              <aside className="panel rounded-sm p-6 h-fit md:sticky md:top-28">
+                <h2 id="temas" className="scroll-mt-28 text-2xs tracking-label uppercase text-muted-foreground">
+                  Temas
+                </h2>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {guest.topics.map((t) => (
+                    <li
+                      key={t}
+                      className="rounded-sm border border-border px-3 py-1.5 font-serif text-xs font-light text-muted-foreground"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                {episode && (
+                  <dl className="mt-6 space-y-2 text-xs text-muted-foreground">
+                    {episode.date && (
+                      <div className="flex justify-between gap-4">
+                        <dt>Publicado</dt>
+                        <dd className="tabular-nums text-foreground">{formatDateEs(episode.date)}</dd>
+                      </div>
+                    )}
+                    {episode.duration && (
+                      <div className="flex justify-between gap-4">
+                        <dt>Duración</dt>
+                        <dd className="tabular-nums text-foreground">{episode.duration}</dd>
+                      </div>
+                    )}
                     <div className="flex justify-between gap-4">
-                      <dt>Publicado</dt>
-                      <dd className="tabular-nums text-foreground">{formatDateEs(episode.date)}</dd>
+                      <dt>Idioma</dt>
+                      <dd className="text-foreground">Español</dd>
                     </div>
-                  )}
-                  {episode.duration && (
-                    <div className="flex justify-between gap-4">
-                      <dt>Duración</dt>
-                      <dd className="tabular-nums text-foreground">{episode.duration}</dd>
-                    </div>
-                  )}
-                  <div className="flex justify-between gap-4">
-                    <dt>Idioma</dt>
-                    <dd className="text-foreground">Español</dd>
-                  </div>
-                </dl>
-              )}
-            </aside>}
+                  </dl>
+                )}
+              </aside>
+            )}
           </section>
 
           {guest.transcript?.length ? (
@@ -516,15 +608,24 @@ function GuestPage() {
               {others.map((g) => (
                 <li key={g.slug}>
                   <Link to="/invitados/$slug" params={{ slug: g.slug }} className="group block">
-                    <h3 className="notranslate tracking-tight text-xl leading-tight group-hover:text-signal transition-colors" translate="no">{g.name}</h3>
+                    <h3
+                      className="notranslate tracking-tight text-xl leading-tight group-hover:text-signal transition-colors"
+                      translate="no"
+                    >
+                      {g.name}
+                    </h3>
                     <p className="mt-1.5 font-serif text-xs font-light text-muted-foreground">{g.role}</p>
                   </Link>
                 </li>
               ))}
             </ul>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link to="/invitados" className="btn-outline">Todos los invitados</Link>
-              <Link to="/episodios" className="btn-outline">Todos los episodios</Link>
+              <Link to="/invitados" className="btn-outline">
+                Todos los invitados
+              </Link>
+              <Link to="/episodios" className="btn-outline">
+                Todos los episodios
+              </Link>
             </div>
           </section>
         </article>
