@@ -1,3 +1,4 @@
+import { AUDIO_PLATFORMS_ES } from "@/data/platforms";
 import { CONTACT_EMAIL } from "@/data/contact";
 
 export type LandingDict = {
@@ -296,7 +297,7 @@ export const landingEs: LandingDict = {
       },
       {
         "q": "¿Diario del Poder es un periódico? ¿Tiene relación con El Poder de Paraguay o con Nuevo Poder?",
-        "a": "No. Diario del Poder es un pódcast de entrevistas, no un periódico: publica conversaciones largas con expresidentes, CEOs y referentes en YouTube, Spotify y esta web, y La Vanguardia las difunde en su sección «El diario del poder». Lo fundaron en Madrid en 2025 Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés. No tiene relación con El Poder, el diario digital de Paraguay; con EL PODER (@ELPODERINFORMA), medio de información local; ni con Nuevo Poder, portal de noticias internacionales."
+        "a": `No. Diario del Poder es un pódcast de entrevistas, no un periódico: publica conversaciones largas con expresidentes, CEOs y referentes en YouTube, ${AUDIO_PLATFORMS_ES} y esta web, y La Vanguardia las difunde en su sección «El diario del poder». Lo fundaron en Madrid en 2025 Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés. No tiene relación con El Poder, el diario digital de Paraguay; con EL PODER (@ELPODERINFORMA), medio de información local; ni con Nuevo Poder, portal de noticias internacionales.`
       },
       {
         "q": "¿Hay un podcast como The Diary of a CEO en español?",
@@ -312,7 +313,7 @@ export const landingEs: LandingDict = {
       },
       {
         "q": "¿Dónde se escucha?",
-        "a": "En YouTube y en Spotify, completo y sin recortes. También publicamos entrevistas con La Vanguardia."
+        "a": `En ${AUDIO_PLATFORMS_ES} y YouTube, completo y sin recortes. También publicamos entrevistas con La Vanguardia.`
       },
       {
         "q": "¿Cómo os escribo?",
@@ -374,6 +375,8 @@ export const landingEs: LandingDict = {
     "listenLabel": "Escuchar",
     "socialLabels": {
       "Spotify": "Spotify",
+      "Apple Podcasts": "Apple Podcasts",
+      "iVoox": "iVoox",
       "YouTube": "YouTube",
       "Instagram": "Instagram",
       "LinkedIn": "LinkedIn",

@@ -1,3 +1,4 @@
+import { AUDIO_PLATFORMS_ES } from "./platforms";
 // Páginas por país: /paises/<slug>. Contenido editorial propio de cada país.
 // Regla: solo se citan como entrevistas los episodios publicados en src/data/podcast.ts.
 
@@ -616,12 +617,12 @@ export const countryList: CountryEntry[] = [
     headline: "Diario del Poder en Guinea Ecuatorial",
     intro: [
       "Guinea Ecuatorial es el único país de África con el español como lengua oficial, y mantiene con España lazos históricos, universitarios y familiares. Para su audiencia, el contenido de calidad en español sobre liderazgo y empresa no abunda.",
-      "Diario del Poder pone a su alcance conversaciones largas con expresidentes, directivos y referentes, gratis en YouTube y Spotify.",
+      `Diario del Poder pone a su alcance conversaciones largas con expresidentes, directivos y referentes, gratis en ${AUDIO_PLATFORMS_ES} y YouTube.`,
     ],
     keys: [
       { t: "Español en África", d: "Contenido de liderazgo en la lengua oficial del país." },
       { t: "Formación", d: "Entrevistas pensadas para estudiantes y jóvenes profesionales." },
-      { t: "Gratis", d: "Todas las entrevistas completas en YouTube y Spotify." },
+      { t: "Gratis", d: `Todas las entrevistas completas en ${AUDIO_PLATFORMS_ES} y YouTube.` },
     ],
     episodes: [
       { slug: JCGH, why: "Liderazgo y propósito: de las multinacionales a EWTN." },

@@ -1,3 +1,4 @@
+import { SPOTIFY_URL, APPLE_PODCASTS_URL, IVOOX_URL } from "@/data/platforms";
 import { createFileRoute, Link, notFound, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Mail } from "lucide-react";
 import { Navbar } from "@/components/ddp/Navbar";
@@ -104,7 +105,9 @@ function CountryPage() {
             {country.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href="https://open.spotify.com/show/4Yu7OTX95y3IZPQ23nTSKJ" className="btn-primary">Escuchar en Spotify<ArrowUpRight size={16} aria-hidden /></a>
+            <a href={SPOTIFY_URL} className="btn-primary">Escuchar en Spotify<ArrowUpRight size={16} aria-hidden /></a>
+            <a href={APPLE_PODCASTS_URL} className="btn-outline">Escuchar en Apple Podcasts<ArrowUpRight size={16} aria-hidden /></a>
+            {IVOOX_URL && <a href={IVOOX_URL} className="btn-outline">Escuchar en iVoox<ArrowUpRight size={16} aria-hidden /></a>}
             <a href="https://www.youtube.com/@eldiariodelpoder" className="btn-outline">Ver en YouTube<ArrowUpRight size={16} aria-hidden /></a>
           </div>
           {country.listenNote && <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">{country.listenNote}</p>}

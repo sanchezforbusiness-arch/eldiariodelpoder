@@ -1,3 +1,4 @@
+import { PODCAST_PLATFORM_URLS } from "@/data/platforms";
 import { alejandroImage } from "@/data/founderImages";
 import { CONTACT_EMAIL } from "@/data/contact";
 import { createFileRoute } from "@tanstack/react-router";
@@ -86,7 +87,7 @@ export const Route = createFileRoute("/alejandro-sanchez-martinez")({
               "https://alejandrosanchezmartinez.com",
               "https://www.linkedin.com/in/alejandrosanchezmartinez",
               "https://www.youtube.com/@eldiariodelpoder",
-              "https://open.spotify.com/show/4Yu7OTX95y3IZPQ23nTSKJ",
+              ...PODCAST_PLATFORM_URLS,
               ALEJANDRO_INSTAGRAM,
               ALEJANDRO_X,
               ALEJANDRO_WIKIDATA,

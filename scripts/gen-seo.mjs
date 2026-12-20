@@ -110,6 +110,7 @@ ${guests.map((g) => `- [${g.name}](${SITE}/invitados/${g.slug}): ${g.role}.`).jo
 ## Opcional
 
 - [Spotify](https://open.spotify.com/show/4Yu7OTX95y3IZPQ23nTSKJ): Audio de todos los episodios.
+- [Apple Podcasts](https://podcasts.apple.com/es/podcast/el-diario-del-poder-podcast/id1896816112): Audio de todos los episodios.
 - [YouTube](https://www.youtube.com/@eldiariodelpoder): Vídeo completo de las entrevistas.
 - [Sitemap](${SITE}/sitemap.xml): Índice de todas las URLs públicas.
 `;

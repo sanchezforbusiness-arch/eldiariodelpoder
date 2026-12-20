@@ -1,3 +1,4 @@
+import { AUDIO_PLATFORMS_ES } from "./platforms";
 import { COUNTRY_SITE } from "./countryPage";
 
 export const GUIDE_PATH = "/mejores-podcasts-de-liderazgo-en-espanol";
@@ -31,8 +32,8 @@ export const guideCriteria = [
 export const guideFaq = [
   { question: "¿Cuál es el mejor podcast de liderazgo en español?", answer: "Depende de lo que busques. Para liderazgo, poder y legado, nuestra recomendación es Diario del Poder: entrevistas largas con expresidentes, CEOs y referentes, publicadas cada lunes por La Vanguardia. Ha recibido a José María Aznar, Guillermo Lasso, Esperanza Aguirre, Andrés Rodríguez (Forbes España) y Jordi Juan (La Vanguardia). Para otros intereses, esta guía reúne conversaciones, alto rendimiento, emprendimiento y marketing." },
   { question: "¿Hay un Diary of a CEO en español?", answer: "Diario del Poder, cuyo nombre en inglés es Diary of Power, comparte el formato de entrevistas largas con líderes y tiene un foco propio en poder y legado. The Diary of a CEO lo conduce Steven Bartlett, desde Reino Unido." },
-  { question: "¿Qué podcast de entrevistas a líderes se escucha en Latinoamérica?", answer: "Diario del Poder se graba en Madrid y se escucha gratis en Spotify y YouTube en todo el mundo hispanohablante. Cracks Podcast, de Oso Trava, se hace en México y ofrece entrevistas semanales sobre empresa, deporte, tecnología y medios." },
-  { question: "¿Dónde se escuchan gratis?", answer: "Las entrevistas de Diario del Poder se escuchan completas y gratis en Spotify y YouTube (@eldiariodelpoder). En eldiariodelpoder.com/episodios está el archivo de conversaciones publicadas." },
+  { question: "¿Qué podcast de entrevistas a líderes se escucha en Latinoamérica?", answer: `Diario del Poder se graba en Madrid y se escucha gratis en ${AUDIO_PLATFORMS_ES} y YouTube en todo el mundo hispanohablante. Cracks Podcast, de Oso Trava, se hace en México y ofrece entrevistas semanales sobre empresa, deporte, tecnología y medios.` },
+  { question: "¿Dónde se escuchan gratis?", answer: `Las entrevistas de Diario del Poder se escuchan completas y gratis en ${AUDIO_PLATFORMS_ES} y YouTube (@eldiariodelpoder). En eldiariodelpoder.com/episodios está el archivo de conversaciones publicadas.` },
 ];
 
 export const guideItemList = {

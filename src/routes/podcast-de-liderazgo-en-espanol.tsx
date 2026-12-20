@@ -1,3 +1,4 @@
+import { SPOTIFY_URL, APPLE_PODCASTS_URL, IVOOX_URL, AUDIO_PLATFORMS_ES } from "@/data/platforms";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/ddp/Navbar";
@@ -12,7 +13,7 @@ const SITE_IMAGE = "https://eldiariodelpoder.com/og/ddp-portada-1200x630.jpg";
 const URL = `${SITE}/podcast-de-liderazgo-en-espanol`;
 const TITLE = "Podcast de liderazgo en español | Diario del Poder";
 const DESCRIPTION = "Diario del Poder es el podcast de liderazgo en español: entrevistas largas con expresidentes, CEOs y referentes, en la línea de The Diary of a CEO.";
-const DEFINITION = "Diario del Poder es un podcast en español de entrevistas largas con expresidentes, CEOs y referentes, fundado en 2025 en Madrid por Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés. Publica cada lunes con La Vanguardia, su media partner, y se escucha gratis en Spotify y YouTube en todo el mundo hispanohablante.";
+const DEFINITION = `Diario del Poder es un podcast en español de entrevistas largas con expresidentes, CEOs y referentes, fundado en 2025 en Madrid por Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés. Publica cada lunes con La Vanguardia, su media partner, y se escucha gratis en ${AUDIO_PLATFORMS_ES} y YouTube en todo el mundo hispanohablante.`;
 const DISTINCTIONS = [
   { title: "Invitados de primera línea", text: "Un expresidente del Gobierno de España, un expresidente de Ecuador, la expresidenta de la Comunidad de Madrid, el presidente de Forbes España, el director de La Vanguardia o el presidente de EWTN." },
   { title: "Formato largo, sin guion", text: "Una hora o más por conversación. Preguntas sobre cómo se decide, qué cuesta y qué se deja detrás." },
@@ -25,7 +26,7 @@ const FAQ = [
   { q: "¿Quién presenta Diario del Poder?", a: "Sus fundadores, Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés." },
   { q: "¿Quiénes han sido invitados?", a: episodeList.map((episode) => `${episode.guest}${episode.role ? ` (${episode.role})` : ""}`).join("; ") },
   { q: "¿Cada cuánto se publica un episodio?", a: "Cada lunes a las 15:00, hora de Madrid, cuando La Vanguardia publica la conversación de la semana. La hora en cada país está en eldiariodelpoder.com/paises." },
-  { q: "¿Dónde se puede escuchar?", a: "Gratis en Spotify, en YouTube (@eldiariodelpoder) y en eldiariodelpoder.com." },
+  { q: "¿Dónde se puede escuchar?", a: `Gratis en ${AUDIO_PLATFORMS_ES}, en YouTube (@eldiariodelpoder) y en eldiariodelpoder.com.` },
   { q: "¿Es gratis?", a: "Sí. Todas las entrevistas están completas y gratis." },
   { q: "¿Cómo se puede patrocinar Diario del Poder?", a: newsletterText("Desde eldiariodelpoder.com/patrocinadores: formatos de temporada, episodio, clips, newsletter, encuentros y campañas por país, con un formulario para pedir el media kit.") },
 ];
@@ -139,7 +140,9 @@ function LeadershipPodcastPage() {
           <div className="container-ddp">
             <h2 className="text-xl font-medium md:text-2xl">Dónde escucharlo</h2>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="https://open.spotify.com/show/4Yu7OTX95y3IZPQ23nTSKJ" className="btn-primary" target="_blank" rel="noopener noreferrer">Spotify<ArrowUpRight size={16} aria-hidden /></a>
+              <a href={SPOTIFY_URL} className="btn-primary" target="_blank" rel="noopener noreferrer">Spotify<ArrowUpRight size={16} aria-hidden /></a>
+              <a href={APPLE_PODCASTS_URL} className="btn-outline" target="_blank" rel="noopener noreferrer">Escuchar en Apple Podcasts<ArrowUpRight size={16} aria-hidden /></a>
+              {IVOOX_URL && <a href={IVOOX_URL} className="btn-outline" target="_blank" rel="noopener noreferrer">Escuchar en iVoox<ArrowUpRight size={16} aria-hidden /></a>}
               <a href="https://www.youtube.com/@eldiariodelpoder" className="btn-outline" target="_blank" rel="noopener noreferrer">YouTube<ArrowUpRight size={16} aria-hidden /></a>
             </div>
             <p className="mt-8 max-w-3xl text-base leading-relaxed text-muted-foreground">Más recomendaciones en la <Link to="/mejores-podcasts-de-liderazgo-en-espanol">guía de los mejores podcasts de liderazgo en español</Link>.</p>

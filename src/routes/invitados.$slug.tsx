@@ -18,7 +18,7 @@ import { guestArticleBySlug, AGUIRRE_LAVANGUARDIA_ID, AGUIRRE_LAVANGUARDIA_URL, 
 const ALEJANDRO_SAMEAS = ["https://alejandrosanchezmartinez.com/", "https://www.linkedin.com/in/alejandrosanchezmartinez/", ALEJANDRO_INSTAGRAM, ALEJANDRO_X, ALEJANDRO_WIKIDATA];
 
 import { SITE, episodeId, isoDuration, episodeClips, guestOrganization, guestBooks } from "@/data/episodeSchema";
-const SPOTIFY = "https://open.spotify.com/show/4Yu7OTX95y3IZPQ23nTSKJ";
+import { SPOTIFY_URL, APPLE_PODCASTS_URL, IVOOX_URL, AUDIO_PLATFORMS_ES } from "@/data/platforms";
 
 /** Preguntas frecuentes construidas solo con datos reales del invitado y su episodio. */
 function buildFaq(guest: GuestEntry) {
@@ -41,8 +41,8 @@ function buildFaq(guest: GuestEntry) {
     {
       q: `¿Dónde ver o escuchar la entrevista completa a ${guest.name}?`,
       a: guest.youtubeId
-        ? `La conversación completa está publicada en el canal de YouTube de Diario del Poder y en Spotify, sin recortes. También puede verse en esta página: ${SITE}/invitados/${guest.slug}`
-        : `La conversación con ${guest.name} está disponible en Diario del Poder, en YouTube y en Spotify: ${SITE}/invitados/${guest.slug}`,
+        ? `La conversación completa está publicada en ${AUDIO_PLATFORMS_ES} y en el canal de YouTube de Diario del Poder, sin recortes. También puede verse en esta página: ${SITE}/invitados/${guest.slug}`
+        : `La conversación con ${guest.name} está disponible en Diario del Poder, en ${AUDIO_PLATFORMS_ES} y en YouTube: ${SITE}/invitados/${guest.slug}`,
     },
   ];
   if (ep?.date) {
@@ -367,9 +367,17 @@ function GuestPage() {
                 Ver en YouTube
               </a>
             )}
-            <a className="btn-outline" href={SPOTIFY} target="_blank" rel="noopener noreferrer">
+            <a className="btn-outline" href={SPOTIFY_URL} target="_blank" rel="noopener noreferrer">
               Escuchar en Spotify
             </a>
+            <a className="btn-outline" href={APPLE_PODCASTS_URL} target="_blank" rel="noopener noreferrer">
+              Escuchar en Apple Podcasts
+            </a>
+            {IVOOX_URL && (
+              <a className="btn-outline" href={IVOOX_URL} target="_blank" rel="noopener noreferrer">
+                Escuchar en iVoox
+              </a>
+            )}
             {guestArticleBySlug[guest.slug] && (
               <a
                 className="btn-outline"

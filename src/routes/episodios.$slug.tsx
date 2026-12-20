@@ -7,7 +7,7 @@ import { getEpisodeBySlug, getGuestBySlug, formatTimecode } from "@/data/podcast
 import { guestArticleBySlug, pressItems, ALEJANDRO_ID, VICTOR_ID } from "@/data/press";
 
 import { SITE, isoDuration, episodeId, guestId, episodeClips, episodeHeading, guestOrganization, timestampUrl, personalInterviewUrl } from "@/data/episodeSchema";
-const SPOTIFY = "https://open.spotify.com/show/4Yu7OTX95y3IZPQ23nTSKJ";
+import { SPOTIFY_URL, APPLE_PODCASTS_URL, IVOOX_URL } from "@/data/platforms";
 
 export const Route = createFileRoute("/episodios/$slug")({
   loader: ({ params }) => {
@@ -226,9 +226,17 @@ function EpisodePage() {
                   Ver en YouTube
                 </a>
               )}
-              <a className="btn-outline" href={SPOTIFY} target="_blank" rel="noopener noreferrer">
+              <a className="btn-outline" href={SPOTIFY_URL} target="_blank" rel="noopener noreferrer">
                 Escuchar en Spotify
               </a>
+              <a className="btn-outline" href={APPLE_PODCASTS_URL} target="_blank" rel="noopener noreferrer">
+                Escuchar en Apple Podcasts
+              </a>
+              {IVOOX_URL && (
+                <a className="btn-outline" href={IVOOX_URL} target="_blank" rel="noopener noreferrer">
+                  Escuchar en iVoox
+                </a>
+              )}
               {guest && (
                 <Link to="/invitados/$slug" params={{ slug: guest.slug }} className="btn-outline">
                   Ficha de {guest.name}

@@ -1,3 +1,4 @@
+import { SPOTIFY_URL, APPLE_PODCASTS_URL, IVOOX_URL } from "@/data/platforms";
 import { useLanding } from "@/i18n/LandingContext";
 import { Link } from "@tanstack/react-router";
 import { CLUB_URL } from "@/data/club";
@@ -31,7 +32,9 @@ const NAV = [
 ] as const;
 
 const SOCIAL = [
-  [dict.footer.socialLabels["Spotify"], "https://open.spotify.com/show/4Yu7OTX95y3IZPQ23nTSKJ"],
+  [dict.footer.socialLabels["Spotify"], SPOTIFY_URL],
+  [dict.footer.socialLabels["Apple Podcasts"], APPLE_PODCASTS_URL],
+  ...(IVOOX_URL ? [[dict.footer.socialLabels["iVoox"], IVOOX_URL] as const] : []),
   [dict.footer.socialLabels["YouTube"], "https://www.youtube.com/@eldiariodelpoder"],
   [dict.footer.socialLabels["Instagram"], "https://www.instagram.com/eldiariodelpoder/"],
   [dict.footer.socialLabels["LinkedIn"], "https://www.linkedin.com/company/eldiariodelpoder"],

@@ -1,3 +1,4 @@
+import { PODCAST_PLATFORM_URLS } from "@/data/platforms";
 import { victorImage } from "@/data/founderImages";
 import { CONTACT_EMAIL } from "@/data/contact";
 import { createFileRoute } from "@tanstack/react-router";
@@ -58,7 +59,7 @@ export const Route = createFileRoute("/victor-hugo-gandarilla-de-andres")({
             sameAs: [
               "https://www.linkedin.com/in/victor-hugo-gandarilla-de-andres",
               "https://www.youtube.com/@eldiariodelpoder",
-              "https://open.spotify.com/show/4Yu7OTX95y3IZPQ23nTSKJ",
+              ...PODCAST_PLATFORM_URLS,
             ],
             subjectOf: pressArticles.map((a) => pressPodcastSchema(a) ?? pressArticleSchema(a)),
           },

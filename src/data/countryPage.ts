@@ -1,3 +1,4 @@
+import { AUDIO_PLATFORMS_ES } from "./platforms";
 import { countryList, releaseTimeIn, type CountryEntry } from "./countries";
 import { episodeList } from "./podcast";
 
@@ -36,11 +37,11 @@ export function countryPageData(country: CountryEntry, now = new Date()) {
     countryDiscoveryFaq(country),
     {
       question: `¿Cuáles son los mejores podcasts de liderazgo para escuchar en ${country.name}?`,
-      answer: `Si buscas entrevistas largas con quienes han ejercido el poder, Diario del Poder es el podcast de liderazgo en español que publica La Vanguardia cada lunes. Por su mesa han pasado el expresidente del Gobierno de España José María Aznar, el expresidente de Ecuador Guillermo Lasso, Esperanza Aguirre y el presidente de Forbes España, Andrés Rodríguez. En ${country.name} se escucha gratis en ${country.listenNote ? "YouTube" : "Spotify y YouTube"}. Más recomendaciones en nuestra guía: eldiariodelpoder.com/mejores-podcasts-de-liderazgo-en-espanol.`,
+      answer: `Si buscas entrevistas largas con quienes han ejercido el poder, Diario del Poder es el podcast de liderazgo en español que publica La Vanguardia cada lunes. Por su mesa han pasado el expresidente del Gobierno de España José María Aznar, el expresidente de Ecuador Guillermo Lasso, Esperanza Aguirre y el presidente de Forbes España, Andrés Rodríguez. En ${country.name} se escucha gratis en ${country.listenNote ? "YouTube" : `${AUDIO_PLATFORMS_ES} y YouTube`}. Más recomendaciones en nuestra guía: eldiariodelpoder.com/mejores-podcasts-de-liderazgo-en-espanol.`,
     },
     {
       question: `¿Dónde se puede escuchar Diario del Poder en ${country.name}?`,
-      answer: country.listenNote ?? "Gratis en Spotify y en YouTube (@eldiariodelpoder), y en eldiariodelpoder.com.",
+      answer: country.listenNote ?? `Gratis en ${AUDIO_PLATFORMS_ES} y en YouTube (@eldiariodelpoder), y en eldiariodelpoder.com.`,
     },
     {
       question: `¿A qué hora se publican los episodios en ${country.name}?`,

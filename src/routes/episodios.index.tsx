@@ -1,3 +1,4 @@
+import { AUDIO_PLATFORMS_ES } from "@/data/platforms";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/ddp/Navbar";
 import { Episodes } from "@/components/ddp/Episodes";
@@ -9,7 +10,7 @@ export const Route = createFileRoute("/episodios/")({
   head: () => ({
     meta: [
       { title: "Episodios del podcast Diario del Poder | Aznar, Lasso, Forbes" },
-      { name: "description", content: "Todos los episodios del podcast Diario del Poder: entrevistas largas con expresidentes, CEOs y referentes. Escúchalos en YouTube y Spotify." },
+      { name: "description", content: "Todos los episodios del podcast Diario del Poder: entrevistas largas con expresidentes, CEOs y referentes. Escúchalos en Spotify, Apple Podcasts y YouTube." },
       { property: "og:title", content: "Episodios del podcast Diario del Poder" },
       { property: "og:description", content: "Entrevistas completas con José María Aznar, Guillermo Lasso, Andrés Rodríguez (Forbes), Jordi Juan y más." },
       { property: "og:type", content: "website" },
@@ -75,7 +76,7 @@ function EpisodiosPage() {
           <p className="mt-6 max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed">
             Diario del Poder es un podcast en español de entrevistas largas con expresidentes,
             CEOs y referentes. Cada episodio es una conversación sin guion sobre liderazgo,
-            decisiones difíciles y legado. Disponible en YouTube y Spotify.
+            decisiones difíciles y legado. Disponible en {AUDIO_PLATFORMS_ES} y YouTube.
           </p>
           <p className="mt-4 text-sm text-muted-foreground">¿Qué es Diario del Poder? <Link to="/podcast-de-liderazgo-en-espanol" className="link-rule">Lee la guía.</Link></p>
           <p className="mt-5 text-2xs leading-relaxed text-muted-foreground"><a href="https://alejandrosanchezmartinez.com/entrevistas/" className="underline decoration-border underline-offset-2 hover:text-foreground hover:decoration-foreground">Todas las entrevistas en alejandrosanchezmartinez.com</a></p>

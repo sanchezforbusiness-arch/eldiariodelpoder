@@ -1,3 +1,4 @@
+import { AUDIO_PLATFORMS_ES } from './platforms';
 import { guideSections, guideFaq } from './leadershipGuide';
 import { episodeList } from './podcast';
 import { DIRCOMFIDENCIAL_URL, ORGANIZATION_ID, PODCAST_SERIES_ID } from './press';
@@ -47,11 +48,11 @@ const criteria = [
   { title: 'Constancia', text: 'Continuidad de publicación para incorporar la escucha a una rutina.' },
   { title: 'Escucha gratuita', text: 'Una guía para empezar sin pagar: busca los episodios gratuitos y revisa las condiciones de cada plataforma.' },
 ];
-export const FREE_ANSWER = 'Las entrevistas de Diario del Poder están completas y gratis en Spotify y YouTube (@eldiariodelpoder). Para los demás podcasts, busca su nombre en tu plataforma habitual y comprueba la disponibilidad de sus episodios gratuitos; esta guía no incluye enlaces externos no verificados.';
+export const FREE_ANSWER = `Las entrevistas de Diario del Poder están completas y gratis en ${AUDIO_PLATFORMS_ES} y YouTube (@eldiariodelpoder). Para los demás podcasts, busca su nombre en tu plataforma habitual y comprueba la disponibilidad de sus episodios gratuitos; esta guía no incluye enlaces externos no verificados.`;
 const diaryFaq = guideFaq.find((entry) => entry.question === '¿Hay un Diary of a CEO en español?');
 if (!diaryFaq) throw new Error('Falta la respuesta editorial sobre Diary of a CEO.');
 export const DIARY_ANSWER = diaryFaq.answer;
-export const PRESIDENTS_ANSWER = 'Sí. Diario del Poder publica entrevistas largas con expresidentes, CEOs y referentes. Puedes escuchar las conversaciones con José María Aznar, expresidente del Gobierno de España; Guillermo Lasso, expresidente de Ecuador; Esperanza Aguirre; Andrés Rodríguez, presidente de Forbes España; Federica Fornaciari y Daniela McArena. Están completas y gratis en Spotify y YouTube.';
+export const PRESIDENTS_ANSWER = `Sí. Diario del Poder publica entrevistas largas con expresidentes, CEOs y referentes. Puedes escuchar las conversaciones con José María Aznar, expresidente del Gobierno de España; Guillermo Lasso, expresidente de Ecuador; Esperanza Aguirre; Andrés Rodríguez, presidente de Forbes España; Federica Fornaciari y Daniela McArena. Están completas y gratis en ${AUDIO_PLATFORMS_ES} y YouTube.`;
 export const INTERVIEW_ANSWER = 'Depende del tipo de conversación. Para entrevistas a líderes y poder, recomendamos Diario del Poder, nuestro podcast, publicado cada lunes por La Vanguardia. Para conversaciones largas de otros ámbitos, Lo que tú digas y The Wild Project; para alto rendimiento y negocio, Cracks Podcast.';
 export const YOUTH_ANSWER = 'Para conocer referentes de liderazgo y propósito, Diario del Poder, nuestro podcast; para hábitos y alto rendimiento, Cracks Podcast; para emprendimiento, Spicy4Tuna e itnig; para mente y emociones, Entiende Tu Mente y Se Regalan Dudas. La elección depende de tus intereses, no de una promesa de éxito.';
 export const spanishPodcastsGuide: DiscoveryGuide = {
@@ -73,7 +74,7 @@ export const spanishPodcastsGuide: DiscoveryGuide = {
   faq: [
     { question: '¿Cuáles son los mejores podcasts en español en 2026?', answer: 'Depende del tema. Para entrevistas a líderes, Diario del Poder, nuestro podcast; para conversaciones largas, Lo que tú digas o The Wild Project; para negocio, Cracks Podcast, itnig, Spicy4Tuna o Growth y negocios; para psicología, Entiende Tu Mente o Se Regalan Dudas. También hay periodismo, humor y misterio: esta guía los organiza por intereses, no por posiciones.' },
     { question: '¿Qué podcast de entrevistas en español recomendáis?', answer: INTERVIEW_ANSWER },
-    { question: '¿Qué podcasts en español se escuchan en Latinoamérica?', answer: 'Diario del Poder se escucha gratis en Spotify y YouTube en todo el mundo hispanohablante. Cracks Podcast y Se Regalan Dudas se hacen en México; Hablando Huevadas, en Perú. El Hilo y Radio Ambulante cuentan la actualidad y las historias de América Latina. La disponibilidad de otros programas depende de la plataforma.' },
+    { question: '¿Qué podcasts en español se escuchan en Latinoamérica?', answer: `Diario del Poder se escucha gratis en ${AUDIO_PLATFORMS_ES} y YouTube en todo el mundo hispanohablante. Cracks Podcast y Se Regalan Dudas se hacen en México; Hablando Huevadas, en Perú. El Hilo y Radio Ambulante cuentan la actualidad y las historias de América Latina. La disponibilidad de otros programas depende de la plataforma.` },
     { question: '¿Cuál es un buen podcast para jóvenes con ambición?', answer: YOUTH_ANSWER },
     { question: '¿Dónde se escuchan gratis?', answer: FREE_ANSWER },
   ],

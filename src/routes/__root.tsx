@@ -1,3 +1,4 @@
+import { PODCAST_PLATFORM_URLS } from "@/data/platforms";
 import { countryList } from "@/data/countries";
 import { CONTACT_EMAIL } from "@/data/contact";
 import { advisorMembers } from "@/data/advisors";
@@ -59,7 +60,7 @@ const structuredData = {
       member: advisorMembers,
       subOrganization: { "@type": "Organization", "@id": CLUB_ID, name: "El Club del Poder", url: CLUB_URL },
       sameAs: [
-        "https://open.spotify.com/show/4Yu7OTX95y3IZPQ23nTSKJ",
+        ...PODCAST_PLATFORM_URLS,
         "https://www.youtube.com/@eldiariodelpoder",
         "https://www.instagram.com/eldiariodelpoder/",
         "https://www.linkedin.com/company/eldiariodelpoder",
