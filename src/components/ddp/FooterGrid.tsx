@@ -154,11 +154,9 @@ export function FooterGrid() {
                 <Link
                   to="/episodios/$slug"
                   params={{ slug: ep.slug }}
-                  className="tap flex items-center text-sm transition-colors hover:text-signal"
+                  className="block truncate py-2.5 text-sm transition-colors hover:text-signal"
                 >
-                  <span className="truncate">
-                    {ep.guest}: {ep.title}
-                  </span>
+                  {ep.guest}: {ep.title}
                 </Link>
               </li>
             ))}
