@@ -61,6 +61,23 @@ export type EpisodeEntry = {
 
 const episodesRaw: Omit<EpisodeEntry, "n">[] = [
   {
+    episodeNumber: 19,
+    image: "https://i.ytimg.com/vi/YoKA_VNC_r0/maxresdefault.jpg",
+    imageAlt: "Marcos de Quinto, exvicepresidente mundial de Coca-Cola, en El Diario del Poder",
+    slug: "marcos-de-quinto-coca-cola-he-desobedecido-todo",
+    youtubeId: "YoKA_VNC_r0",
+    guestSlug: "marcos-de-quinto",
+    transcript: [],
+    guest: "Marcos de Quinto",
+    role: "Exvicepresidente ejecutivo y director mundial de marketing de Coca-Cola",
+    date: "2026-12-21",
+    keepTitleCase: true,
+    title: "«Yo he desobedecido todo lo que te puedas imaginar»: Coca-Cola por dentro",
+    url: "https://www.youtube.com/watch?v=YoKA_VNC_r0",
+    description:
+      "Marcos de Quinto entró en Coca-Cola con 23 años tras responder a un anuncio en el periódico y salió 35 años después como vicepresidente ejecutivo y director mundial de marketing. En El Diario del Poder cuenta por qué desobedecía a la central de Atlanta, la historia de Santa Claus y Coca-Cola, la guerra con Red Bull, el «marketing negro», por qué el marketing emocional gana al racional, su definición del poder y su legado: «ser olvidado». Las afirmaciones y cifras son del entrevistado.",
+  },
+  {
     episodeNumber: 18,
     image: "https://i.ytimg.com/vi/n1yDq8iPGGI/maxresdefault.jpg",
     imageAlt: "Aline Finat, presidenta de la Orden de Malta en España, en El Diario del Poder",
@@ -404,6 +421,99 @@ const episodesRaw: Omit<EpisodeEntry, "n">[] = [
 /** Ordenados por fecha descendente; el número visible se calcula, no se mantiene a mano. */
 /** Vídeo, capítulos, citas literales y preguntas de cada episodio, verificados contra los subtítulos. */
 const EPISODE_EXTRAS: Record<string, Partial<EpisodeEntry>> = {
+  "marcos-de-quinto-coca-cola-he-desobedecido-todo": {
+    duration: "1h 20m 24s",
+    durationSeconds: 4824,
+    videoUploadDate: "2026-12-21T15:00:00+01:00",
+    videoTitle: "Ex jefe de Coca-Cola: la verdad sobre Santa Claus | Marcos de Quinto",
+    heading: "Marcos de Quinto (Coca-Cola): «Yo he desobedecido todo lo que te puedas imaginar»",
+    seoTitle: "Marcos de Quinto, ex Coca-Cola: Santa Claus, Red Bull y marketing",
+    seoDescription:
+      "El exvicepresidente mundial de Coca-Cola cuenta por qué desobedecía a Atlanta, la historia de Santa Claus, la guerra con Red Bull y qué es el poder.",
+    chapters: [
+      { start: 0, title: "Avance del episodio" },
+      { start: 108, title: "Quién es Marcos de Quinto: infancia y el colegio de los hijos del cine" },
+      { start: 324, title: "Activista de izquierdas y la huida a Nottingham" },
+      { start: 472, title: "Cómo entró en Coca-Cola: un anuncio en el periódico" },
+      { start: 711, title: "«Yo he desobedecido todo lo que te puedas imaginar»" },
+      { start: 788, title: "Toros en vez de baloncesto: Sprite en Tailandia" },
+      { start: 873, title: "La «resultadocracia»: cómo ganar libertad en una multinacional" },
+      { start: 994, title: "Marketing emocional vs. racional" },
+      { start: 1179, title: "Storytelling: lo que Coca-Cola y Disney hacen igual" },
+      { start: 1373, title: "El «milagro» de Coca-Cola: Carlos de Inglaterra y el zulú" },
+      { start: 1474, title: "La «masa de persuasión»: desobedecer a Atlanta… y ganar" },
+      { start: 1654, title: "«Una marca es una promesa cumplida»" },
+      { start: 1726, title: "Cómo cambió la imagen de la cerveza sin un solo anuncio" },
+      { start: 1955, title: "El «marketing negro»: por qué crees más a un tertuliano" },
+      { start: 1982, title: "Influencers, escándalos y personajes creados con IA" },
+      { start: 2109, title: "¿Inventó Coca-Cola a Santa Claus? Y la idea del ratoncito Pérez" },
+      { start: 2191, title: "Nike y la emoción que no tiene precio" },
+      { start: 2304, title: "Red Bull: «Esto no es seducir, esto es destruir»" },
+      { start: 2477, title: "Liderar con humor: la lección de Mortadelo y Filemón" },
+      { start: 2612, title: "«Me dedico a perder dinero»: desierto, motos clásicas y miel" },
+      { start: 2805, title: "Libertad: «¿Quién les ha dado permiso?»" },
+      { start: 3009, title: "Kerouac y la verdadera libertad" },
+      { start: 3046, title: "Sociedad civil: cuentas públicas auditadas por las Big Four" },
+      { start: 3159, title: "Los cinco aviones de Coca-Cola y la retribución en especie" },
+      { start: 3314, title: "Los tres únicos derechos fundamentales, según Agustín Laje" },
+      { start: 3541, title: "¿Qué es el poder?" },
+      { start: 3672, title: "Si un político cambia de opinión: referéndum o elecciones" },
+      { start: 3815, title: "«Aquí hay dos Españas»" },
+      { start: 3934, title: "Más fácil divorciarse que despedir a un empleado" },
+      { start: 3983, title: "Fondos Next Generation: los aviones que nunca llegaron" },
+      { start: 4034, title: "España vs. Estados Unidos: «We the people» y las armas" },
+      { start: 4195, title: "Un mensaje en el cielo: «Tonto el que lo lea»" },
+      { start: 4241, title: "El sentido de su vida: «No lo sé»" },
+      { start: 4329, title: "Su consejo a los jóvenes" },
+      { start: 4371, title: "Por qué no se va de España" },
+      { start: 4493, title: "El precio del éxito: 24 horas en alerta" },
+      { start: 4651, title: "Su legado: «ser olvidado»" },
+    ],
+    quotes: [
+      { start: 734, text: "Yo he desobedecido todo lo que te puedas imaginar" },
+      { start: 1031, text: "El marketing racional de alguna manera se ha demostrado ser una estupidez" },
+      { start: 1666, text: "Una marca es una promesa cumplida" },
+      { start: 2347, text: "Esto no es seducir, esto es destruir" },
+      { start: 3814, text: "Aquí hay dos Españas, pero no son a las que se refería Machado" },
+    ],
+    faq: [
+      {
+        question: "¿Quién es Marcos de Quinto?",
+        answer:
+          "Economista por la Universidad Complutense de Madrid. Entró en Coca-Cola en 1982, presidió Coca-Cola España y fue vicepresidente ejecutivo y director mundial de marketing de The Coca-Cola Company (2015-2017). Fue diputado (2019-2020) y es autor de «Notas desde la trinchera» (Deusto).",
+        start: 108,
+      },
+      {
+        question: "¿Inventó Coca-Cola a Santa Claus?",
+        answer:
+          "Según Marcos de Quinto, la imagen de Santa Claus que todo el mundo tiene es la que Coca-Cola le dio a fuerza de usar ese personaje en sus anuncios. Es su versión: lo cuenta en el minuto 35.",
+        start: 2109,
+      },
+      {
+        question: "¿Por qué dice que desobedecía a la central de Coca-Cola?",
+        answer:
+          "Porque, según él, en una multinacional la libertad se gana con resultados, lo que llama «resultadocracia». Cuenta que propuso patrocinar toros en Tailandia en lugar de baloncesto para Sprite, y ganó.",
+        start: 711,
+      },
+      {
+        question: "¿Qué pasó entre Coca-Cola y Red Bull?",
+        answer:
+          "Marcos de Quinto cuenta que Coca-Cola atacó los márgenes de Red Bull a través de Monster: «Esto no es seducir, esto es destruir. Y es marketing». Es su relato de los hechos.",
+        start: 2304,
+      },
+      {
+        question: "¿Qué es el poder para Marcos de Quinto?",
+        answer:
+          "Distingue un poder obvio, el de quien tiene dinero, armas o maneja el Boletín Oficial del Estado, y otro que todos tenemos dentro: la capacidad y la valentía de influir en otros, asociarse y plantar cara a los abusos.",
+        start: 3541,
+      },
+      {
+        question: "¿Qué legado quiere dejar?",
+        answer: "Ninguno grandilocuente: dice que todos debemos aprender a que vamos a ser olvidados.",
+        start: 4651,
+      },
+    ],
+  },
   "federica-fornaciari-la-maravilla-de-ser-prescindible": {
     youtubeId: "03FllesvHxc",
     duration: "50m 29s",
@@ -1288,13 +1398,26 @@ export const guestList: GuestEntry[] = [
   {
     slug: "marcos-de-quinto",
     name: "Marcos de Quinto",
+    alternateName: ["Marcos de Quinto Romero"],
+    sameAs: ["https://www.wikidata.org/wiki/Q63861537", "https://es.wikipedia.org/wiki/Marcos_de_Quinto"],
     role: "Exvicepresidente mundial de Coca-Cola",
-    bio: "Directivo y empresario. Marca, marketing global y liderazgo corporativo.",
-    topics: ["marketing", "Coca-Cola", "marca", "liderazgo corporativo", "empresa"],
+    bio: "Exvicepresidente ejecutivo y director mundial de marketing de The Coca-Cola Company. Presidió Coca-Cola España. Autor de «Notas desde la trinchera» (Deusto).",
+    youtubeId: "YoKA_VNC_r0",
+    externalUrl:
+      "https://www.lavanguardia.com/podcast/el-diario-del-poder/20261221/11713829/marcos-quinto-exvicepresidente-mundial-coca-cola-he-desobedecido-te-puedas-imaginar.html",
+    seoTitle: "Marcos de Quinto: quién es el exvicepresidente de Coca-Cola",
+    seoDescription:
+      "Quién es Marcos de Quinto: 35 años en Coca-Cola, de un anuncio en el periódico a dirigir el marketing mundial. Sus ideas y la entrevista completa.",
+    topics: ["Coca-Cola", "marketing", "Santa Claus", "Red Bull", "marca", "liderazgo", "España"],
     summary: [
-      "Marcos de Quinto llegó a ser vicepresidente mundial y director de marketing de Coca-Cola. Nos explica cómo se construye y se protege una de las marcas más conocidas del planeta.",
-      "Hablamos de publicidad, de la diferencia entre vender y construir marca, y de cómo se dirige a equipos en decenas de países a la vez.",
-      "También de su salto a la política y de por qué el criterio empresarial y el político casi nunca se parecen.",
+      "Marcos de Quinto entró en Coca-Cola con 23 años tras responder a un anuncio en el periódico y salió 35 años después como vicepresidente ejecutivo y director mundial de marketing. En El Diario del Poder cuenta por qué desobedecía a la central de Atlanta y cómo se ganó esa libertad con resultados.",
+      "Habla de marketing emocional frente a racional, de la historia de Santa Claus y Coca-Cola, de la guerra con Red Bull, del «marketing negro», de influencers y personajes creados con IA, de su definición del poder, de las «dos Españas» y de su legado. Las afirmaciones son del entrevistado.",
+    ],
+    keyIdeas: [
+      "«Yo he desobedecido todo lo que te puedas imaginar».",
+      "«Una marca es una promesa cumplida».",
+      "«Esto no es seducir, esto es destruir», sobre la competencia con Red Bull.",
+      "Todos debemos aprender a que vamos a ser olvidados.",
     ],
   },
   {

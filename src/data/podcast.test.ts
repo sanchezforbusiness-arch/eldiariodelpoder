@@ -79,7 +79,7 @@ describe("Daniela verified episode data", () => {
     assert.equal(uribe?.chapters?.length, 12);
     assert.equal(uribe?.quotes?.length, 10);
     assert.equal(uribe?.faq?.length, 5);
-    assert.equal(episodeList.length, 18);
+    assert.equal(episodeList.length, 19);
   });
   test("the first ten episodes carry video, chapters, quotes and FAQ", () => {
     const others = episodeList.filter((entry) => entry.episodeNumber < 11);
@@ -92,9 +92,9 @@ describe("Daniela verified episode data", () => {
       assert.equal(episodeClips(other).at(-1)?.endOffset, other.durationSeconds);
     }
   });
-  test("episode 18 (Aline Finat) is the most recent", () => {
-    assert.equal(episodeList[0]?.slug, "aline-finat-el-poder-es-servicio");
-    assert.equal(episodeList[0]?.durationSeconds, 1914);
+  test("episode 19 (Marcos de Quinto) is the most recent", () => {
+    assert.equal(episodeList[0]?.slug, "marcos-de-quinto-coca-cola-he-desobedecido-todo");
+    assert.equal(episodeList[0]?.durationSeconds, 4824);
   });
 });
 
@@ -149,7 +149,7 @@ describe("Isaac Querub episode 13 is published", () => {
     assert.equal(ep?.chapters?.length, 19);
     assert.equal(ep?.quotes?.length, 11);
     assert.equal(ep?.faq?.length, 5);
-    assert.equal(episodeList.length, 18);
+    assert.equal(episodeList.length, 19);
   });
   test("quotes use the corrected seconds", () => {
     const ep = episodeList.find((e) => e.episodeNumber === 13);
@@ -248,7 +248,7 @@ describe("Diego Suárez episode 15", () => {
   const ep = episodeList.find((e) => e.episodeNumber === 15);
   test("episode 15 keeps the verified data", () => {
     assert.ok(ep);
-    assert.equal(episodeList[3], ep);
+    assert.equal(episodeList[4], ep);
     assert.equal(ep.slug, "diego-suarez-como-vivir-mas-y-mejor-las-claves-de-la-longevidad");
     assert.equal(ep.date, "2026-11-23");
     assert.equal(ep.youtubeId, "hbAYYXzxhOU");
@@ -276,7 +276,7 @@ describe("José Manuel Villarejo episode 16", () => {
   const ep = episodeList.find((e) => e.episodeNumber === 16);
   test("episode 16 keeps the verified data", () => {
     assert.ok(ep);
-    assert.equal(episodeList[2], ep);
+    assert.equal(episodeList[3], ep);
     assert.equal(ep.slug, "jose-manuel-villarejo-rompe-su-silencio");
     assert.equal(isoDuration(ep.duration), "PT1H34M1S");
     assert.deepEqual(
@@ -303,7 +303,7 @@ describe("Javier Fernández-Castañón episode 17", () => {
   const ep = episodeList.find((e) => e.episodeNumber === 17);
   test("episode 17 keeps the supplied data", () => {
     assert.ok(ep);
-    assert.equal(episodeList[1], ep);
+    assert.equal(episodeList[2], ep);
     assert.equal(ep.slug, "javier-fernandez-castanon-palantir-espana");
     assert.equal(ep.date, "2026-12-07");
     assert.equal(isoDuration(ep.duration), "PT1H17M39S");
