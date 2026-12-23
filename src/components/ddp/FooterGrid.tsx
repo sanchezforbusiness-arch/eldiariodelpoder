@@ -1,7 +1,7 @@
 import { SPOTIFY_URL, APPLE_PODCASTS_URL, IVOOX_URL } from "@/data/platforms";
 import { useLanding } from "@/i18n/LandingContext";
 import { Link } from "@tanstack/react-router";
-import { CLUB_URL } from "@/data/club";
+import { CLUB_URL, CLUB_VISIBLE } from "@/data/club";
 import { guideLinks } from "@/data/spanishPodcastsGuide";
 import { NEWSLETTER_ENABLED } from "@/data/newsletter";
 import { episodeList } from "@/data/podcast";
@@ -82,7 +82,7 @@ export function FooterGrid() {
           <nav className="md:col-span-4">
             <p className="mono-label">{dict.footer.navLabel}</p>
             <ul className="mt-2 grid grid-cols-2">
-              {NAV.filter((link) => NEWSLETTER_ENABLED || !("to" in link) || link.to !== "/newsletter").map((l) => (
+              {NAV.filter((link) => (CLUB_VISIBLE || !("href" in link)) && (NEWSLETTER_ENABLED || !("to" in link) || link.to !== "/newsletter")).map((l) => (
                 <li key={"href" in l ? l.href : l.to}>
                   {"href" in l ? (
                     <a

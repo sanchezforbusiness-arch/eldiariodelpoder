@@ -2,7 +2,7 @@ import { useLanding } from "@/i18n/LandingContext";
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { CLUB_URL } from "@/data/club";
+import { CLUB_URL, CLUB_VISIBLE } from "@/data/club";
 import { NEWSLETTER_ENABLED } from "@/data/newsletter";
 
 export function Navbar() {
@@ -16,7 +16,7 @@ const links = [
   { href: CLUB_URL, label: dict.nav.labels.club },
   { to: "/prensa", label: dict.nav.labels["/prensa"] },
 ] as const;
-const visibleLinks = links.filter((link) => NEWSLETTER_ENABLED || !("to" in link) || link.to !== "/newsletter");
+const visibleLinks = links.filter((link) => (CLUB_VISIBLE || !("href" in link)) && (NEWSLETTER_ENABLED || !("to" in link) || link.to !== "/newsletter"));
 
 const secondary = [
   { to: "/patrocinadores", label: dict.nav.labels["/patrocinadores"] },
