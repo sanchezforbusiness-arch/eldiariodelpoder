@@ -42,6 +42,7 @@ export function FooterGrid() {
     [dict.footer.socialLabels["Instagram"], "https://www.instagram.com/eldiariodelpoder/"],
     [dict.footer.socialLabels["LinkedIn"], "https://www.linkedin.com/company/eldiariodelpoder"],
     [dict.footer.socialLabels["TikTok"], "https://www.tiktok.com/@eldiariodelpoder"],
+    ["Añadir a favoritos en Google", "https://www.google.com/preferences/favorites?q=eldiariodelpoder.com"],
   ] as const;
 
   return (
@@ -82,7 +83,11 @@ export function FooterGrid() {
           <nav className="md:col-span-4">
             <p className="mono-label">{dict.footer.navLabel}</p>
             <ul className="mt-2 grid grid-cols-2">
-              {NAV.filter((link) => (CLUB_VISIBLE || !("href" in link)) && (NEWSLETTER_ENABLED || !("to" in link) || link.to !== "/newsletter")).map((l) => (
+              {NAV.filter(
+                (link) =>
+                  (CLUB_VISIBLE || !("href" in link)) &&
+                  (NEWSLETTER_ENABLED || !("to" in link) || link.to !== "/newsletter"),
+              ).map((l) => (
                 <li key={"href" in l ? l.href : l.to}>
                   {"href" in l ? (
                     <a
