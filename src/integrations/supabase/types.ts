@@ -24,6 +24,7 @@ export type Database = {
           phone: string | null
           role: string
         }
+        ComputedFields: never
         Insert: {
           about?: string | null
           created_at?: string
@@ -53,6 +54,7 @@ export type Database = {
           nombre: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           descripcion: string
@@ -73,7 +75,7 @@ export type Database = {
       }
       newsletter_ediciones: {
         Row: {
-          contenido: Json
+          contenido: NonNullable<Json>
           created_at: string
           entradilla: string
           fecha: string
@@ -85,8 +87,9 @@ export type Database = {
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          contenido: Json
+          contenido: NonNullable<Json>
           created_at?: string
           entradilla: string
           fecha: string
@@ -99,7 +102,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          contenido?: Json
+          contenido?: NonNullable<Json>
           created_at?: string
           entradilla?: string
           fecha?: string
@@ -126,7 +129,7 @@ export type Database = {
           etiquetas: string[]
           fecha_actualizacion: string
           fecha_publicacion: string
-          fuentes: Json
+          fuentes: NonNullable<Json>
           id: string
           imagen_alt: string | null
           imagen_credito: string | null
@@ -140,6 +143,7 @@ export type Database = {
           tiempo_lectura: number | null
           titular: string
         }
+        ComputedFields: never
         Insert: {
           antetitulo?: string | null
           autor: string
@@ -152,7 +156,7 @@ export type Database = {
           etiquetas?: string[]
           fecha_actualizacion?: string
           fecha_publicacion?: string
-          fuentes?: Json
+          fuentes?: NonNullable<Json>
           id?: string
           imagen_alt?: string | null
           imagen_credito?: string | null
@@ -178,7 +182,7 @@ export type Database = {
           etiquetas?: string[]
           fecha_actualizacion?: string
           fecha_publicacion?: string
-          fuentes?: Json
+          fuentes?: NonNullable<Json>
           id?: string
           imagen_alt?: string | null
           imagen_credito?: string | null
@@ -199,6 +203,7 @@ export type Database = {
           cuerpo: string
           noticia_id: string
         }
+        ComputedFields: never
         Insert: {
           cuerpo: string
           noticia_id: string
@@ -224,6 +229,7 @@ export type Database = {
           id: string
           plan: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email: string
@@ -253,6 +259,7 @@ export type Database = {
           presupuesto: string
           web: string | null
         }
+        ComputedFields: never
         Insert: {
           cargo?: string | null
           created_at?: string | null
@@ -296,6 +303,7 @@ export type Database = {
           stripe_subscription_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email?: string | null
@@ -331,6 +339,7 @@ export type Database = {
           source_text: string
           translated_text: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
