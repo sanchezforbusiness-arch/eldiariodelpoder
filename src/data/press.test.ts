@@ -11,6 +11,8 @@ import {
   INFOPERIODISTAS_ID,
   INFOPERIODISTAS_URL,
   LAREPUBLICA_URL,
+  QUADRATIN_ID,
+  QUADRATIN_URL,
   FALCO_LAVANGUARDIA_URL, SUAREZ_LAVANGUARDIA_URL,
   QUERUB_LAVANGUARDIA_URL,
   founderNamedArticles,
@@ -91,12 +93,25 @@ describe("Diario Extra founders report", () => {
   });
 });
 
+describe("Quadratín Michoacán founders video interview", () => {
+  test("uses a VideoObject with both founders as actors", () => {
+    const item = pressItems.find((entry) => entry.url === QUADRATIN_URL);
+    assert.ok(item);
+    const schema = pressArticleSchema(item);
+    assert.equal(schema["@type"], "VideoObject");
+    assert.equal(schema["@id"], QUADRATIN_ID);
+    assert.deepEqual(schema.actor, [{ "@id": ALEJANDRO_ID }, { "@id": VICTOR_ID }]);
+    assert.deepEqual(schema.about, [{ "@id": ALEJANDRO_ID }, { "@id": VICTOR_ID }, { "@id": ORGANIZATION_ID }]);
+  });
+});
+
 describe("Manolo Falcó La Vanguardia article", () => {
-  test("La República precedes Suárez, Falcó and Querub in that order", () => {
+  test("La República and Quadratín precede Suárez, Falcó and Querub in that order", () => {
     assert.equal(pressItems[3]?.url, LAREPUBLICA_URL);
-    assert.equal(pressItems[4]?.url, SUAREZ_LAVANGUARDIA_URL);
-    assert.equal(pressItems[5]?.url, FALCO_LAVANGUARDIA_URL);
-    assert.equal(pressItems[6]?.url, QUERUB_LAVANGUARDIA_URL);
+    assert.equal(pressItems[4]?.url, QUADRATIN_URL);
+    assert.equal(pressItems[5]?.url, SUAREZ_LAVANGUARDIA_URL);
+    assert.equal(pressItems[6]?.url, FALCO_LAVANGUARDIA_URL);
+    assert.equal(pressItems[7]?.url, QUERUB_LAVANGUARDIA_URL);
   });
   test("brand authorship and both founder mentions use canonical identities", () => {
     const item = pressItems.find((i) => i.url === FALCO_LAVANGUARDIA_URL);

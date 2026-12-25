@@ -131,7 +131,7 @@ function PrensaPage() {
                   </h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground md:text-base">{a.summary}</p>
                   <span className="mt-5 inline-flex items-center gap-2 text-2xs uppercase tracking-label text-muted-foreground transition-colors group-hover:text-foreground">
-                    {a.podcast ? "Escuchar en" : "Leer en"} {a.outlet}
+                    {a.video ? "Ver en" : a.podcast ? "Escuchar en" : "Leer en"} {a.outlet}
                     <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                   </span>
                 </a>

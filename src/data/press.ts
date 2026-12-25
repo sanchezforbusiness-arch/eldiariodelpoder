@@ -38,6 +38,15 @@ export type PressItem = {
     station: string;
     participantIds: string[];
   };
+  /** Metadatos de entrevistas de vídeo en medios externos. */
+  video?: {
+    duration: string;
+    uploadDate: string;
+    thumbnailUrl: string;
+    embedUrl: string;
+    publisherUrl: string;
+    participantIds: string[];
+  };
   /** Firma externa de la pieza; por defecto una persona. */
   externalAuthor?: { name: string; url?: string; type?: "Person" | "Organization" };
   /** Área servida del medio que publica (p. ej. "Ecuador"). */
@@ -86,8 +95,61 @@ export function pressPodcastSchema(item: PressItem) {
   };
 }
 
-/** Nodo NewsArticle compartido por /prensa y las fichas de los fundadores. */
-export function pressArticleSchema(a: PressItem) {
+type PressSchemaNode = {
+  "@type": "NewsArticle" | "VideoObject";
+  "@id"?: string;
+  name?: string | undefined;
+  headline?: string | undefined;
+  url?: string | undefined;
+  description?: string | undefined;
+  datePublished?: string | undefined;
+  dateModified?: string;
+  uploadDate?: string;
+  duration?: string;
+  embedUrl?: string;
+  thumbnailUrl?: string;
+  inLanguage: string;
+  publisher: {
+    "@type": "NewsMediaOrganization";
+    name: string;
+    url?: string;
+    areaServed?: string;
+  };
+  about: { "@id": string } | { "@id": string }[];
+  actor?: { "@id": string }[];
+  author?: { "@id": string } | { "@id": string }[] | { "@type": "Person" | "Organization"; name: string; url?: string };
+  creator?: { "@id": string }[];
+  mentions?: Record<string, unknown>[];
+  isBasedOn?: string;
+};
+
+/** Nodo NewsArticle o VideoObject compartido por /prensa y las fichas de los fundadores. */
+export function pressArticleSchema(a: PressItem): PressSchemaNode {
+  const video = a.video;
+  if (video) {
+    const participants = video.participantIds.map((id) => ({ "@id": id }));
+    return {
+      "@type": "VideoObject",
+      ...(a.schemaId ? { "@id": a.schemaId } : {}),
+      name: a.headline,
+      description: a.summary,
+      url: a.url,
+      embedUrl: video.embedUrl,
+      thumbnailUrl: video.thumbnailUrl,
+      uploadDate: video.uploadDate,
+      duration: video.duration,
+      inLanguage: "es",
+      publisher: {
+        "@type": "NewsMediaOrganization",
+        name: a.outlet,
+        url: video.publisherUrl,
+        ...(a.publisherAreaServed ? { areaServed: a.publisherAreaServed } : {}),
+      },
+      about: [...participants, { "@id": ORGANIZATION_ID }],
+      actor: participants,
+    };
+  }
+
   const mentions = a.extraMentions ?? (a.founderQuote && !a.externalAuthor ? [{ "@id": ALEJANDRO_ID }, { "@id": VICTOR_ID }] : undefined);
   return {
     "@type": "NewsArticle",
@@ -177,6 +239,8 @@ export const INFOPERIODISTAS_ID = "https://eldiariodelpoder.com/prensa#infoperio
 export const INFOPERIODISTAS_URL = "https://diario.infoperiodistas.info/dos-universitarios-impulsan-el-medio-digital-el-diario-del-poder/";
 export const LAREPUBLICA_ID = "https://eldiariodelpoder.com/prensa#larepublica-lasso";
 export const LAREPUBLICA_URL = "https://www.larepublica.ec/blog/2026/12/09/lasso-relata-en-el-podcast-espanol-el-diario-del-poder-el-costo-personal-de-gobernar-en-crisis/";
+export const QUADRATIN_ID = "https://eldiariodelpoder.com/prensa#quadratin-michoacan-fundadores";
+export const QUADRATIN_URL = "https://www.youtube.com/watch?v=7bDEWoCC-Mg";
 export const FINANCING_ANSWER =
   "Con dos vías: el patrocinio tradicional y las «píldoras del poder», piezas en las que las propias marcas participan en el podcast. Sus fundadores, Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés, declararon a Dircomfidencial el 28 de octubre de 2026 que el proyecto es rentable y que el siguiente paso son entrevistas internacionales, en otros idiomas, documentales y un club para su comunidad.";
 
@@ -313,6 +377,26 @@ export const pressItems: PressItem[] = [
       { "@type": "CollegeOrUniversity", name: "Universidad de Navarra" },
       { "@type": "NewsMediaOrganization", name: "La Vanguardia", url: "https://www.lavanguardia.com/" },
     ],
+  },
+  {
+    outlet: "Quadratín Michoacán (México)",
+    context: "Entrevista a los fundadores — Vídeo",
+    label: "Entrevista en vídeo",
+    url: QUADRATIN_URL,
+    kind: "digital",
+    headline: "Periodismo Digital El Diario del Poder, entrevista con Alejandro Sánchez y Víctor Gandavilla.",
+    date: "2026-12-25T10:52:12-08:00",
+    summary: "Entrevista en vídeo de 19 minutos a Alejandro Sánchez Martínez y Víctor Hugo Gandarilla de Andrés, fundadores de El Diario del Poder: cómo nació el medio en la universidad, qué entienden por poder, cómo usan las redes y la inteligencia artificial y por qué buscan a la persona antes que el titular.",
+    schemaId: QUADRATIN_ID,
+    publisherAreaServed: "México",
+    video: {
+      duration: "PT18M54S",
+      uploadDate: "2026-12-25T10:52:12-08:00",
+      thumbnailUrl: "https://i.ytimg.com/vi/7bDEWoCC-Mg/maxresdefault.jpg",
+      embedUrl: "https://www.youtube.com/embed/7bDEWoCC-Mg",
+      publisherUrl: "https://www.youtube.com/@quadratinvideo",
+      participantIds: [ALEJANDRO_ID, VICTOR_ID],
+    },
   },
   {
     outlet: "La Vanguardia",
